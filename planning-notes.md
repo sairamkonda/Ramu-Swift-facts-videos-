@@ -43,3 +43,27 @@ Status: still planning. Don't build anything until the creator says "build".
   A screen recording may go black when the phone locks, so film it with a second phone
 - Optional: the same video in the YouTube app showing an ad, for a side-by-side
 - Optional: Settings → Privacy & Security → Ad Blocker toggle
+
+## Video format plan (creator's idea)
+- The HeyGen avatar of the creator speaks on camera in some parts
+- In the other parts, show the screen recording (Drive video) and screenshots
+- Script first, then build
+
+## Script draft v1 (Tenglish, ~60 s, creator will change it into their own slang)
+| # | Time | On screen | Line |
+|---|---|---|---|
+| 1 | 0:00–0:06 | AVATAR | YouTube lo song vintunte madhyalo ad… phone lock chesthe music aagipothundi… irritating ga undha? |
+| 2 | 0:06–0:10 | AVATAR | Nenu months nunchi oka browser vaadutunna — ads levu, lock chesina music aagadu! |
+| 3 | 0:10–0:15 | REC 0:00–0:03 (splash → home) | Dhani peru JioSphere — Jio browser. Inthakumundu JioPages ani undedi. |
+| 4 | 0:15–0:21 | REC 0:14–0:20 (AD popup, zoom on AD shield) | Indulo AdBlock Plus, anti-tracking built-in ga untayi — websites lo ads ni block chesthayi. |
+| 5 | 0:21–0:28 | REC 0:44–0:58 (Web Apps → YouTube) + NEW song clip | Web Apps lo YouTube open chesi song pettandi — naa experience lo okka ad kuda raledu. |
+| 6 | 0:28–0:33 | NEW lock-screen clip | Inka best part — phone lock chesina music background lo play avthune untundi. |
+| 7 | 0:33–0:38 | AVATAR | Kaani gurthupettukondi — idi YouTube app lo kaadu, ee browser lo matrame. |
+| 8 | 0:38–0:45 | REC 0:20–0:23 (JioCoin wallet) | Vaadutu unte JioCoins kuda istaru. Value inka cheppaledu — naa balance ippatiki zero. So dabbulu expect cheyakandi. |
+| 9 | 0:45–0:49 | REC 0:10–0:13 (VPN popup) | VPN kuda undi — kaani 30 minutes matrame free, tarvatha Pro konali. |
+| 10 | 0:49–0:55 | AVATAR (optional) | Okka vishayam — YouTube ad blockers ni allow cheyadu, eppudaina aagipovachu. Official ga kavalante Premium undi. |
+| 11 | 0:55–1:00 | AVATAR | Meeru try chesara? Comments lo cheppandi — inka ilanti Swift Facts kosam follow avvandi! |
+
+Edit notes:
+- The Web Apps list (REC 0:44–0:49) shows the "FreeMovies" tile: blur or crop it
+- The home page (REC 0:03 onward) shows the Dove video ad: use only the first frames, or crop
