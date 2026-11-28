@@ -154,3 +154,17 @@ Open questions for the creator:
 - Can't confirm "per day" from the internet. Test in the app: tap "Get 30 min Free", then check whether it's offered again
   the next day; tap "Buy VPN Pro" to see the price; check for a country picker
 - Safe script line until tested: VPN కూడా ఉంది — 30 నిమిషాలు ఫ్రీగా ట్రై చేయొచ్చు. ఇంకా ఎక్కువ కావాలంటే VPN ప్రో తీసుకోవాలి.
+
+## Similar browsers (checked 28 Nov 2026)
+| Browser | Ad blocker | YouTube background play | VPN | Rewards |
+|---|---|---|---|---|
+| JioSphere | Built-in | Works for the creator (Nov 2026) | 30 min free, then VPN Pro (in-app) | JioCoins (beta) |
+| Brave | Built-in, on by default | Blocked or on-and-off since Jan 2026 | Paid (~$10/month) | Brave Rewards (BAT crypto) |
+| Opera | Built-in | Not confirmed | Free, but browser-only, 3 regions | None |
+| Edge | Built-in | Blocked in 2026 | Free VPN claimed; details vary | Microsoft Rewards (Bing) |
+| Samsung Internet | Add-ons | Blocked in 2026 (hit hardest) | No | No |
+
+Key finding: Google confirmed on 2 Feb 2026 that background play is meant to be YouTube Premium only, and blocked it in
+third-party mobile browsers (Brave, Samsung Internet, Vivaldi, Edge, Firefox reported). JioSphere was not named in those reports.
+- Script angle (optional): "Brave, Samsung Internet lo background play block chesaru — kaani naa JioSphere lo ippatiki work avthundi"
+- Risk: YouTube is actively closing this. Re-test on the latest JioSphere version right before posting
