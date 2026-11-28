@@ -163,8 +163,14 @@ Open questions for the creator:
 | Opera | Built-in | Not confirmed | Free, but browser-only, 3 regions | None |
 | Edge | Built-in | Blocked in 2026 | Free VPN claimed; details vary | Microsoft Rewards (Bing) |
 | Samsung Internet | Add-ons | Blocked in 2026 (hit hardest) | No | No |
+| DuckDuckGo | Built-in; YouTube ad blocking added 2026 (manual switch-on on Android) + Duck Player | Not confirmed | Paid subscription (US/UK/EU/Canada; India not listed) | None |
+| Tor Browser | Blocks trackers; built for anonymity | Too slow for music or YouTube | Uses the Tor network, not a VPN | None |
 
 Key finding: Google confirmed on 2 Feb 2026 that background play is meant to be YouTube Premium only, and blocked it in
 third-party mobile browsers (Brave, Samsung Internet, Vivaldi, Edge, Firefox reported). JioSphere was not named in those reports.
 - Script angle (optional): "Brave, Samsung Internet lo background play block chesaru — kaani naa JioSphere lo ippatiki work avthundi"
 - Risk: YouTube is actively closing this. Re-test on the latest JioSphere version right before posting
+
+Creator's view: JioSphere is the best because it's from Jio (trusted Indian brand).
+Note: DuckDuckGo and Tor are stronger on pure privacy. JioSphere wins on the combination (YouTube no ads + background play
++ web apps + JioCoins + Indian languages). Keep "trusted" as "మన జియో వాళ్ళది", not "most private".
