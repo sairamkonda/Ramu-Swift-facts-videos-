@@ -201,3 +201,6 @@ Order: hook (premium free) → how-to → web apps → JioCoins → wrap-up → 
 
 Update: the ad blocker is on by default (creator's experience), so the "check the AD shield" step is removed from line 8.
 If a viewer comments that ads still come: Settings → Privacy & Security → Ad Blocker (as in the Aug 2025 guides).
+
+Decision: no "super duper benefit / check the first comment" teaser. Piracy (FreeMovies) is not shown or mentioned
+anywhere, including comments. Script v6 stays as is.
