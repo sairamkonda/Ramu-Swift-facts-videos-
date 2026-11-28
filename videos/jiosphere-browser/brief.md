@@ -1,8 +1,8 @@
 # JioSphere browser: research brief
 
 Telugu reel for **The Ramu Swift Facts**, about 60 s, 9:16.
-The scene-by-scene script lives in [`script.md`](script.md), which is generated from
-[`scenes.json`](scenes.json).
+Research notes from the start of planning. The final script is in
+[`edl.json`](edl.json) and under "FINAL SCRIPT" in [`planning-notes.md`](../../planning-notes.md).
 
 ## Hook (creator's idea)
 
@@ -36,8 +36,8 @@ The scene-by-scene script lives in [`script.md`](script.md), which is generated 
   found that punishes creators for talking about ad blockers. Still, a YouTube video that
   teaches viewers to block YouTube ads carries some risk, and on a monetized channel it also
   blocks the creator's own ads.
-- Scene 10 (the YouTube Premium note) keeps the video honest. **The creator decides whether
-  to keep it.** To drop it, render with `--skip 10`. Consider also posting as an Instagram Reel.
+- An early draft had a YouTube Premium note. The final script doesn't include it, so the
+  post description carries that note instead (see [`post.md`](post.md)).
 - Scenes 3–8 should use **real screen recordings** of the app, not drawn copies of Jio or
   Google logos. The draft renderer uses neutral, generic placeholder art and never draws
   either company's logo.

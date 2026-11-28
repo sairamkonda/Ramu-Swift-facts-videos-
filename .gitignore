@@ -1,4 +1,8 @@
 out/
+tmp/
 __pycache__/
 *.pyc
 .DS_Store
+# Source media stays out of git (large, personal). Only the README is tracked.
+videos/*/sources/*
+!videos/*/sources/README.md

@@ -293,3 +293,20 @@ Notes:
 - The banner is an ad on screen while line 5 says "ఒక్క యాడ్ కూడా రాదు". Safer: "వీడియోస్ మధ్యలో ఒక్క యాడ్ కూడా రాదు" (creator to decide)
 - 3–15 s (add to home screen → open like an app) is a strong clip for lines 5–6
 - Still missing: a song or video actually playing with no ad break; the phone-lock background play (second phone)
+
+## Build status (28 Nov 2026, night)
+Creator said to do whatever can be done now. Ready:
+- `tools/build_reel.py` + `videos/jiosphere-browser/edl.json`: cuts both recordings, blurs the FreeMovies tile,
+  the Dove home-feed ad and the VPN icon, stops before the Paytm banner, rings the new YouTube home-screen icon,
+  burns Telugu captions, and exports MP4 + SRT + storyboard.
+- Draft rendered: `out/jiosphere-reel_draft.mp4` (~66 s, silent, avatar placeholders). Not in git; regenerate with the command in README.
+- Final mode tested with a synthetic HeyGen file: all 8 line breaks found from paragraph pauses (within 0.15 s).
+- `videos/jiosphere-browser/post.md`: Instagram caption, Shorts title/description, posting checklist.
+
+Waiting on the creator (share as Drive links):
+1. `heygen.mp4`: HeyGen render of the full "HeyGen paste" text, 9:16, keep the blank line between paragraphs
+2. `song.mp4`: a song or long video playing in JioSphere, no ad break (10–15 s)
+3. `lock.mp4`: phone locked, music keeps playing, filmed with a second phone
+4. Optional `music.mp3`
+
+Recording sources (Drive links are in the chat, not stored in git): rec1 = 2:06 screen recording, rec2 = add-to-home-screen clip.
