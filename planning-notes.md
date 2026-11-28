@@ -181,7 +181,8 @@ Note: DuckDuckGo and Tor are stronger on pure privacy. JioSphere wins on the com
 Decision: no detailed browser comparison in the reel (Tor etc. skipped). Just one simple line, 12b in Body v2.
 
 ## Full script v6 (current)
-Order: hook (premium free) → how-to → web apps → JioCoins → wrap-up → closing. ~62 s. VPN removed completely (creator's decision).
+Order: hook (premium free) → how-to → web apps → JioCoins → wrap-up → closing. VPN removed completely (creator's decision).
+Duration (measured by syllables, 208 words): ~85–95 s spoken. The earlier ~62 s guess was too low. Hook (lines 1–7) ≈ 31 s.
 
 | # | Part | On screen | Line |
 |---|---|---|---|
