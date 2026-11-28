@@ -2,7 +2,7 @@
 
 Status: still planning. Don't build anything until the creator says "build".
 
-**Current script: see "Full script v6" at the bottom.** Sections in between are earlier drafts and research.
+**Current script: see "Full script v7" at the bottom.** Sections in between are earlier drafts and research.
 
 ## Decisions so far
 - Language: Tenglish, the creator's own slang
@@ -180,7 +180,7 @@ Note: DuckDuckGo and Tor are stronger on pure privacy. JioSphere wins on the com
 
 Decision: no detailed browser comparison in the reel (Tor etc. skipped). Just one simple line, 12b in Body v2.
 
-## Full script v6 (current)
+## Full script v6 (~90 s, superseded by v7)
 Order: hook (premium free) → how-to → web apps → JioCoins → wrap-up → closing. VPN removed completely (creator's decision).
 Duration (measured by syllables, 208 words): ~85–95 s spoken. The earlier ~62 s guess was too low. Hook (lines 1–7) ≈ 31 s.
 
@@ -205,3 +205,25 @@ If a viewer comments that ads still come: Settings → Privacy & Security → Ad
 
 Decision: no "super duper benefit / check the first comment" teaser. Piracy (FreeMovies) is not shown or mentioned
 anywhere, including comments. Script v6 stays as is.
+
+## Full script v7 (current: 60 s trim, draft for the final read with the creator)
+Measured: 127 words, ~58–62 s. Same order as v6. On-screen column same as v6.
+
+| # | Part | On screen | Line |
+|---|---|---|---|
+| 1 | Hook | AVATAR | యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా ఫ్రీగా! |
+| 2 | Hook | AVATAR | యూట్యూబ్‌లో వీడియో మధ్యలో యాడ్స్‌తో విసిగిపోతున్నారా? |
+| 3 | Hook | AVATAR | స్పాటిఫై, వింక్, జియోసావన్‌లో సాంగ్స్ వింటుంటే యాడ్స్ వచ్చి మూడ్ ఖరాబ్ చేస్తున్నాయా? |
+| 4 | Hook | REC splash | అయితే ఒకటే సొల్యూషన్ — మన జియోస్ఫియర్ బ్రౌజర్. మన జియో వాళ్ళదే! |
+| 5 | Hook | NEW: song playing | ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్ — యాడ్స్ లేకుండా! |
+| 6 | Hook | NEW: phone lock | ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు! (NO ADS ✅ BACKGROUND PLAY ✅ FREE ✅) |
+| 7 | Hook | AVATAR | నేను నెలల నుంచి ఇలానే వాడుతున్నా. ఇంకా యూట్యూబ్, స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియంలు ఎందుకు? |
+| 8 | How-to | REC Web Apps → YouTube | ఎలా అంటే — వెబ్ యాప్స్‌లో యూట్యూబ్ ఓపెన్ చేయండి. యాప్‌లో కాదు, ఇక్కడే. అంతే! |
+| 9 | Bridge | AVATAR | ఇది మాత్రమే కాదు… ఇంకా 2 బెనిఫిట్స్ ఉన్నాయి! |
+| 10 | Web apps | REC list (crop FreeMovies) + fast cuts | ఫస్ట్ — జొమాటో, అమెజాన్, ఫ్లిప్‌కార్ట్ లాంటి వెబ్ యాప్స్ అన్నీ ఇందులోనే. యాప్స్ ఇన్‌స్టాల్ చేయక్కర్లేదు — స్టోరేజ్ సేవ్! |
+| 11 | JioCoins | REC JioCoin → wallet 0.00 | సెకండ్ — బ్రౌజ్ చేస్తే జియోకాయిన్స్ వస్తాయి. నేనింకా ట్రై చేయలేదు — అందుకే నా వాలెట్‌లో జీరో! |
+| 12 | Wrap-up | AVATAR | వేరే బ్రౌజర్స్ ఉన్నా, ఇవన్నీ ఒకేచోట ఏదీ ఇవ్వట్లేదు. నా ఒపీనియన్‌లో జియోస్ఫియర్ బెస్ట్! |
+| 13 | Closing | AVATAR | మీరు వాడుతున్నారా? కామెంట్స్‌లో చెప్పండి! లింక్ బయోలో ఉంది. ఫాలో అవ్వండి — థాంక్యూ! |
+
+Cut from v6 (can add back if there's time): "మంచి మూడ్‌లో", Swiggy/Prime Video, "దాదాపు యాప్ లాగే పనిచేస్తాయి",
+"redeem to save on transactions", "100%", the extra closing questions.
