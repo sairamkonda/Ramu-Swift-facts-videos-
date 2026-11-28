@@ -83,3 +83,15 @@ listen to music on YouTube inside JioSphere instead (no ads, background play), s
 The hook needs a bridge line so viewers don't think it blocks ads inside those apps. Suggested addition:
 ఇందులో యూట్యూబ్ ఓపెన్ చేసి సాంగ్స్ వినండి — యాడ్స్ రావు, ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు.
 నేను నెలల నుంచి ఇలానే వింటున్నా. ఇంకా జియోసావన్, వింక్, స్పాటిఫై ప్రీమియం ఎందుకు?
+
+## Hook v3 (current)
+Changes from v2: order is now Spotify → Wynk → JioSaavn; added watching YouTube videos without ads;
+added the "Premium free" line (assumed YouTube Premium; "ఫీచర్స్" added so it isn't a false "real Premium" claim).
+
+మీరు యూట్యూబ్ వీడియోస్ చూస్తున్నప్పుడు యాడ్స్‌తో విసిగిపోతున్నారా? మీరు మంచి మూడ్‌లో స్పాటిఫై, వింక్ అండ్ జియోసావన్‌లో
+సాంగ్స్ వింటున్నప్పుడు యాడ్స్ మిమ్మల్ని విసిగిస్తున్నాయా? మీ మూడ్‌ని ఖరాబ్ చేస్తున్నాయా? అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్.
+అదే మన జియోస్ఫియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళది. దీంతో మీరు యూట్యూబ్ ప్రీమియం ఫీచర్స్ ఫ్రీగా పొందవచ్చు!
+ఇందులో యూట్యూబ్ వీడియోస్ యాడ్స్ లేకుండా చూడొచ్చు, సాంగ్స్ వినొచ్చు — ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు.
+నేను నెలల నుంచి ఇలానే వాడుతున్నా. ఇంకా స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియం ఎందుకు?
+
+(~20 s spoken, so the rest of the reel gets ~40 s)
