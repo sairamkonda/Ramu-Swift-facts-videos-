@@ -84,7 +84,7 @@ The hook needs a bridge line so viewers don't think it blocks ads inside those a
 ఇందులో యూట్యూబ్ ఓపెన్ చేసి సాంగ్స్ వినండి — యాడ్స్ రావు, ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు.
 నేను నెలల నుంచి ఇలానే వింటున్నా. ఇంకా జియోసావన్, వింక్, స్పాటిఫై ప్రీమియం ఎందుకు?
 
-## Hook v3.1 (current)
+## Hook v3.1
 v3.1: the last line now includes YouTube Premium first (the creator's request).
 Changes from v2: order is now Spotify → Wynk → JioSaavn; added watching YouTube videos without ads;
 added the "Premium free" line (assumed YouTube Premium; "ఫీచర్స్" added so it isn't a false "real Premium" claim).
@@ -97,32 +97,18 @@ added the "Premium free" line (assumed YouTube Premium; "ఫీచర్స్" 
 
 (~20 s spoken, so the rest of the reel gets ~40 s)
 
-## Hook v4 (current: sequenced for engagement, ~22 s)
-Flow: pain → bigger pain → tease → reveal → payoff → proof → punchline → keep-watching line
+## Hook v4 (current: final sequence for engagement, ~25 s)
+Flow: big promise → pain → bigger pain → reveal → proof → personal trust + punchline → keep-watching line
 
 | # | On screen | Line |
 |---|---|---|
-| 1 | AVATAR | యూట్యూబ్ వీడియో చూస్తుంటే మధ్యలో యాడ్… విసిగిపోతున్నారా? |
-| 2 | AVATAR | మంచి మూడ్‌లో స్పాటిఫై, వింక్, జియోసావన్‌లో సాంగ్స్ వింటుంటే — మధ్యలో యాడ్స్ వచ్చి మూడ్ మొత్తం ఖరాబ్ చేస్తున్నాయా? |
-| 3 | AVATAR | అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్ — అదీ ఫ్రీగా! |
-| 4 | REC splash | అదే మన జియోస్ఫియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే. |
-| 5 | REC home / AD shield | దీంతో యూట్యూబ్ ప్రీమియం ఫీచర్స్ మీకు ఫ్రీగా వస్తాయి! |
-| 6 | NEW: video/song playing, no ad | యూట్యూబ్ వీడియోస్ యాడ్స్ లేకుండా చూడొచ్చు, సాంగ్స్ వినొచ్చు — |
-| 7 | NEW: phone lock, music on | ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు! |
-| 8 | AVATAR | నేను నెలల నుంచి ఇలానే వాడుతున్నా. |
-| 9 | AVATAR | ఇంకా యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియంలకి డబ్బులు ఎందుకు వేస్ట్ చేసుకోవడం? |
-| 10 | AVATAR | ఎలా వాడాలో ఇప్పుడే చూపిస్తా — చివరి వరకు చూడండి! |
+| 1 | AVATAR | యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా ఫ్రీగా! |
+| 2 | AVATAR | యూట్యూబ్ వీడియో చూస్తుంటే మధ్యలో యాడ్… విసిగిపోతున్నారా? |
+| 3 | AVATAR | మంచి మూడ్‌లో స్పాటిఫై, వింక్, జియోసావన్‌లో సాంగ్స్ వింటుంటే — మధ్యలో యాడ్స్ వచ్చి మూడ్ మొత్తం ఖరాబ్ చేస్తున్నాయా? |
+| 4 | REC splash (0:00–0:02) | అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్ — మన జియోస్ఫియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే! |
+| 5 | NEW: video/song playing, no ad | ఇందులో యూట్యూబ్ వీడియోస్ యాడ్స్ లేకుండా చూడొచ్చు, సాంగ్స్ వినొచ్చు — |
+| 6 | NEW: phone lock, music still on | ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు! |
+| 7 | AVATAR | నేను నెలల నుంచి ఇలానే వాడుతున్నా. ఇంకా యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియంలకి డబ్బులు ఎందుకు వేస్ట్ చేసుకోవడం? |
+| 8 | AVATAR | ఎలా ఆన్ చేయాలో ఇప్పుడే చూపిస్తా — చివరి వరకు చూడండి! |
 
-## Hook v4: final sequence for engagement (~24 s)
-Flow: big promise → pain → reveal → proof → personal trust + punchline
-
-| # | On screen | Line |
-|---|---|---|
-| 1 | AVATAR | యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా ఫ్రీగా! ఎలాగో చెప్తా. |
-| 2 | AVATAR | యూట్యూబ్ వీడియోస్ చూస్తుంటే మధ్యలో యాడ్స్‌తో విసిగిపోతున్నారా? |
-| 3 | AVATAR | మంచి మూడ్‌లో స్పాటిఫై, వింక్, జియోసావన్‌లో సాంగ్స్ వింటుంటే… యాడ్స్ వచ్చి మూడ్ మొత్తం ఖరాబ్ చేస్తున్నాయా? |
-| 4 | AVATAR | అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్ — మన జియోస్ఫియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే! |
-| 5 | SCREEN (song playing → lock phone) | ఇందులో యూట్యూబ్ వీడియోస్ యాడ్స్ లేకుండా చూడొచ్చు, సాంగ్స్ వినొచ్చు… ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు! |
-| 6 | AVATAR | నేను నెలల నుంచి ఇలానే వాడుతున్నా. ఇంకా యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియంలకి డబ్బులు ఎందుకు వేస్ట్ చేసుకోవడం? |
-
-On-screen text pops for line 5: NO ADS ✅ BACKGROUND PLAY ✅ FREE ✅
+On-screen text pops for lines 5–6: NO ADS ✅ BACKGROUND PLAY ✅ FREE ✅
