@@ -2,6 +2,8 @@
 
 Status: still planning. Don't build anything until the creator says "build".
 
+**Current script: see "Full script v5" at the bottom.** Sections in between are earlier drafts and research.
+
 ## Decisions so far
 - Language: Tenglish, the creator's own slang
 - The script starts from scratch: no old scenes, the creator writes it
@@ -177,3 +179,23 @@ Note: DuckDuckGo and Tor are stronger on pure privacy. JioSphere wins on the com
 + web apps + JioCoins + Indian languages). Keep "trusted" as "మన జియో వాళ్ళది", not "most private".
 
 Decision: no detailed browser comparison in the reel (Tor etc. skipped). Just one simple line, 12b in Body v2.
+
+## Full script v5 (current)
+Order: hook (premium free) → how-to → web apps → JioCoins → VPN → wrap-up → closing. ~70 s
+
+| # | Part | On screen | Line |
+|---|---|---|---|
+| 1 | Hook | AVATAR | యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా ఫ్రీగా! |
+| 2 | Hook | AVATAR | యూట్యూబ్ వీడియో చూస్తుంటే మధ్యలో యాడ్… విసిగిపోతున్నారా? |
+| 3 | Hook | AVATAR | మంచి మూడ్‌లో స్పాటిఫై, వింక్, జియోసావన్‌లో సాంగ్స్ వింటుంటే — మధ్యలో యాడ్స్ వచ్చి మూడ్ మొత్తం ఖరాబ్ చేస్తున్నాయా? |
+| 4 | Hook | REC splash 0:00–0:02 | అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్ — మన జియోస్ఫియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే! |
+| 5 | Hook | NEW: song playing, no ad | ఇందులో యూట్యూబ్ వీడియోస్ యాడ్స్ లేకుండా చూడొచ్చు, సాంగ్స్ వినొచ్చు — |
+| 6 | Hook | NEW: lock phone, music on | ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు! (text pops: NO ADS ✅ BACKGROUND PLAY ✅ FREE ✅) |
+| 7 | Hook | AVATAR | నేను నెలల నుంచి ఇలానే వాడుతున్నా. ఇంకా యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియోసావన్ ప్రీమియంలకి డబ్బులు ఎందుకు వేస్ట్ చేసుకోవడం? |
+| 8 | How-to | REC 0:02 top bar zoom → REC 0:44–0:58 Web Apps → YouTube | ఎలా అంటే — జస్ట్ జియోస్ఫియర్ ఓపెన్ చేసి, పైన AD షీల్డ్ ఆన్‌లో ఉందో చూసుకోండి. వెబ్ యాప్స్‌లో యూట్యూబ్ ఓపెన్ చేయండి — యూట్యూబ్ యాప్‌లో కాదు, ఇక్కడి నుంచే. |
+| 9 | Bridge | AVATAR | ఇది మాత్రమే కాదు… ఇంకా 3 సూపర్ బెనిఫిట్స్ ఉన్నాయి. చివరి వరకు చూడండి! |
+| 10 | Web apps | REC 0:44–0:49 list (crop FreeMovies!) → fast cuts 1:40–1:58 | ఫస్ట్ — వెబ్ యాప్స్. జొమాటో, స్విగ్గీ, అమెజాన్, ఫ్లిప్‌కార్ట్, ప్రైమ్ వీడియో… అన్నీ ఇందులోనే. దాదాపు యాప్ లాగే పనిచేస్తాయి. సో ఇన్ని యాప్స్ ఇన్‌స్టాల్ చేయాల్సిన పనిలేదు — మీ ఫోన్ స్టోరేజ్ సేవ్! |
+| 11 | JioCoins | REC 0:20–0:23 JioCoin → wallet 0.00 | సెకండ్ — జియోకాయిన్స్. ఈ బ్రౌజర్‌లో టైమ్ స్పెండ్ చేస్తే కాయిన్స్ వస్తాయి. యాప్ ప్రకారం వాటిని రిడీమ్ చేసి ట్రాన్సాక్షన్స్‌లో సేవ్ చేసుకోవచ్చు. నిజం చెప్పాలంటే నేను ఇంకా ఎక్స్‌ప్లోర్ చేయలేదు — అందుకే నా వాలెట్‌లో జీరో! |
+| 12 | VPN | REC 0:10–0:13 VPN popup | థర్డ్ — VPN. 30 నిమిషాలు ఫ్రీగా ట్రై చేయొచ్చు. కనెక్ట్ చేస్తే ఇండియాలో అందుబాటులో లేని కంటెంట్ కూడా చూడొచ్చు. ఇంకా ఎక్కువ కావాలంటే VPN ప్రో తీసుకోవాలి. |
+| 13 | Wrap-up | AVATAR | యాడ్స్ లేవు, స్టోరేజ్ సేవ్, కాయిన్స్, VPN కూడా. వేరే బ్రౌజర్స్ కూడా ఉన్నాయి — కానీ ఇవన్నీ ఒకేచోట ఏదీ ఇవ్వట్లేదు. అందుకే నా ఒపీనియన్‌లో జియోస్ఫియర్ 100% బెస్ట్! |
+| 14 | Closing | AVATAR | మీరు జియోస్ఫియర్ వాడుతున్నారా? ఈ మూడింట్లో మీకు ఏది బాగా నచ్చింది? మీ వాలెట్‌లో కాయిన్స్ వచ్చాయా? కామెంట్స్‌లో చెప్పండి! ట్రై చేయాలనుకుంటే లింక్ బయోలో ఉంది. ఇలాంటి స్విఫ్ట్ ఫ్యాక్ట్స్ కోసం ఫాలో అవ్వండి — థాంక్యూ! |
