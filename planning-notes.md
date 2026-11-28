@@ -276,3 +276,20 @@ Same lines and shots as v10, shortened with the creator's own words only.
 7. SCREEN (JioCoin wallet): బ్రౌజ్ చేస్తే కాయిన్స్ కూడా వస్తాయి, వాటిని రీఛార్జ్ పర్పస్‌లో వాడుకోవచ్చు.
 8. AVATAR: ఏ బ్రౌజర్ కూడా ఇన్ని ఫీచర్స్ ఒకే దగ్గర ఇవ్వట్లేదు — జియోస్ఫియర్ మనలాంటివాళ్ళకి చాలా యూస్‌ఫుల్!
 9. AVATAR: మీరు ఆల్రెడీ వాడుతున్నారా? కామెంట్స్‌లో చెప్పండి. యూస్‌ఫుల్ అనిపిస్తే షేర్ చేయండి!
+
+## Recording 2 (Drive, 28 Nov 2026): 19.5 s file, picture ends at 16.9 s, silent
+| Time | What's on screen |
+|---|---|
+| 0–2 s | JioSphere home, Web Apps row scrolls (YT Shorts, MX Player, ChatGPT, Cricbuzz, YouTube…). Dove video ad in the home feed |
+| 3–4 s | Long-press a web app: Edit / Remove web app / **Add to home screen** |
+| 5–6 s | "JioSphere — YouTube 1×1 — Add" dialog |
+| 9–11 s | Phone home screen shows the new **YouTube icon** (JioSphere badge), like an installed app |
+| 12–15 s | Tap it: YouTube opens and loads (Shorts, videos) |
+| 16.0–16.9 s | ⚠️ **Paytm ad banner** ("Paytm — Open", with the ad "i" icon) at the bottom, below YouTube's tab bar |
+| 16.9 s → | Picture stops (phone likely locked; screen recording can't capture the lock) |
+
+Notes:
+- Don't use 16.0 s onward, or crop the bottom banner
+- The banner is an ad on screen while line 5 says "ఒక్క యాడ్ కూడా రాదు". Safer: "వీడియోస్ మధ్యలో ఒక్క యాడ్ కూడా రాదు" (creator to decide)
+- 3–15 s (add to home screen → open like an app) is a strong clip for lines 5–6
+- Still missing: a song or video actually playing with no ad break; the phone-lock background play (second phone)
