@@ -2,7 +2,7 @@
 
 Status: still planning. Don't build anything until the creator says "build".
 
-**Current script: see "Full script v7" at the bottom.** Sections in between are earlier drafts and research.
+**Current script: see "Full script v8" at the bottom.** Sections in between are earlier drafts and research.
 
 ## Decisions so far
 - Language: Tenglish, the creator's own slang
@@ -206,7 +206,7 @@ If a viewer comments that ads still come: Settings → Privacy & Security → Ad
 Decision: no "super duper benefit / check the first comment" teaser. Piracy (FreeMovies) is not shown or mentioned
 anywhere, including comments. Script v6 stays as is.
 
-## Full script v7 (current: 60 s trim, draft for the final read with the creator)
+## Full script v7 (60 s trim, superseded by v8)
 Measured: 127 words, ~58–62 s. Same order as v6. On-screen column same as v6.
 
 | # | Part | On screen | Line |
@@ -227,3 +227,27 @@ Measured: 127 words, ~58–62 s. Same order as v6. On-screen column same as v6.
 
 Cut from v6 (can add back if there's time): "మంచి మూడ్‌లో", Swiggy/Prime Video, "దాదాపు యాప్ లాగే పనిచేస్తాయి",
 "redeem to save on transactions", "100%", the extra closing questions.
+
+## Full script v8 (current: creator's own words)
+Hook = creator's FINAL text (only typo fixes: విసిగిపోయాం, యూజ్ చేస్తున్నా). Body = creator's draft, tightened by Claude, pending creator OK.
+Measured: hook ~33 s + body ~41 s = **~74 s** (the creator's raw body alone was ~71 s, so ~104 s total).
+
+| # | Part | On screen | Line |
+|---|---|---|---|
+| 1 | Hook ✅ | AVATAR | యూట్యూబ్ ప్రీమియం ఫీచర్స్ ఒక్క రూపాయి కట్టకుండా వాడొచ్చు. |
+| 2 | Hook ✅ | AVATAR | యూట్యూబ్‌లో వీడియోస్ చూస్తున్నప్పుడు మధ్యలో యాడ్స్‌తో విసిగిపోయాం. స్పాటిఫై, వింక్, జియో సావన్‌లో సాంగ్స్ వింటుంటే యాడ్స్ వచ్చి మన మూడ్‌ని మొత్తం ఖరాబ్ చేస్తాయి. |
+| 3 | Hook ✅ | REC splash | ఇవన్నీ ప్రాబ్లమ్స్‌కి ఒకటే సొల్యూషన్ మన జియోస్పియర్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే. |
+| 4 | Hook ✅ | NEW: song playing → phone lock | ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్, యాడ్స్ లేకుండా చూడొచ్చు, వినొచ్చు. ఫోన్ లాక్ చేసినా వీడియోసు ఆగవు, మ్యూజిక్ ఆగదు. |
+| 5 | Hook ✅ | AVATAR | నేను యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియో సావన్ ప్రీమియంలు ఏవీ లేకుండానే చాలా నెలల నుండి ఈ ప్రీమియం ఫీచర్స్ యూజ్ చేస్తున్నా. |
+| 6 | How-to | REC Web Apps → YouTube → Shorts (1:01–1:07) | ఎలానో చూడండి — వెబ్ యాప్స్‌లోకి వెళ్ళి యూట్యూబ్ ఓపెన్ చేయండి. వీడియోస్ చూడండి, సాంగ్స్ పెట్టుకోండి, షార్ట్స్ కూడా చూడొచ్చు — ఒక్క యాడ్ కూడా రాదు. |
+| 7 | Web apps | REC list (crop FreeMovies) → fast cuts 1:40–1:58 | వీటితో పాటు జొమాటో, అమెజాన్, ఫ్లిప్‌కార్ట్… ఇలా చాలా వెబ్ యాప్స్ ఇక్కడే ఉన్నాయి. ఏ యాప్ ఇన్‌స్టాల్ చేయనక్కర్లేదు — ఇక్కడే లాగిన్ చేసి సేమ్ యాప్ లాగానే వాడుకోవచ్చు. |
+| 8 | JioCoins | REC JioCoin → wallet | ఇంకో మెయిన్ బెనిఫిట్ — బ్రౌజ్ చేస్తే జియో కాయిన్స్ కూడా వస్తాయి. వాటిని రిడీమ్ చేసి సేవ్ చేసుకోవచ్చు అని యాప్‌లోనే చెప్తున్నారు. |
+| 9 | Wrap-up | AVATAR | ఇంకా చాలా బ్రౌజర్స్ ఉన్నాయి, బట్ ఏ బ్రౌజర్ కూడా ఇన్ని ఫీచర్స్ ఒకే దగ్గర ఇవ్వట్లేదు. సో నా ఒపీనియన్‌లో — జియోస్ఫియర్ ఈస్ ద బెస్ట్! |
+| 10 | Closing | AVATAR | మీరు వాడుతున్నారా? మీకు ఏ ఫీచర్ బాగా నచ్చింది? కామెంట్స్‌లో చెప్పండి. థాంక్ యూ! |
+
+Open points:
+- Recharge: the creator wants "JioCoinsతో రీఛార్జ్". Not confirmed: no official Jio statement; 2026 sources conflict (some guides list
+  recharge discounts, the latest says redemption is still limited). The creator should check the Rewards/Redeem section in their app.
+  If recharge is listed there, use: ఈ కాయిన్స్‌తో రీఛార్జ్ చేసుకునేటప్పుడు రిడీమ్ చేసుకోవచ్చు.
+- Optional add to closing: "ఫాలో అవ్వండి" (+1 s)
+- 60 s would need ~14 s more cut from the body (e.g. drop the login sentence and shorten the wrap-up). Creator to decide.
