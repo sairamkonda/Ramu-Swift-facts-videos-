@@ -78,5 +78,8 @@ Edit notes:
 సాంగ్స్ వింటున్నప్పుడు యాడ్స్ మిమ్మల్ని విసిగిస్తున్నాయా? మీ మూడ్ని ఖరాబ్ చేస్తున్నాయా? అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్.
 అదే మన జియోస్పియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళది.
 
-Open question: the ad blocker works only inside the browser, not in the JioSaavn / Wynk / Spotify apps.
-Has the creator played those three inside JioSphere without ads? If not, test them or drop them from the hook.
+Resolved: the point is not blocking ads inside JioSaavn / Wynk / Spotify. It's that you can stop using them:
+listen to music on YouTube inside JioSphere instead (no ads, background play), so you don't need their Premium.
+The hook needs a bridge line so viewers don't think it blocks ads inside those apps. Suggested addition:
+ఇందులో యూట్యూబ్ ఓపెన్ చేసి సాంగ్స్ వినండి — యాడ్స్ రావు, ఫోన్ లాక్ చేసినా మ్యూజిక్ ఆగదు.
+నేను నెలల నుంచి ఇలానే వింటున్నా. ఇంకా జియోసావన్, వింక్, స్పాటిఫై ప్రీమియం ఎందుకు?
