@@ -67,3 +67,16 @@ Status: still planning. Don't build anything until the creator says "build".
 Edit notes:
 - The Web Apps list (REC 0:44–0:49) shows the "FreeMovies" tile: blur or crop it
 - The home page (REC 0:03 onward) shows the Dove video ad: use only the first frames, or crop
+
+## Thumbnail idea (parked)
+- "Grab YouTube Premium for free". Parked for later
+- Flag: it isn't actually Premium (no YouTube app, no downloads, no YouTube Music app). Safer wording to discuss later:
+  "YouTube Premium features FREE?" or "No ads + background play FREE"
+
+## Hook v2 (creator's words, Telugu script)
+మీరు యూట్యూబ్ వీడియోస్ చూస్తున్నప్పుడు యాడ్స్తో విసిగిపోతున్నారా? మీరు మంచి మూడ్లో జియో సావన్, వింక్ అండ్ స్పాటిఫైలో
+సాంగ్స్ వింటున్నప్పుడు యాడ్స్ మిమ్మల్ని విసిగిస్తున్నాయా? మీ మూడ్ని ఖరాబ్ చేస్తున్నాయా? అయితే ఇవన్నిటికీ ఒకటే సొల్యూషన్.
+అదే మన జియోస్పియర్ వెబ్ బ్రౌజర్. ఇది మన జియో వాళ్ళది.
+
+Open question: the ad blocker works only inside the browser, not in the JioSaavn / Wynk / Spotify apps.
+Has the creator played those three inside JioSphere without ads? If not, test them or drop them from the hook.
