@@ -132,3 +132,15 @@ Open questions for the creator:
 - VPN: is the 30 min free once, or every day? Can you pick a country? (To say "any country", record choosing one.)
 - JioCoins: the app says "redeem to save on transactions", not recharge. Use "recharge" only if the app or Jio actually says it.
 - On YouTube Shorts, say "డిస్క్రిప్షన్‌లో లింక్" instead of "బయోలో".
+
+## Body v2 (current order): VPN → JioCoins → Web apps → closing
+(The creator's order. The "best browser" line moved to the end of web apps, so it wraps up all 3 benefits.)
+
+| # | On screen | Line |
+|---|---|---|
+| 8 | AVATAR (bridge) | ఇది మాత్రమే కాదు… ఇంకా 3 సూపర్ బెనిఫిట్స్ ఉన్నాయి. చివరి వరకు చూడండి! |
+| 9 | REC top bar zoom → Web Apps → YouTube | జస్ట్ జియోస్ఫియర్ ఓపెన్ చేసి, పైన AD షీల్డ్ ఆన్‌లో ఉందో చూసుకోండి. వెబ్ యాప్స్‌లో యూట్యూబ్ ఓపెన్ చేయండి — యూట్యూబ్ యాప్‌లో కాదు, ఇక్కడి నుంచే. |
+| 10 | REC 0:10–0:13 VPN popup | ఫస్ట్ బెనిఫిట్ — VPN. 30 నిమిషాలు ఫ్రీ. కనెక్ట్ చేస్తే ఇండియాలో అందుబాటులో లేని కంటెంట్ కూడా చూడొచ్చు. ఇంకా ఎక్కువ కావాలంటే VPN ప్రో తీసుకోవాలి. |
+| 11 | REC 0:20–0:23 JioCoin → wallet 0.00 | సెకండ్ — జియోకాయిన్స్. ఈ బ్రౌజర్‌లో టైమ్ స్పెండ్ చేస్తే కాయిన్స్ వస్తాయి. యాప్ ప్రకారం వాటిని రిడీమ్ చేసి ట్రాన్సాక్షన్స్‌లో సేవ్ చేసుకోవచ్చు. నిజం చెప్పాలంటే నేను ఇంకా ఎక్స్‌ప్లోర్ చేయలేదు — అందుకే నా వాలెట్‌లో జీరో! |
+| 12 | REC Web Apps list (crop FreeMovies) → fast cuts 1:40–1:58 | థర్డ్ — వెబ్ యాప్స్. జొమాటో, స్విగ్గీ, అమెజాన్, ఫ్లిప్‌కార్ట్, ప్రైమ్ వీడియో… అన్నీ ఇందులోనే. దాదాపు యాప్ లాగే పనిచేస్తాయి. సో ఇన్ని యాప్స్ ఇన్‌స్టాల్ చేయాల్సిన పనిలేదు — మీ ఫోన్ స్టోరేజ్ సేవ్! యాడ్స్ లేవు, కాయిన్స్ ఇస్తున్నారు, స్టోరేజ్ కూడా సేవ్ — నా దృష్టిలో ఇది 100% బెస్ట్ బ్రౌజర్! |
+| 13 | AVATAR (closing) | మీరు జియోస్ఫియర్ వాడుతున్నారా? ఈ మూడింట్లో మీకు ఏది బాగా నచ్చింది? మీ వాలెట్‌లో కాయిన్స్ వచ్చాయా? కామెంట్స్‌లో చెప్పండి! ట్రై చేయాలనుకుంటే లింక్ బయోలో ఉంది. ఇలాంటి స్విఫ్ట్ ఫ్యాక్ట్స్ కోసం ఫాలో అవ్వండి — థాంక్యూ! |
