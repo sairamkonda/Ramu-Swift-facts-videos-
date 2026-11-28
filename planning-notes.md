@@ -2,7 +2,7 @@
 
 Status: still planning. Don't build anything until the creator says "build".
 
-**Current script: see "Full script v9" at the bottom (also in the Claude doc "JioSphere Reel Script").** Sections in between are earlier drafts and research.
+**Current script: see "Full script v10" at the bottom (also in the Claude doc "JioSphere Reel Script").** Sections in between are earlier drafts and research.
 
 ## Decisions so far
 - Language: Tenglish, the creator's own slang
@@ -251,14 +251,14 @@ Open points:
 - Optional add to closing: "ఫాలో అవ్వండి" (+1 s)
 - 60 s would need ~14 s more cut from the body (e.g. drop the login sentence and shorten the wrap-up). Creator to decide.
 
-## Full script v9 (current, matches the creator's edits in the doc "JioSphere Reel Script")
-~80 s. All in Telugu script. Recharge line kept as the creator wrote it (still not confirmed by Jio).
+## Full script v10 (current, matches the creator's edits in the doc "JioSphere Reel Script")
+~85 s. All in Telugu script. Open flag: "అఫీషియల్ గానే" in line 4 (it isn't official YouTube Premium; suggest "ఫ్రీగానే"). Recharge line kept as the creator wrote it (still not confirmed by Jio).
 
-1. AVATAR: యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా వాడొచ్చు! యూట్యూబ్ వీడియోస్ మధ్యలో యాడ్స్‌తో విసిగిపోయారా? స్పాటిఫై, వింక్, జియో సావన్‌లో సాంగ్స్ మధ్యలో యాడ్స్ వచ్చి మీ మూడ్‌ని మొత్తం ఖరాబ్ చేస్తున్నాయా?
-2. SCREEN (splash): ఇవన్నీ ప్రాబ్లమ్స్‌కి ఒకటే సొల్యూషన్ మన జియోస్పియర్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే.
+1. AVATAR: యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా వాడొచ్చు! యాప్స్ వల్ల ఫోన్ స్టోరేజ్ ఫుల్ అవుతుందా? యూట్యూబ్ వీడియోస్ మధ్యలో యాడ్స్‌తో విసిగిపోయారా? స్పాటిఫై, వింక్, జియో సావన్‌లో సాంగ్స్ మధ్యలో యాడ్స్ వచ్చి మీ మూడ్‌ని మొత్తం ఖరాబ్ చేస్తున్నాయా?
+2. SCREEN (splash): అయితే ఇవన్నీ ప్రాబ్లమ్స్‌కి ఒకటే సొల్యూషన్ జియోస్పియర్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే.
 3. SCREEN (song playing, phone lock): ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్, యాడ్స్ లేకుండా చూడొచ్చు, వినొచ్చు. ఫోన్ లాక్ చేసినా వీడియోసు ఆగవు, మ్యూజిక్ ఆగదు.
-4. AVATAR: నేను యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియో సావన్ ప్రీమియంలు ఏవీ లేకుండానే చాలా నెలల నుండి ఈ ప్రీమియం ఫీచర్స్ యూజ్ చేస్తున్నా.
-5. SCREEN (Web Apps, YouTube, Shorts): ఎలానో చూడండి — వెబ్ యాప్స్‌లోకి వెళ్ళి యూట్యూబ్ ఓపెన్ చేయండి. వీడియోస్ చూడండి, సాంగ్స్ పెట్టుకోండి, షార్ట్స్ కూడా చూడొచ్చు — ఒక్క యాడ్ కూడా రాదు.
+4. AVATAR: నేను యూట్యూబ్ ప్రీమియం, స్పాటిఫై, వింక్, జియో సావన్ ప్రీమియంలు ఏవీ లేకుండానే చాలా నెలల నుండి ఈ ప్రీమియం ఫీచర్స్ అఫీషియల్ గానే యూజ్ చేస్తున్నా.
+5. SCREEN (Web Apps, YouTube, Shorts): అది ఎలానో చూడండి — జియోస్పియర్ యాప్ ఇన్‌స్టాల్ చేస్కొని — వెబ్ యాప్స్‌లోకి వెళ్ళి యూట్యూబ్ ఓపెన్ చేయండి. వీడియోస్ చూడండి, సాంగ్స్ పెట్టుకోండి, షార్ట్స్ కూడా చూడొచ్చు — ఒక్క యాడ్ కూడా రాదు.
 6. SCREEN (Web Apps list, Zomato, Amazon, Flipkart): వీటితో పాటు జొమాటో, అమెజాన్, ఫ్లిప్‌కార్ట్… ఇలా చాలా వెబ్ యాప్స్ ఇక్కడే ఉన్నాయి. ఏ యాప్ ఇన్‌స్టాల్ చేయనక్కర్లేదు — ఇక్కడే లాగిన్ చేసి సేమ్ యాప్ లాగానే వాడుకోవచ్చు. దీనితో ఫోన్ స్టోరేజ్ చాలా సేవ్ అవుతుంది.
 7. SCREEN (JioCoin wallet): ఇంకో మెయిన్ బెనిఫిట్ — బ్రౌజ్ చేసినా, ఎంత టైమ్ ఈ యాప్‌లో ఉంటే దానికి కాయిన్స్ కూడా వస్తాయి. వాటిని రీఛార్జ్ పర్పస్‌లో వాడుకోవచ్చు.
 8. AVATAR: దీనిలా ఇంకా చాలా బ్రౌజర్స్ ఉన్నాయి, బట్ ఏ బ్రౌజర్ కూడా ఇన్ని ఫీచర్స్ ఒకే దగ్గర ఇవ్వట్లేదు. సో నా ఒపీనియన్‌లో — జియోస్ఫియర్ మనలాంటివాళ్ళకి చాలా యూస్‌ఫుల్!
