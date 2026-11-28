@@ -144,3 +144,13 @@ Open questions for the creator:
 | 11 | REC 0:20–0:23 JioCoin → wallet 0.00 | సెకండ్ — జియోకాయిన్స్. ఈ బ్రౌజర్‌లో టైమ్ స్పెండ్ చేస్తే కాయిన్స్ వస్తాయి. యాప్ ప్రకారం వాటిని రిడీమ్ చేసి ట్రాన్సాక్షన్స్‌లో సేవ్ చేసుకోవచ్చు. నిజం చెప్పాలంటే నేను ఇంకా ఎక్స్‌ప్లోర్ చేయలేదు — అందుకే నా వాలెట్‌లో జీరో! |
 | 12 | REC Web Apps list (crop FreeMovies) → fast cuts 1:40–1:58 | థర్డ్ — వెబ్ యాప్స్. జొమాటో, స్విగ్గీ, అమెజాన్, ఫ్లిప్‌కార్ట్, ప్రైమ్ వీడియో… అన్నీ ఇందులోనే. దాదాపు యాప్ లాగే పనిచేస్తాయి. సో ఇన్ని యాప్స్ ఇన్‌స్టాల్ చేయాల్సిన పనిలేదు — మీ ఫోన్ స్టోరేజ్ సేవ్! యాడ్స్ లేవు, కాయిన్స్ ఇస్తున్నారు, స్టోరేజ్ కూడా సేవ్ — నా దృష్టిలో ఇది 100% బెస్ట్ బ్రౌజర్! |
 | 13 | AVATAR (closing) | మీరు జియోస్ఫియర్ వాడుతున్నారా? ఈ మూడింట్లో మీకు ఏది బాగా నచ్చింది? మీ వాలెట్‌లో కాయిన్స్ వచ్చాయా? కామెంట్స్‌లో చెప్పండి! ట్రై చేయాలనుకుంటే లింక్ బయోలో ఉంది. ఇలాంటి స్విఫ్ట్ ఫ్యాక్ట్స్ కోసం ఫాలో అవ్వండి — థాంక్యూ! |
+
+## VPN fact check (28 Nov 2026)
+- Online (Play Store listing, APKMirror; latest version 8.0.1 dated 30 Oct 2026; Play listing updated 25 Nov 2026):
+  "built-in VPN … is free!". Third-party reviews say it is ad-supported: watch a short ad to switch it on.
+  One older review says a few hours or a full day per activation
+- Nothing found online about "30 min free", a daily limit, "VPN Pro", its price, or which countries you can pick
+- The creator's app (recording 0:10) shows "Buy VPN Pro" / "Get 30 min Free", so the model looks newer than the web sources
+- Can't confirm "per day" from the internet. Test in the app: tap "Get 30 min Free", then check whether it's offered again
+  the next day; tap "Buy VPN Pro" to see the price; check for a country picker
+- Safe script line until tested: VPN కూడా ఉంది — 30 నిమిషాలు ఫ్రీగా ట్రై చేయొచ్చు. ఇంకా ఎక్కువ కావాలంటే VPN ప్రో తీసుకోవాలి.
