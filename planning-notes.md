@@ -9,7 +9,12 @@ Status: still planning. Don't build anything until the creator says "build".
 
 ## Creator's own experience
 - Has used JioSphere for many months and never saw an ad on YouTube or any other web app inside it
+- Also plays YouTube music in the background with the phone locked, ad-free, and has done so for months.
+  This is a big hook point, because background play is normally a YouTube Premium feature
 - Say it as personal experience ("naa experience lo…"), not as a guarantee
+- Background play caveat: YouTube has been shutting down background-play workarounds in browsers
+  (India TV News, Feb 2026), so it may stop working anytime. It also makes the YouTube upload riskier
+  than an Instagram Reel
 
 ## What the screen recording shows (2:06, silent)
 | Time | What's on screen |
@@ -34,5 +39,7 @@ Status: still planning. Don't build anything until the creator says "build".
 
 ## Shots still needed
 - A song or long video playing in JioSphere with no ad break (10–15 s)
+- Background play proof: start a song, lock the phone, show the lock-screen player still playing.
+  A screen recording may go black when the phone locks, so film it with a second phone
 - Optional: the same video in the YouTube app showing an ad, for a side-by-side
 - Optional: Settings → Privacy & Security → Ad Blocker toggle
