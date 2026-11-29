@@ -1,6 +1,6 @@
 # Posting kit: JioSphere reel
 
-Draft text for when the reel is ready. Edit it into your own slang.
+**The final upload text is in [`upload.txt`](upload.txt)** (in Telugu script, with the app name kept out of the title, caption and thumbnail). The text below is the earlier draft.
 
 ## Instagram Reel caption
 
