@@ -3,7 +3,7 @@
 
   python3 videos/jiosphere-browser/make_thumbnail.py [--face wow|laugh]
 
-Reads the HeyGen render and screen recording from sources/, writes thumbnail.jpg next to this file.
+Reads the HeyGen render from sources/ and the logo from brand/, writes thumbnail.jpg next to this file.
 Key text sits inside the centre 3:4 area, so Instagram's profile-grid crop keeps it.
 """
 import argparse
@@ -76,16 +76,6 @@ def no_ads_badge(size=230):
     return im.rotate(-10, resample=Image.BICUBIC, expand=True)
 
 
-def app_icon(rec1, size=120):
-    frame = grab(rec1, t=0.05)
-    icon = frame.crop((346, 1006, 733, 1393)).resize((size, size), Image.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).ellipse([0, 0, size - 1, size - 1], fill=255)
-    out = Image.new("RGBA", (size, size))
-    out.paste(icon, (0, 0), mask)
-    return out
-
-
 def logo_badge(width=300):
     """Crisp channel badge cut from the full-size logo (navy card, rounded, thin border)."""
     logo = Image.open(HERE.parents[1] / "brand" / "the-ramu-swift-facts-logo.webp").convert("RGB")
@@ -128,17 +118,8 @@ def make(face_name="wow"):
     bb = text_center(d, bb[3] + 6, "FEATURES", font(BLACK, 112), WHITE, stroke=6)
     bb = text_center(d, bb[3] + 2, "FREE?", font(BLACK, 285), YELLOW, stroke=10)
 
-    # app line: real JioSphere icon + name
-    icon = app_icon(src / "rec1.mp4")
-    f = font(BOLD, 62)
-    label = "JioSphere Browser"
-    tw = d.textlength(label, font=f)
-    total = icon.width + 22 + tw
-    x = int((W - total) / 2)
-    y = bb[3] + 24
-    d.rounded_rectangle([x - 26, y - 14, x + total + 30, y + icon.height + 14], radius=80, fill=(255, 255, 255))
-    im.paste(icon, (x, y), icon)
-    d.text((x + icon.width + 22, y + icon.height // 2), label, font=f, fill=INK, anchor="lm")
+    # mystery line: no app name on the thumbnail, the video reveals it
+    pill(d, W // 2, bb[3] + 26, "ఈ ఒక్క యాప్‌తో!", font(TELUGU, 64), INK, WHITE, pad=(44, 18), radius=60)
 
     # channel badge, top-left, inside the 3:4 safe area
     lb = logo_badge(300)
