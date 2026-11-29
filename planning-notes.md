@@ -269,7 +269,7 @@ Same lines and shots as v10, shortened with the creator's own words only.
 
 1. AVATAR: యూట్యూబ్ ప్రీమియం ఫీచర్స్… ఒక్క రూపాయి కట్టకుండా వాడొచ్చు! యాప్స్ వల్ల ఫోన్ స్టోరేజ్ ఫుల్ అవుతుందా? యూట్యూబ్ వీడియోస్ మధ్యలో యాడ్స్‌తో విసిగిపోయారా? స్పాటిఫై, వింక్, జియో సావన్‌లో సాంగ్స్ మధ్యలో యాడ్స్ వచ్చి మీ మూడ్ ఖరాబ్ చేస్తున్నాయా?
 2. SCREEN (splash): అయితే ఇవన్నీ ప్రాబ్లమ్స్‌కి ఒకటే సొల్యూషన్ జియోస్పియర్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే.
-3. SCREEN (song playing, phone lock): ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్ యాడ్స్ లేకుండా చూడొచ్చు, వినొచ్చు. ఫోన్ లాక్ చేసినా వీడియోసు ఆగవు, మ్యూజిక్ ఆగదు.
+3. SCREEN (laptop: song playing, then lock screen): ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్ యాడ్స్ లేకుండా చూడొచ్చు, వినొచ్చు. ఫోన్ అయినా, ల్యాప్‌టాప్ అయినా — లాక్ చేసినా వీడియోసు ఆగవు, మ్యూజిక్ ఆగదు.
 4. AVATAR: నేను చాలా నెలల నుండి ఈ ప్రీమియం ఫీచర్స్ ఫ్రీగానే యూజ్ చేస్తున్నా.
 5. SCREEN (Web Apps, YouTube): జియోస్పియర్ యాప్ ఇన్‌స్టాల్ చేస్కొని — వెబ్ యాప్స్‌లో యూట్యూబ్ ఓపెన్ చేయండి. వీడియోస్ మధ్యలో ఒక్క యాడ్ కూడా రాదు.
 6. SCREEN (Web Apps list, add to home screen [recording 2, 3–11 s], Zomato, Amazon, Flipkart): జొమాటో, అమెజాన్, ఫ్లిప్‌కార్ట్… ఇలా చాలా వెబ్ యాప్స్ ఇక్కడే ఉన్నాయి. మనం ఏ యాప్‌ని అయినా ఇలా హోమ్ స్క్రీన్‌కి యాడ్ చేస్కోవచ్చు. ఏ యాప్ ఇన్‌స్టాల్ చేయనక్కర్లేదు — ఫోన్ స్టోరేజ్ చాలా సేవ్ అవుతుంది.
@@ -319,3 +319,5 @@ Recording sources (Drive links are in the chat, not stored in git): rec1 = 2:06 
   the pause button). The weather widget's area name is blurred
 - ⚠️ Line 3 says "ఫోన్ లాక్ చేసినా" but these show a laptop. On a laptop, any browser keeps playing when locked; the Premium-only
   part is background play on a **phone**. Creator to decide: film the phone version, or change the line to mention laptop
+
+Decision (29 Nov): line 3 now says phone or laptop; the laptop clips are used for it.
