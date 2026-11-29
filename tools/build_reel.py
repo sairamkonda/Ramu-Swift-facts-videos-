@@ -226,6 +226,9 @@ class Builder:
             "-r", str(self.fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
             "-pix_fmt", "yuv420p", str(out)]
         run(cmd)
+        got = int(probe(out, "stream=nb_frames")[0])
+        if got != frames:  # a short piece would shift every later line against the voice
+            raise SystemExit(f"{out.name}: rendered {got} frames, expected {frames}")
 
     def cover_crop(self, w, h):
         target = self.W / self.H
@@ -242,7 +245,8 @@ class Builder:
         self.encode(["-loop", "1", "-i", str(png)], graph, frames, out)
         return out
 
-    def piece_video(self, path, t_in, t_out, frames, blur=(), crop=None, ring=None, speed=True, zoom=False):
+    def piece_video(self, path, t_in, t_out, frames, blur=(), crop=None, ring=None, speed=True, zoom=False,
+                    fit="cover"):
         self.n += 1
         out = self.tmp / f"p{self.n:03d}.mp4"
         sw, sh = video_size(path)
@@ -262,8 +266,16 @@ class Builder:
                      f"[a{i}][bb{i}]overlay={x}:{y}[c{i+1}]")
             cur = f"c{i+1}"
         cx, cy, cw, ch = self.edl["crops"][crop] if isinstance(crop, str) else (crop or self.cover_crop(sw, sh))
-        g.append(f"[{cur}]crop={cw}:{ch}:{cx}:{cy},scale={self.W}:{self.H}:flags=lanczos,setsar=1,"
-                 f"setpts=PTS*{k:.4f}[s]")
+        if fit == "contain":  # whole region visible, centred over a blurred, darkened copy of itself
+            W, H = self.W, self.H
+            g.append(f"[{cur}]crop={cw}:{ch}:{cx}:{cy},split[f0][b0];"
+                     f"[b0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                     f"boxblur=luma_radius=30:luma_power=3:chroma_radius=20:chroma_power=3,eq=brightness=-0.18[bgb];"
+                     f"[f0]scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos[fgs];"
+                     f"[bgb][fgs]overlay=(W-w)/2:(H-h)/2,setsar=1,setpts=PTS*{k:.4f},fps={self.fps}[s]")
+        else:
+            g.append(f"[{cur}]crop={cw}:{ch}:{cx}:{cy},scale={self.W}:{self.H}:flags=lanczos,setsar=1,"
+                     f"setpts=PTS*{k:.4f},fps={self.fps}[s]")
         cur = "s"
         inputs = ["-ss", f"{t_in:.3f}", "-t", f"{src_len:.3f}", "-i", str(path)]
         if ring:
@@ -333,7 +345,7 @@ class Builder:
                 _, p, t_in, t_out, o = spec
                 pieces.append(self.piece_video(p, t_in, t_out, f, blur=o.get("blur", ()),
                                                crop=o.get("crop"), ring=o.get("ring"),
-                                               zoom=o.get("zoom", False)))
+                                               zoom=o.get("zoom", False), fit=o.get("fit", "cover")))
         return pieces
 
     # ------------------------------------------------------------ captions --

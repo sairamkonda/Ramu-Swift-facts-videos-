@@ -310,3 +310,12 @@ Waiting on the creator (share as Drive links):
 4. Optional `music.mp3`
 
 Recording sources (Drive links are in the chat, not stored in git): rec1 = 2:06 screen recording, rec2 = add-to-home-screen clip.
+
+## Laptop clips (29 Nov 2026), filmed with a second phone, 4K landscape with sound
+- Clip A (10.5 s): YouTube cricket highlights playing in JioSphere for **Windows PC**, then Win lock screen; media widget still playing
+- Clip B (17.4 s): Telugu song (Yeshanagula, The Paradise) playing, then lock screen at 12 s; media widget still playing.
+  Audio level stays the same after the lock, so the music really continues
+- Wired into line 3 of the edit list: B 0.3–11.3 s (player centred over blurred background) + B 12.6–17.3 s (lock screen, ring on
+  the pause button). The weather widget's area name is blurred
+- ⚠️ Line 3 says "ఫోన్ లాక్ చేసినా" but these show a laptop. On a laptop, any browser keeps playing when locked; the Premium-only
+  part is background play on a **phone**. Creator to decide: film the phone version, or change the line to mention laptop

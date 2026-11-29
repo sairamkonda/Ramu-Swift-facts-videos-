@@ -1,7 +1,10 @@
 {
   "title": "JioSphere browser",
   "output": "jiosphere-reel",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "sources": {
     "rec1": "sources/rec1.mp4",
@@ -9,20 +12,73 @@
     "heygen": "sources/heygen.mp4",
     "song": "sources/song.mp4",
     "lock": "sources/lock.mp4",
-    "music": "sources/music.mp3"
+    "music": "sources/music.mp3",
+    "laptop": "sources/laptop_song_lock.mp4",
+    "laptop_cricket": "sources/laptop_cricket_lock.mp4"
   },
   "boxes": {
-    "vpn_icon": [895, 165, 140, 140],
-    "dove_ad": [15, 1235, 1050, 770],
-    "dove_below_menu": [15, 1458, 1050, 547],
-    "dove_left_of_menu": [15, 1235, 218, 225],
-    "dove_right_of_menu": [868, 1235, 197, 225],
-    "freemovies_tile": [540, 1255, 520, 190]
+    "vpn_icon": [
+      895,
+      165,
+      140,
+      140
+    ],
+    "dove_ad": [
+      15,
+      1235,
+      1050,
+      770
+    ],
+    "dove_below_menu": [
+      15,
+      1458,
+      1050,
+      547
+    ],
+    "dove_left_of_menu": [
+      15,
+      1235,
+      218,
+      225
+    ],
+    "dove_right_of_menu": [
+      868,
+      1235,
+      197,
+      225
+    ],
+    "freemovies_tile": [
+      540,
+      1255,
+      520,
+      190
+    ],
+    "lock_location": [
+      1395,
+      1230,
+      275,
+      110
+    ]
   },
   "crops": {
-    "top_zoom": [140, 0, 700, 1245],
-    "dialog": [0, 480, 1080, 1920],
-    "home_icon_zoom": [310, 1120, 720, 1280]
+    "top_zoom": [
+      140,
+      0,
+      700,
+      1245
+    ],
+    "dialog": [
+      0,
+      480,
+      1080,
+      1920
+    ],
+    "home_icon_zoom": [
+      310,
+      1120,
+      720,
+      1280
+    ]
   },
   "lines": [
     {
@@ -35,7 +91,13 @@
       "kind": "screen",
       "text": "అయితే ఇవన్నీ ప్రాబ్లమ్స్‌కి ఒకటే సొల్యూషన్ జియోస్పియర్ బ్రౌజర్. ఇది మన జియో వాళ్ళదే.",
       "clips": [
-        {"src": "rec1", "in": 0.0, "out": 1.7, "zoom": true, "note": "JioSphere splash"}
+        {
+          "src": "rec1",
+          "in": 0.0,
+          "out": 1.7,
+          "zoom": true,
+          "note": "JioSphere splash"
+        }
       ]
     },
     {
@@ -43,10 +105,41 @@
       "kind": "screen",
       "text": "ఇందులో యూట్యూబ్ వీడియోస్, సాంగ్స్ యాడ్స్ లేకుండా చూడొచ్చు, వినొచ్చు. ఫోన్ లాక్ చేసినా వీడియోసు ఆగవు, మ్యూజిక్ ఆగదు.",
       "clips": [
-        {"src": "song", "optional": true, "weight": 0.55, "note": "NEW: song playing, no ad break",
-         "fallback": {"src": "rec1", "in": 64.9, "out": 67.9, "note": "stand-in: YT Shorts playing in JioSphere"}},
-        {"src": "lock", "optional": true, "weight": 0.45, "note": "NEW: phone locked, music still playing",
-         "placeholder": "PHONE-LOCK CLIP\nlock the phone, music keeps playing\n(film with a second phone)"}
+        {
+          "src": "laptop",
+          "in": 0.3,
+          "out": 11.3,
+          "crop": [
+            0,
+            150,
+            2600,
+            1550
+          ],
+          "fit": "contain",
+          "weight": 0.55,
+          "note": "laptop: Telugu song playing in JioSphere (PC), no ad"
+        },
+        {
+          "src": "laptop",
+          "in": 12.6,
+          "out": 17.3,
+          "crop": [
+            1240,
+            0,
+            1216,
+            2160
+          ],
+          "ring": [
+            799,
+            1607,
+            95
+          ],
+          "weight": 0.45,
+          "note": "laptop locked: lock-screen media widget still playing the song",
+          "blur": [
+            "lock_location"
+          ]
+        }
       ]
     },
     {
@@ -59,9 +152,27 @@
       "kind": "screen",
       "text": "జియోస్పియర్ యాప్ ఇన్‌స్టాల్ చేస్కొని — వెబ్ యాప్స్‌లో యూట్యూబ్ ఓపెన్ చేయండి. వీడియోస్ మధ్యలో ఒక్క యాడ్ కూడా రాదు.",
       "clips": [
-        {"src": "rec1", "in": 46.8, "out": 48.9, "blur": ["freemovies_tile"], "note": "Web Apps list, tap YouTube"},
-        {"src": "rec1", "in": 49.0, "out": 49.5, "note": "Loading YouTube"},
-        {"src": "rec1", "in": 51.6, "out": 56.0, "note": "YouTube feed"}
+        {
+          "src": "rec1",
+          "in": 46.8,
+          "out": 48.9,
+          "blur": [
+            "freemovies_tile"
+          ],
+          "note": "Web Apps list, tap YouTube"
+        },
+        {
+          "src": "rec1",
+          "in": 49.0,
+          "out": 49.5,
+          "note": "Loading YouTube"
+        },
+        {
+          "src": "rec1",
+          "in": 51.6,
+          "out": 56.0,
+          "note": "YouTube feed"
+        }
       ]
     },
     {
@@ -69,12 +180,59 @@
       "kind": "screen",
       "text": "జొమాటో, అమెజాన్, ఫ్లిప్‌కార్ట్… ఇలా చాలా వెబ్ యాప్స్ ఇక్కడే ఉన్నాయి. మనం ఏ యాప్‌ని అయినా ఇలా హోమ్ స్క్రీన్‌కి యాడ్ చేస్కోవచ్చు. ఏ యాప్ ఇన్‌స్టాల్ చేయనక్కర్లేదు — ఫోన్ స్టోరేజ్ చాలా సేవ్ అవుతుంది.",
       "clips": [
-        {"src": "rec1", "in": 102.9, "out": 103.9, "note": "Zomato web app"},
-        {"src": "rec1", "in": 114.6, "out": 115.9, "note": "Amazon web app"},
-        {"src": "rec2", "in": 2.6, "out": 3.3, "blur": ["vpn_icon", "dove_ad"], "note": "long-press YouTube"},
-        {"src": "rec2", "in": 3.3, "out": 4.6, "blur": ["vpn_icon", "dove_below_menu", "dove_left_of_menu", "dove_right_of_menu"], "note": "menu: Add to home screen"},
-        {"src": "rec2", "in": 4.9, "out": 6.5, "crop": "dialog", "note": "Add dialog"},
-        {"src": "rec2", "in": 9.0, "out": 11.8, "crop": "home_icon_zoom", "ring": [538, 987, 150], "note": "YouTube icon on phone home screen"}
+        {
+          "src": "rec1",
+          "in": 102.9,
+          "out": 103.9,
+          "note": "Zomato web app"
+        },
+        {
+          "src": "rec1",
+          "in": 114.6,
+          "out": 115.9,
+          "note": "Amazon web app"
+        },
+        {
+          "src": "rec2",
+          "in": 2.6,
+          "out": 3.3,
+          "blur": [
+            "vpn_icon",
+            "dove_ad"
+          ],
+          "note": "long-press YouTube"
+        },
+        {
+          "src": "rec2",
+          "in": 3.3,
+          "out": 4.6,
+          "blur": [
+            "vpn_icon",
+            "dove_below_menu",
+            "dove_left_of_menu",
+            "dove_right_of_menu"
+          ],
+          "note": "menu: Add to home screen"
+        },
+        {
+          "src": "rec2",
+          "in": 4.9,
+          "out": 6.5,
+          "crop": "dialog",
+          "note": "Add dialog"
+        },
+        {
+          "src": "rec2",
+          "in": 9.0,
+          "out": 11.8,
+          "crop": "home_icon_zoom",
+          "ring": [
+            538,
+            987,
+            150
+          ],
+          "note": "YouTube icon on phone home screen"
+        }
       ]
     },
     {
@@ -82,8 +240,23 @@
       "kind": "screen",
       "text": "బ్రౌజ్ చేస్తే కాయిన్స్ కూడా వస్తాయి, వాటిని రీఛార్జ్ పర్పస్‌లో వాడుకోవచ్చు.",
       "clips": [
-        {"src": "rec1", "in": 19.0, "out": 20.3, "blur": ["vpn_icon", "dove_ad"], "note": "JioCoin popup"},
-        {"src": "rec1", "in": 22.0, "out": 23.9, "zoom": true, "note": "JioCoin wallet"}
+        {
+          "src": "rec1",
+          "in": 19.0,
+          "out": 20.3,
+          "blur": [
+            "vpn_icon",
+            "dove_ad"
+          ],
+          "note": "JioCoin popup"
+        },
+        {
+          "src": "rec1",
+          "in": 22.0,
+          "out": 23.9,
+          "zoom": true,
+          "note": "JioCoin wallet"
+        }
       ]
     },
     {
