@@ -321,3 +321,11 @@ Recording sources (Drive links are in the chat, not stored in git): rec1 = 2:06 
   part is background play on a **phone**. Creator to decide: film the phone version, or change the line to mention laptop
 
 Decision (29 Nov): line 3 now says phone or laptop; the laptop clips are used for it.
+
+## Final build v1 (29 Nov 2026)
+- HeyGen render received (chat upload): 67.8 s, portrait 624×1112 (stored rotated), 25 fps. Upscaled to 1080×1920
+- Line breaks: auto best fit (even speaking speed) for breaks 1–7; break 8 pinned at 64.08 s in edl.json from visual cues
+  (laugh at 62.5–64 s, eyebrows raised on line 9's question at 65 s)
+- Built `out/jiosphere-reel_final.mp4` (67.8 s) + `.srt` + storyboard. Cuts checked frame by frame at every line change
+- To check with the creator: line 9 has only ~2.1 s of speech for 3 sentences. HeyGen may have rushed or skipped a sentence
+- Sharper avatar: send the original 1080×1920 HeyGen download via Drive (the chat upload was 624×1112)

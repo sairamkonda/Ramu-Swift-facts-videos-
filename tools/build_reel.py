@@ -60,8 +60,13 @@ def duration(path):
 
 
 def video_size(path):
-    w, h = probe(path, "stream=width,height")[:2]
-    return int(w), int(h)
+    """Display size: phones often store portrait video as landscape plus a 90° rotation flag."""
+    out = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+               "stream=width,height:stream_side_data=rotation", "-of", "json", str(path)], capture=True)
+    st = json.loads(out)["streams"][0]
+    w, h = int(st["width"]), int(st["height"])
+    rot = next((int(float(d.get("rotation", 0))) for d in st.get("side_data_list", []) if "rotation" in d), 0)
+    return (h, w) if abs(rot) % 180 == 90 else (w, h)
 
 
 def syllables(text):
@@ -95,44 +100,69 @@ def detect_silences(path, noise="-35dB", min_d=0.25):
     return list(zip(starts, ends))
 
 
-def align_boundaries(lines, audio_path):
-    """Map the 8 line breaks onto the pauses HeyGen leaves between paragraphs."""
+def speech_layout(audio_path):
+    """Total length, where speech starts/ends, and the pauses inside it."""
     total = duration(audio_path)
     sil = detect_silences(audio_path)
-    speech_start = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
-    speech_end = sil[-1][0] if sil and abs(sil[-1][1] - total) < 0.1 else total
-    inner = [(s, e) for s, e in sil if s > speech_start + 0.1 and e < speech_end - 0.1]
-    weights = [syllables(l["text"]) for l in lines]
-    cum, acc = [], 0
-    for w in weights[:-1]:
-        acc += w
-        cum.append(acc / sum(weights))
-    span = speech_end - speech_start
-    bounds, used, last = [0.0], set(), speech_start
-    for frac in cum:
-        expect = speech_start + frac * span
-        best = None
-        for i, (s, e) in enumerate(inner):
-            mid = (s + e) / 2
-            if i in used or mid <= last + 0.5:
-                continue
-            dist = abs(mid - expect)
-            # prefer longer pauses: paragraph breaks are longer than commas
-            score = dist - min(e - s, 1.0) * 1.5
-            if dist < 3.0 and (best is None or score < best[0]):
-                best = (score, i, mid)
-        if best:
-            used.add(best[1])
-            last = best[2]
-            bounds.append(round(best[2], 3))
-            how = "pause"
-        else:
-            last = expect
-            bounds.append(round(expect, 3))
-            how = "ESTIMATE (no pause found)"
-        print(f"  line break {len(bounds)-1}: {bounds[-1]:6.2f}s  [{how}]")
-    bounds.append(round(total, 3))
-    return bounds
+    s0 = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    e0 = sil[-1][0] if sil and abs(sil[-1][1] - total) < 0.1 else total
+    inner = [(s, e) for s, e in sil if s > s0 + 0.1 and e < e0 - 0.1]
+    return total, s0, e0, inner
+
+
+def speech_time(a, b, pauses):
+    return (b - a) - sum(min(e, b) - max(s, a) for s, e in pauses if e > a and s < b)
+
+
+def align_boundaries(lines, audio_path, fixed=None):
+    """Find where each line starts in the HeyGen voice.
+
+    Every pause is a candidate line break. A dynamic-programming search picks the set of
+    breaks that keeps the speaking speed (syllables per second of actual speech) most even
+    across lines, preferring longer pauses. `fixed` (from the edit list) overrides it.
+    """
+    total, s0, e0, inner = speech_layout(audio_path)
+    syl = [syllables(l["text"]) for l in lines]
+    if fixed:
+        if len(fixed) != len(lines) - 1:
+            raise SystemExit(f"heygen_breaks needs {len(lines) - 1} times, got {len(fixed)}")
+        bounds = [0.0] + [float(t) for t in fixed] + [round(total, 3)]
+        how = "fixed in edl"
+    else:
+        pts = [s0] + [(s + e) / 2 for s, e in inner] + [e0]
+        plen = [0] + [e - s for s, e in inner] + [0]
+        rate = sum(syl) / speech_time(s0, e0, inner)
+        n, m, INF = len(lines), len(pts), float("inf")
+        dp = [[INF] * m for _ in range(n + 1)]
+        back = [[None] * m for _ in range(n + 1)]
+        dp[0][0] = 0.0
+        for k in range(1, n + 1):
+            for j in range(1, m):
+                if (k == n) != (j == m - 1):
+                    continue
+                for i in range(j):
+                    if dp[k - 1][i] == INF:
+                        continue
+                    sp = speech_time(pts[i], pts[j], inner)
+                    if sp <= 0.3:
+                        continue
+                    cost = math.log(syl[k - 1] / sp / rate) ** 2 * syl[k - 1] / 10
+                    if k < n:
+                        cost -= 0.8 * min(plen[j], 1.0)
+                    if dp[k - 1][i] + cost < dp[k][j]:
+                        dp[k][j], back[k][j] = dp[k - 1][i] + cost, i
+        idx, j = [], m - 1
+        for k in range(n, 0, -1):
+            idx.append(j)
+            j = back[k][j]
+        idx.reverse()
+        bounds = [0.0] + [round(pts[i], 3) for i in idx[:-1]] + [round(total, 3)]
+        how = "best fit"
+    print(f"  line breaks ({how}); check the syl/s column, an outlier means a wrong break:")
+    for ln, a, b, s in zip(lines, bounds[:-1], bounds[1:], syl):
+        sp = speech_time(max(a, s0), min(b, e0), inner)
+        print(f"    line {ln['id']}: {a:6.2f} → {b:6.2f}   {s:3d} syl / {sp:5.2f}s speech = {s / sp:4.1f} syl/s")
+    return bounds, inner
 
 
 # ------------------------------------------------------------- graphics ---
@@ -371,17 +401,39 @@ class Builder:
             clean.append(s)
         return clean
 
-    def caption_events(self, lines, bounds):
+    def caption_events(self, lines, bounds, pauses=()):
+        """Spread each line's caption chunks over its actual speech, skipping the pauses."""
         ev = []
         for ln, a, b in zip(lines, bounds[:-1], bounds[1:]):
             parts = self.chunks(ln["text"])
             w = [syllables(p) for p in parts]
-            t0, t1 = a + 0.05, b - 0.12
-            t = t0
-            for p, wi in zip(parts, w):
-                d = (t1 - t0) * wi / sum(w)
-                ev.append((t, t + d, p))
-                t += d
+            segs = [(a + 0.05, b - 0.12)]
+            for ps, pe in pauses:
+                nxt = []
+                for x, y in segs:
+                    if pe <= x or ps >= y:
+                        nxt.append((x, y))
+                        continue
+                    if ps > x:
+                        nxt.append((x, ps))
+                    if pe < y:
+                        nxt.append((pe, y))
+                segs = [g for g in nxt if g[1] - g[0] > 0.05] or segs
+            total = sum(y - x for x, y in segs)
+
+            def at(frac):  # speech-time fraction -> real time
+                left = frac * total
+                for x, y in segs:
+                    if left < (y - x) - 1e-6:
+                        return x + left
+                    left -= (y - x)
+                return segs[-1][1]
+            acc, starts = 0, []
+            for wi in w:
+                starts.append(at(acc / sum(w)))
+                acc += wi
+            ends = starts[1:] + [b - 0.05]
+            ev += list(zip(starts, ends, parts))
         return ev
 
     @staticmethod
@@ -428,9 +480,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     def build(self):
         lines = self.edl["lines"]
         print(f"mode: {self.mode}")
+        pauses = []
         if self.mode == "final":
             print("aligning lines to the HeyGen voice:")
-            bounds = align_boundaries(lines, self.src["heygen"])
+            bounds, pauses = align_boundaries(lines, self.src["heygen"], self.edl.get("heygen_breaks"))
         else:
             bounds = estimate_boundaries(lines)
         total = bounds[-1]
@@ -446,7 +499,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
              "-c", "copy", str(silent)])
 
-        events = self.caption_events(lines, bounds)
+        events = self.caption_events(lines, bounds, pauses)
         ass, srt = self.write_captions(events, total)
         out = self.out_dir / f"{self.edl['output']}_{self.mode}.mp4"
         sub = f"ass=filename='{ass}':fontsdir='{FONTS}':shaping=complex"

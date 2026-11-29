@@ -16,6 +16,17 @@
     "laptop": "sources/laptop_song_lock.mp4",
     "laptop_cricket": "sources/laptop_cricket_lock.mp4"
   },
+  "heygen_breaks": [
+    15.58,
+    20.49,
+    29.86,
+    33.96,
+    40.23,
+    51.21,
+    55.34,
+    64.08
+  ],
+  "heygen_breaks_note": "Line start times in heygen.mp4 (HeyGen render of 29 Nov). Breaks 1-7 are the auto best fit; break 8 is set by hand from the laugh at 62.5-64 s and the raised eyebrows on line 9's question at 65 s. Delete these two keys after a new HeyGen render.",
   "boxes": {
     "vpn_icon": [
       895,
