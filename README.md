@@ -8,6 +8,7 @@ screen recordings.
 ```
 tools/build_reel.py          builds a 1080×1920 reel from an edit list
 fonts/                       Inter + Noto Sans Telugu and other Indic fonts (OFL)
+brand/                       channel logo, corner badge (224×134) and 1080×1920 end card
 videos/<name>/edl.json       the edit list: script lines, which clips play under them, blur boxes
 videos/<name>/sources/       source media (git-ignored): recordings, HeyGen render, extra clips
 planning-notes.md            script history, research and decisions
