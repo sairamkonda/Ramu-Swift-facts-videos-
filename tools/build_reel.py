@@ -500,26 +500,55 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
              "-c", "copy", str(silent)])
 
         events = self.caption_events(lines, bounds, pauses)
-        ass, srt = self.write_captions(events, total)
+        brand = self.edl.get("branding", {})
+        wm, ec = brand.get("watermark"), brand.get("end_card")
+        speech_end = speech_layout(self.src["heygen"])[2] if self.mode == "final" else total - 0.3
+        ec_start = speech_end + (ec or {}).get("delay", 0.15)
+        out_total = max(total, ec_start + ec["fade"] + ec["hold"]) if ec else total
+        if ec:  # no captions over the end card
+            events = [(a, min(b, ec_start), t) for a, b, t in events if a < ec_start]
+        ass, srt = self.write_captions(events, out_total)
         out = self.out_dir / f"{self.edl['output']}_{self.mode}.mp4"
         sub = f"ass=filename='{ass}':fontsdir='{FONTS}':shaping=complex"
+
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(silent)]
+        afc = ""
         if self.mode == "final":
             cmd += ["-i", str(self.src["heygen"])]
-            amap = "1:a"
             if self.has("music"):
                 cmd += ["-stream_loop", "-1", "-i", str(self.src["music"])]
-                fc = (f"[0:v]{sub}[v];[2:a]volume=0.10[m];"
-                      f"[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
-                amap = "[a]"
+                afc = (f"[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:"
+                       f"normalize=0,apad=whole_dur={out_total:.3f}[a]")
             else:
-                fc = f"[0:v]{sub}[v]"
+                afc = f"[1:a]apad=whole_dur={out_total:.3f}[a]"
         else:
-            cmd += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
-            fc, amap = f"[0:v]{sub}[v]", "1:a"
-        cmd += ["-filter_complex", fc, "-map", "[v]", "-map", amap, "-t", f"{total:.3f}",
+            cmd += ["-f", "lavfi", "-t", f"{out_total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
+            afc = "[1:a]anull[a]"
+        n_in = 3 if (self.mode == "final" and self.has("music")) else 2
+
+        # video: hold the last frame for the end card, corner badge, end card, then captions
+        vfc = [f"[0:v]tpad=stop_mode=clone:stop_duration={max(0.0, out_total - total) + 0.1:.3f}[v0]"]
+        cur = "v0"
+        if wm:
+            cmd += ["-loop", "1", "-i", str((self.base / wm["file"]).resolve())]
+            until = ec_start if ec else out_total + 1
+            vfc.append(f"[{n_in}:v]format=rgba,scale=iw*{wm.get('scale', 1.0)}:-1,"
+                       f"colorchannelmixer=aa={wm.get('opacity', 0.9)}[wm];"
+                       f"[{cur}][wm]overlay={wm.get('x', 36)}:{wm.get('y', 180)}:"
+                       f"enable='lt(t,{until:.3f})':shortest=1[v1]")
+            cur, n_in = "v1", n_in + 1
+        if ec:
+            cmd += ["-loop", "1", "-i", str((self.base / ec["file"]).resolve())]
+            vfc.append(f"[{n_in}:v]scale={self.W}:{self.H},format=rgba,"
+                       f"fade=in:st={ec_start:.3f}:d={ec['fade']}:alpha=1[ec];"
+                       f"[{cur}][ec]overlay=0:0:shortest=1[v2]")
+            cur, n_in = "v2", n_in + 1
+        vfc.append(f"[{cur}]{sub}[v]")
+        fc = ";".join(vfc + [afc])
+        cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{out_total:.3f}",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+        total = out_total
         run(cmd)
         self.storyboard(out, lines, bounds)
         print(f"\nwrote {out}  ({total:.1f}s)\nwrote {srt}")

@@ -86,6 +86,25 @@ def app_icon(rec1, size=120):
     return out
 
 
+def logo_badge(width=300):
+    """Crisp channel badge cut from the full-size logo (navy card, rounded, thin border)."""
+    logo = Image.open(HERE.parents[1] / "brand" / "the-ramu-swift-facts-logo.webp").convert("RGB")
+    crop = logo.crop((216 - 56, 392 - 44, 819 + 56, 676 + 44))
+    h = int(width * crop.height / crop.width)
+    crop = crop.resize((width, h), Image.LANCZOS)
+    ss = 3
+    mask = Image.new("L", (width * ss, h * ss), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, width * ss - 1, h * ss - 1], radius=26 * ss, fill=255)
+    mask = mask.resize((width, h), Image.LANCZOS)
+    out = Image.new("RGBA", (width, h))
+    out.paste(crop, (0, 0), mask)
+    border = Image.new("RGBA", (width * ss, h * ss))
+    ImageDraw.Draw(border).rounded_rectangle([2 * ss, 2 * ss, width * ss - 3 * ss, h * ss - 3 * ss],
+                                             radius=24 * ss, outline=(255, 255, 255, 70), width=3 * ss)
+    out.alpha_composite(border.resize((width, h), Image.LANCZOS))
+    return out
+
+
 def pill(d, cx, y, text, f, fg, bg, pad=(34, 16), radius=40):
     bb = d.textbbox((0, 0), text, font=f)
     w, h = bb[2] - bb[0] + 2 * pad[0], bb[3] - bb[1] + 2 * pad[1]
@@ -121,8 +140,9 @@ def make(face_name="wow"):
     im.paste(icon, (x, y), icon)
     d.text((x + icon.width + 22, y + icon.height // 2), label, font=f, fill=INK, anchor="lm")
 
-    # channel tag, top-left
-    d.text((44, 262), "THE RAMU SWIFT FACTS", font=font(BOLD, 34), fill=YELLOW, stroke_width=3, stroke_fill=INK)
+    # channel badge, top-left, inside the 3:4 safe area
+    lb = logo_badge(300)
+    im.paste(lb, (40, 262), lb)
 
     out = HERE / ("thumbnail.jpg" if face_name == "wow" else f"thumbnail_{face_name}.jpg")
     im.save(out, quality=92)

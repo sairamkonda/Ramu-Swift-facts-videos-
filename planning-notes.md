@@ -329,3 +329,9 @@ Decision (29 Nov): line 3 now says phone or laptop; the laptop clips are used fo
 - Built `out/jiosphere-reel_final.mp4` (67.8 s) + `.srt` + storyboard. Cuts checked frame by frame at every line change
 - To check with the creator: line 9 has only ~2.1 s of speech for 3 sentences. HeyGen may have rushed or skipped a sentence
 - Sharper avatar: send the original 1080×1920 HeyGen download via Drive (the chat upload was 624×1112)
+
+## Branding (29 Nov 2026)
+- Logo kit from branch `add-channel-logo` (brand/: logo, 224×134 corner badge, 1080×1920 end card) merged into this branch
+- Video: corner badge top-left at 90% size and 92% opacity the whole time; end card fades in 0.15 s after the last word
+  and holds 1.6 s (video now 68.8 s); captions stop when the end card starts
+- Thumbnail: crisp badge cut from the full-size logo, top-left inside the safe area
