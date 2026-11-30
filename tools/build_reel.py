@@ -515,12 +515,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         afc = ""
         if self.mode == "final":
             cmd += ["-i", str(self.src["heygen"])]
+            # optional "loudness" in the edit list (LUFS, e.g. -14 for reels); true peak kept at -1.5 dB
+            lufs = self.edl.get("loudness")
+            norm = f"loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000," if lufs is not None else ""
             if self.has("music"):
                 cmd += ["-stream_loop", "-1", "-i", str(self.src["music"])]
                 afc = (f"[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:"
-                       f"normalize=0,apad=whole_dur={out_total:.3f}[a]")
+                       f"normalize=0,{norm}apad=whole_dur={out_total:.3f}[a]")
             else:
-                afc = f"[1:a]apad=whole_dur={out_total:.3f}[a]"
+                afc = f"[1:a]{norm}apad=whole_dur={out_total:.3f}[a]"
         else:
             cmd += ["-f", "lavfi", "-t", f"{out_total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
             afc = "[1:a]anull[a]"

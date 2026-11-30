@@ -3,6 +3,7 @@
   "output": "contraflow-reel",
   "size": [1080, 1920],
   "fps": 30,
+  "loudness": -14,
   "branding": {
     "watermark": { "file": "../../brand/corner-badge.png", "x": 30, "y": 170, "scale": 0.9, "opacity": 0.92 },
     "end_card": { "file": "../../brand/end-card-1080x1920.png", "delay": 0.15, "fade": 0.4, "hold": 1.6 }
