@@ -12,6 +12,9 @@ The graphics are in `clips/` (committed). To change them, edit `graphics/graphic
 `node videos/hyderabad-contraflow/graphics/render.mjs [clip names]` (needs Playwright with Chromium, and ffmpeg).
 Graphics keep to y 300–1330 so they clear the corner badge and the captions.
 
+Thumbnail / cover: `node videos/hyderabad-contraflow/graphics/thumbnail.mjs [seconds]` takes the avatar frame at that
+time in `sources/heygen.mp4` (default 0.4 s) and writes `out/contraflow-thumbnail.png` plus a 3:4 grid-crop preview.
+
 ## HeyGen script (numbers spelled out so the avatar reads them right)
 
 ```
