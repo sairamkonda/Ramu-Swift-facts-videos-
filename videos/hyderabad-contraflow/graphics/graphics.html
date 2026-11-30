@@ -1,0 +1,330 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contra-flow reel graphics</title>
+<style>
+@font-face{font-family:InterDisp;src:url(../../../fonts/InterDisplay-Black.otf)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../../fonts/Inter-SemiBold.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../../fonts/Inter-Bold.otf)}
+@font-face{font-family:Inter;font-weight:800;src:url(../../../fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Motion-graphics clips for the Hyderabad contra-flow bus reel.
+// window.draw(name, t) paints frame t (seconds) of a clip; render.mjs records them.
+// Keep content inside y 300-1330: the reel builder puts the badge top-left and captions near y 1380-1480.
+const W = 1080, H = 1920;
+const C = { navy: '#0b1932', green: '#22e07a', greenD: '#0e8a4a', yellow: '#ffd400', red: '#ff4d4d', white: '#ffffff',
+  mute: '#a9b8dc', road: '#2b3552', lane: 'rgba(232,236,247,0.55)' };
+const CAR_COLS = ['#e8ecf7', '#ffb347', '#7fb2ff', '#ff6b6b', '#c9d1e6', '#9be7c4', '#f4d35e'];
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const E = { out: x => 1 - Math.pow(1 - x, 3), inOut: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const fmtIN = (n) => { const s = String(Math.round(n)); if (s.length <= 3) return s; const l = s.slice(-3), r = s.slice(0, -3); return r.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + l; };
+
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function bg() {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1932'); g.addColorStop(1, '#15264f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let y = 40; y < H; y += 60) for (let x = 30; x < W; x += 60) ctx.fillRect(x, y, 3, 3);
+  const rg = ctx.createRadialGradient(W / 2, 820, 40, W / 2, 820, 820);
+  rg.addColorStop(0, 'rgba(34,224,122,0.11)'); rg.addColorStop(1, 'rgba(34,224,122,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+}
+
+function chip(text, t, color = C.yellow, y = 330, fg = '#0b1932') {
+  const a = E.out(seg(t, 0, 0.35));
+  ctx.save(); ctx.globalAlpha = a; ctx.font = '800 34px Inter'; ctx.letterSpacing = '4px';
+  const w = ctx.measureText(text).width + 64, x = W / 2 - w / 2, yy = y - 12 * (1 - a);
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = color; rr(x, yy, w, 64, 32); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, W / 2 + 2, yy + 34);
+  ctx.restore();
+}
+
+function txt(s, x, y, size, color, o = {}) {
+  const { font = 'InterDisp', weight = '', align = 'center', alpha = 1, scale = 1, shadow = true, rot = 0, spacing = 0 } = o;
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+  ctx.font = `${weight} ${size}px ${font}`; ctx.letterSpacing = spacing + 'px'; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (shadow) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; }
+  ctx.fillStyle = color; ctx.fillText(s, 0, 0); ctx.restore();
+}
+
+function pill(s, x, y, size, fill, fg, alpha = 1, scale = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.font = `800 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const w = ctx.measureText(s).width + size * 1.4, h = size * 1.7;
+  ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 16; ctx.fillStyle = fill; rr(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 3);
+  ctx.restore();
+}
+
+const DIR = { up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2 };
+function car(x, y, w, h, color, dir = 'up', brake = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(typeof dir === 'number' ? dir : DIR[dir]);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; rr(-w / 2 + 4, -h / 2 + 7, w, h, w * 0.3); ctx.fill();
+  ctx.fillStyle = color; rr(-w / 2, -h / 2, w, h, w * 0.3); ctx.fill();
+  ctx.fillStyle = 'rgba(16,26,54,0.8)'; rr(-w * 0.36, -h * 0.3, w * 0.72, h * 0.2, 6); ctx.fill(); rr(-w * 0.36, h * 0.16, w * 0.72, h * 0.14, 6); ctx.fill();
+  if (brake) { ctx.fillStyle = '#ff2a2a'; ctx.shadowColor = 'rgba(255,40,40,0.95)'; ctx.shadowBlur = 16 * brake;
+    ctx.fillRect(-w * 0.44, h / 2 - 7, w * 0.24, 7); ctx.fillRect(w * 0.2, h / 2 - 7, w * 0.24, 7); }
+  ctx.restore();
+}
+function bus(x, y, w, h, dir = 'up', speedLines = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(typeof dir === 'number' ? dir : DIR[dir]);
+  if (speedLines > 0) { ctx.strokeStyle = `rgba(155,231,196,${0.55 * speedLines})`; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * w * 0.2, h / 2 + 20); ctx.lineTo(i * w * 0.2, h / 2 + 90 + 40 * Math.abs(i)); ctx.stroke(); } }
+  ctx.fillStyle = 'rgba(0,0,0,0.4)'; rr(-w / 2 + 5, -h / 2 + 8, w, h, 16); ctx.fill();
+  ctx.fillStyle = C.green; ctx.shadowColor = 'rgba(34,224,122,0.6)'; ctx.shadowBlur = 24; rr(-w / 2, -h / 2, w, h, 16); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#e9fff3'; rr(-w * 0.38, -h * 0.34, w * 0.76, h * 0.68, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(16,26,54,0.85)'; rr(-w * 0.4, -h / 2 + 8, w * 0.8, h * 0.08, 6); ctx.fill();
+  ctx.fillStyle = C.greenD; ctx.font = `900 ${w * 0.3}px InterDisp`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.rotate(-Math.PI / 2); ctx.fillText('BUS', 0, 0); ctx.restore();
+  ctx.restore();
+}
+
+// ---------- scenes ----------
+const S = {};
+
+// line 2: title + mini road
+S.g_intro = { dur: 4.5, draw(t) {
+  bg(); chip('CYBERABAD POLICE · PILOT', t);
+  const a = E.back(seg(t, 0.15, 0.6)), b = E.back(seg(t, 0.35, 0.85));
+  txt('CONTRA-FLOW', W / 2, 500, 116, C.white, { scale: 0.6 + 0.4 * a, alpha: seg(t, 0.15, 0.3) });
+  txt('BRTS', W / 2, 670, 230, C.green, { scale: 0.5 + 0.5 * b, alpha: seg(t, 0.35, 0.5) });
+  const y0 = 860, ra = E.out(seg(t, 0.6, 1.0));
+  ctx.save(); ctx.globalAlpha = ra;
+  ctx.fillStyle = C.road; ctx.fillRect(0, y0, W, 300);
+  ctx.fillStyle = C.yellow; ctx.fillRect(0, y0 + 150, W, 10);                       // median
+  ctx.fillStyle = 'rgba(34,224,122,0.28)'; ctx.fillRect(0, y0 + 160, W, 74);          // contra-flow bus lane
+  ctx.strokeStyle = C.lane; ctx.lineWidth = 4; ctx.setLineDash([40, 30]);
+  ctx.beginPath(); ctx.moveTo(0, y0 + 75); ctx.lineTo(W, y0 + 75); ctx.moveTo(0, y0 + 234); ctx.lineTo(W, y0 + 234); ctx.stroke(); ctx.setLineDash([]);
+  for (let lane = 0; lane < 2; lane++) for (let i = 0; i < 9; i++) {                 // jammed, heading right
+    const x = ((i * 150 + lane * 70 + t * 18) % 1350) - 120;
+    car(x, y0 + 38 + lane * 75, 46, 92, CAR_COLS[(i + lane * 3) % CAR_COLS.length], 'right', 1);
+  }
+  for (let i = 0; i < 3; i++) { const x = W + 150 - ((t * 260 + i * 480) % (W + 400)); car(x, y0 + 268, 44, 88, CAR_COLS[(i + 2) % 7], 'left'); }
+  const bx = -260 + Math.max(0, t - 1.0) * 720;                                       // bus against the lane's flow
+  if (bx < W + 300) bus(bx, y0 + 197, 62, 230, 'right', 1);
+  ctx.restore();
+  txt('Buses run on the opposite side', W / 2, 1250, 46, C.mute, { font: 'Inter', weight: 800, alpha: seg(t, 1.3, 1.7), shadow: false });
+} };
+
+// line 3: route map
+const ROUTE = [['JNTU', 300, 440], ['Malaysian Township', 360, 595], ['KPHB 4th Phase', 330, 750], ['Siddhi Vinayaka Nagar', 405, 905], ['Cyber Towers', 370, 1060], ['RAIDURGAM', 440, 1220]];
+S.g_route = { dur: 7.5, draw(t) {
+  bg(); chip('THE ROUTE', t);
+  const pts = ROUTE.map(([, x, y]) => [x, y]);
+  const lens = [0]; for (let i = 1; i < pts.length; i++) lens.push(lens[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const total = lens[lens.length - 1], f = E.inOut(seg(t, 0.4, 5.4)), L = total * f;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 22; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+  let head = pts[0], ang = 0;
+  ctx.save(); ctx.strokeStyle = C.green; ctx.lineWidth = 20; ctx.shadowColor = 'rgba(34,224,122,0.7)'; ctx.shadowBlur = 26;
+  ctx.beginPath(); ctx.moveTo(...pts[0]);
+  for (let i = 1; i < pts.length; i++) {
+    if (L >= lens[i]) { ctx.lineTo(...pts[i]); head = pts[i]; ang = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]); continue; }
+    const k = (L - lens[i - 1]) / (lens[i] - lens[i - 1]);
+    head = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k];
+    ang = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]); ctx.lineTo(...head); break;
+  }
+  ctx.stroke(); ctx.restore();
+  ROUTE.forEach(([name, x, y], i) => {
+    const tAt = 0.4 + 5.0 * (lens[i] / total) * 0.98, k = E.back(seg(t, tAt, tAt + 0.35));
+    if (k <= 0) return;
+    const end = i === 0 || i === ROUTE.length - 1;
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+    ctx.fillStyle = C.white; ctx.strokeStyle = end ? C.yellow : C.green; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(0, 0, end ? 26 : 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+    txt(name, x + 50, y, end ? 54 : 42, end ? C.yellow : C.white, { font: end ? 'InterDisp' : 'Inter', weight: end ? '' : 800, align: 'left', alpha: seg(t, tAt, tAt + 0.3) });
+  });
+  if (f > 0.01 && f < 0.999) bus(head[0], head[1], 46, 150, ang + Math.PI / 2, 0.8);
+  const kb = E.back(seg(t, 5.5, 6.0));
+  if (kb > 0) { ctx.save(); ctx.translate(165, 880); ctx.scale(kb, kb); ctx.fillStyle = C.yellow; ctx.shadowColor = 'rgba(255,212,0,0.6)'; ctx.shadowBlur = 40;
+    ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    txt('7', 165, 852, 110, '#0b1932', { scale: kb, shadow: false }); txt('KM', 165, 935, 44, '#0b1932', { scale: kb, shadow: false }); }
+} };
+
+// line 4: catchment areas flowing into JNTU
+const AREAS = [['Miyapur', 230, 470], ['Bachupally', 560, 430], ['Pragathi Nagar', 845, 545], ['Kukatpally', 250, 770], ['KPHB', 830, 800]];
+S.g_areas = { dur: 5.5, draw(t) {
+  bg(); chip('WHO BENEFITS', t);
+  const hx = 540, hy = 1090;
+  ctx.strokeStyle = C.green; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx, 1330); ctx.stroke();
+  AREAS.forEach(([name, x, y], i) => {
+    const t0 = 0.3 + i * 0.35, k = E.back(seg(t, t0, t0 + 0.35)), d = E.inOut(seg(t, t0 + 0.3, t0 + 1.1));
+    if (d > 0) {
+      ctx.save(); ctx.strokeStyle = 'rgba(255,212,0,0.75)'; ctx.lineWidth = 6; ctx.setLineDash([14, 14]); ctx.lineDashOffset = -t * 60;
+      ctx.beginPath(); ctx.moveTo(x, y + 40); ctx.lineTo(x + (hx - x) * d, y + 40 + (hy - y - 40) * d); ctx.stroke(); ctx.restore();
+      for (let j = 0; j < 3; j++) { const p = ((t * 0.45 + j / 3 + i * 0.2) % 1) * d;
+        ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.arc(x + (hx - x) * p, y + 40 + (hy - y - 40) * p, 9, 0, Math.PI * 2); ctx.fill(); }
+    }
+    pill(name, x, y, 40, C.white, '#0b1932', seg(t, t0, t0 + 0.2), k);
+  });
+  const kh = E.back(seg(t, 0.1, 0.5));
+  ctx.save(); ctx.translate(hx, hy); ctx.scale(kh, kh); ctx.fillStyle = C.green; ctx.shadowColor = 'rgba(34,224,122,0.8)'; ctx.shadowBlur = 40;
+  ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  txt('JNTU', hx, hy + 4, 64, '#0b1932', { scale: kh, shadow: false });
+  txt('→ IT CORRIDOR', hx + 200, 1250, 36, C.mute, { font: 'Inter', weight: 800, alpha: seg(t, 2.6, 3.0), shadow: false });
+} };
+
+// line 5: three stat cards
+function card(y, h, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2;
+  rr(80, y, 920, h, 28); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function person(x, y, s, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y - s * 0.55, s * 0.32, 0, Math.PI * 2); ctx.fill(); rr(x - s * 0.38, y - s * 0.18, s * 0.76, s * 0.7, s * 0.3); ctx.fill(); }
+S.g_stats = { dur: 8, draw(t) {
+  bg(); chip('IT CORRIDOR TRAFFIC', t);
+  const cards = [[400, 0.2], [690, 2.6], [980, 5.0]];
+  cards.forEach(([y, t0], i) => {
+    const a = E.out(seg(t, t0, t0 + 0.4)); if (a <= 0) return;
+    ctx.save(); ctx.translate(0, 30 * (1 - a)); card(y, 250, a);
+    const n = E.out(seg(t, t0 + 0.2, t0 + 1.4));
+    if (i === 0) {
+      txt(fmtIN(400000 * n), 120, y + 100, 108, C.green, { align: 'left', alpha: a });
+      txt('employees within 5 km of Raidurgam', 122, y + 192, 34, C.white, { font: 'Inter', weight: 700, align: 'left', alpha: a, shadow: false });
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) person(770 + c * 52, y + 70 + r * 52, 46, `rgba(34,224,122,${0.35 + 0.65 * seg(n, (r * 4 + c) / 12, (r * 4 + c + 1) / 12)})`);
+    } else if (i === 1) {
+      txt(fmtIN(6000 * n), 120, y + 100, 108, C.yellow, { align: 'left', alpha: a });
+      txt('vehicles every hour on this corridor', 122, y + 192, 34, C.white, { font: 'Inter', weight: 700, align: 'left', alpha: a, shadow: false });
+      for (let c = 0; c < 3; c++) car(770 + c * 70, y + 105, 48, 96, CAR_COLS[c + 1], 'up', 1);
+    } else {
+      txt(Math.round(75 * n) + '%', 120, y + 100, 108, '#ff8a5c', { align: 'left', alpha: a });
+      txt('of them are private vehicles', 122, y + 192, 34, C.white, { font: 'Inter', weight: 700, align: 'left', alpha: a, shadow: false });
+      const cx = 860, cy = y + 125;
+      ctx.lineWidth = 34; ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#ff8a5c'; ctx.beginPath(); ctx.arc(cx, cy, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.75 * n); ctx.stroke();
+    }
+    ctx.restore();
+  });
+} };
+
+// line 6: time lost
+function clockDial(cx, cy, r, frac, col) {
+  ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = col; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r - 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.strokeStyle = C.white; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  const a = -Math.PI / 2 + Math.PI * 2 * frac; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * (r - 22), cy + Math.sin(a) * (r - 22)); ctx.stroke();
+}
+function sun(x, y, s) { ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.arc(x, y, s * 0.42, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * s * 0.6, y + Math.sin(a) * s * 0.6); ctx.lineTo(x + Math.cos(a) * s * 0.85, y + Math.sin(a) * s * 0.85); ctx.stroke(); } }
+function moon(x, y, s) { ctx.fillStyle = '#ffe9a3'; ctx.beginPath(); ctx.arc(x, y, s * 0.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#1a2b58'; ctx.beginPath(); ctx.arc(x + s * 0.22, y - s * 0.12, s * 0.42, 0, Math.PI * 2); ctx.fill(); }
+S.g_time = { dur: 5, draw(t) {
+  bg(); chip('TIME LOST IN TRAFFIC', t, C.red, 330, '#ffffff');
+  [[430, 45, 'MORNING', 0.2], [800, 55, 'EVENING', 1.4]].forEach(([y, mins, label, t0], i) => {
+    const a = E.out(seg(t, t0, t0 + 0.4)); if (a <= 0) return;
+    const n = E.out(seg(t, t0 + 0.2, t0 + 1.6));
+    ctx.save(); ctx.translate(0, 30 * (1 - a)); card(y, 320, a); ctx.globalAlpha = a;
+    clockDial(250, y + 160, 115, (mins / 60) * n, C.red);
+    i === 0 ? sun(470, y + 90, 70) : moon(470, y + 90, 70);
+    txt(label, 525, y + 90, 40, C.mute, { font: 'Inter', weight: 800, align: 'left', alpha: a, shadow: false, spacing: 4 });
+    txt(Math.round(mins * n) + ' MIN', 430, y + 210, 120, C.white, { align: 'left', alpha: a });
+    ctx.restore();
+  });
+  const ja = E.out(seg(t, 2.6, 3.0));
+  ctx.save(); ctx.globalAlpha = ja; ctx.fillStyle = C.road; ctx.fillRect(0, 1180, W, 120);
+  for (let i = 0; i < 8; i++) car(((i * 150 + t * 14) % 1200) - 60, 1240, 46, 92, CAR_COLS[i % 7], 'right', 1);
+  ctx.restore();
+} };
+
+// line 7: how it works (top view)
+const RX = { l0: 110, l1: 500, m1: 556, b1: 686, r1: 970 }, RY0 = 470, RY1 = 1180;
+function topRoad(t, opts = {}) {
+  const { busOn = true, jamSpeed = 22, gap = null } = opts;
+  ctx.fillStyle = C.road; ctx.fillRect(RX.l0, RY0, RX.r1 - RX.l0, RY1 - RY0);
+  ctx.fillStyle = C.yellow; ctx.fillRect(RX.l1, RY0, RX.m1 - RX.l1, RY1 - RY0);
+  ctx.fillStyle = 'rgba(34,224,122,0.30)'; ctx.fillRect(RX.m1, RY0, RX.b1 - RX.m1, RY1 - RY0);
+  ctx.strokeStyle = C.lane; ctx.lineWidth = 4; ctx.setLineDash([40, 34]); ctx.beginPath();
+  [240, 370].forEach(x => { ctx.moveTo(x, RY0); ctx.lineTo(x, RY1); });
+  [RX.b1, 828].forEach(x => { ctx.moveTo(x, RY0); ctx.lineTo(x, RY1); }); ctx.stroke(); ctx.setLineDash([]);
+  ctx.save(); ctx.beginPath(); ctx.rect(RX.l0, RY0, RX.r1 - RX.l0, RY1 - RY0); ctx.clip();
+  [175, 305, 435].forEach((x, lane) => { for (let i = 0; i < 8; i++) {           // jammed, heading up
+    const y = RY1 + 60 - ((i * 118 + lane * 40 + t * jamSpeed) % (RY1 - RY0 + 160));
+    if (gap && x === gap[0] && Math.abs(y - gap[1]) < 115) continue;
+    car(x, y, 64, 104, CAR_COLS[(i + lane * 2) % 7], 'up', 1); } });
+  [757, 899].forEach((x, lane) => { for (let i = 0; i < 3; i++) {                 // light traffic, heading down
+    const y = RY0 - 80 + ((i * 330 + lane * 150 + t * 230) % (RY1 - RY0 + 160));
+    car(x, y, 62, 100, CAR_COLS[(i + lane + 3) % 7], 'down'); } });
+  if (busOn) for (let k = 0; k < 2; k++) {                                         // contra-flow buses, heading up fast
+    const y = RY1 + 200 - (((t - 0.6 - k * 1.9) * 560) % 2000);
+    if (t - 0.6 - k * 1.9 > 0) bus(621, y, 96, 300, 'up', 1);
+  }
+  ctx.restore();
+}
+S.g_how = { dur: 6, draw(t) {
+  bg(); chip('HOW IT WORKS', t);
+  const a = E.out(seg(t, 0.2, 0.6)); ctx.save(); ctx.globalAlpha = a; topRoad(t); ctx.restore();
+  txt('JAMMED ↑', 305, 432, 34, '#ff8a8a', { font: 'Inter', weight: 800, alpha: a, shadow: false });
+  txt('BUS LANE ↑', 621, 432, 30, C.green, { font: 'Inter', weight: 800, alpha: a, shadow: false });
+  txt('NORMAL ↓', 828, 432, 34, C.mute, { font: 'Inter', weight: 800, alpha: a, shadow: false });
+  pill('NO JAMS', 360, 1258, 40, C.green, '#0b1932', seg(t, 3.0, 3.2), E.back(seg(t, 3.0, 3.4)));
+  pill('NO SIGNALS', 720, 1258, 40, C.green, '#0b1932', seg(t, 3.4, 3.6), E.back(seg(t, 3.4, 3.8)));
+} };
+
+// line 8: time saved
+S.g_saved = { dur: 4.5, draw(t) {
+  bg(); chip('TIME SAVED', t);
+  const maxW = 820, x0 = 130;
+  txt('NOW · CAR', x0, 510, 40, C.mute, { font: 'Inter', weight: 800, align: 'left', shadow: false, alpha: seg(t, 0.1, 0.4), spacing: 3 });
+  const w1 = maxW * E.out(seg(t, 0.3, 1.3)); ctx.fillStyle = '#ff5a5a'; rr(x0, 545, Math.max(w1, 1), 120, 24); ctx.fill();
+  txt('45–55 MIN', x0 + 30, 607, 70, C.white, { align: 'left', alpha: seg(t, 0.9, 1.2) });
+  txt('CONTRA-FLOW BUS', x0, 760, 40, C.green, { font: 'Inter', weight: 800, align: 'left', shadow: false, alpha: seg(t, 1.1, 1.4), spacing: 3 });
+  const w2 = maxW * (30 / 55) * E.out(seg(t, 1.3, 2.1)); ctx.fillStyle = C.green; rr(x0, 795, Math.max(w2, 1), 120, 24); ctx.fill();
+  txt('~30 MIN', x0 + 30, 857, 70, '#0b1932', { align: 'left', alpha: seg(t, 1.8, 2.1), shadow: false });
+  const k = E.back(seg(t, 2.3, 2.8));
+  if (k > 0) { ctx.save(); ctx.translate(W / 2, 1110); ctx.rotate(-0.08); ctx.scale(k, k); ctx.fillStyle = C.yellow; ctx.shadowColor = 'rgba(255,212,0,0.6)'; ctx.shadowBlur = 40;
+    rr(-380, -110, 760, 220, 40); ctx.fill(); ctx.restore();
+    txt('≈20 MIN SAVED', W / 2, 1112, 96, '#0b1932', { rot: -0.08, scale: k, shadow: false }); }
+} };
+
+// line 9: car vs bus
+S.g_carbus = { dur: 6, draw(t) {
+  bg(); chip('CAR VS BUS', t);
+  const a = E.out(seg(t, 0.1, 0.5)); ctx.save(); ctx.globalAlpha = a; topRoad(t, { jamSpeed: 0, gap: [305, 900] }); ctx.restore();
+  // the annoyed driver: a highlighted car in the jam
+  const cx = 305, cy = 900;
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 86, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  car(cx, cy, 66, 108, '#ffffff', 'up', 1);
+  const kb = E.back(seg(t, 0.7, 1.1));
+  if (kb > 0) { ctx.save(); ctx.translate(cx + 90, cy - 150); ctx.scale(kb, kb); ctx.fillStyle = C.white; rr(-80, -60, 160, 110, 30); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-30, 48); ctx.lineTo(-55, 85); ctx.lineTo(0, 48); ctx.fill(); ctx.font = '70px "Noto Color Emoji"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('😤', 0, -4); ctx.restore(); }
+  const k1 = E.back(seg(t, 3.4, 3.8)), k2 = E.back(seg(t, 4.3, 4.8));
+  if (k1 > 0 || k2 > 0) { ctx.save(); ctx.globalAlpha = 0.72 * Math.max(seg(t, 3.4, 3.7), 0); ctx.fillStyle = '#0b1932'; ctx.fillRect(0, 1080, W, 250); ctx.restore(); }
+  txt('NEXT DAY...', W / 2, 1150, 64, C.white, { alpha: seg(t, 3.4, 3.6), scale: 0.7 + 0.3 * k1 });
+  txt('BUS!', W / 2, 1255, 120, C.green, { alpha: seg(t, 4.3, 4.45), scale: 0.6 + 0.4 * k2 });
+} };
+
+// line 10: buses only
+S.g_busonly = { dur: 6, draw(t) {
+  bg(); chip('BUSES ONLY', t, C.red, 330, '#ffffff');
+  const x0 = 120, xm = 400, xb = 680, x1 = 980, y0 = 440, y1 = 1120;
+  ctx.fillStyle = C.road; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.fillStyle = C.yellow; ctx.fillRect(xm - 30, y0, 30, y1 - y0);
+  ctx.fillStyle = 'rgba(34,224,122,0.32)'; ctx.fillRect(xm, y0, xb - xm, y1 - y0);
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(xb, y0); ctx.lineTo(xb, y1); ctx.stroke();
+  txt('BUS', (xm + xb) / 2, 700, 96, 'rgba(255,255,255,0.75)', { shadow: false }); txt('ONLY', (xm + xb) / 2, 810, 96, 'rgba(255,255,255,0.75)', { shadow: false });
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
+  const by = y1 + 200 - ((t * 420) % 1400); bus((xm + xb) / 2, by, 110, 320, 'up', 1);
+  // a car tries to cut into the bus lane, then backs out
+  const inK = E.inOut(seg(t, 0.9, 2.0)), outK = E.inOut(seg(t, 3.0, 3.8));
+  const carX = 840 - 230 * inK + 230 * outK, carY = 980;
+  car(carX, carY, 76, 124, '#ffffff', -0.35 * inK * (1 - outK), 1);
+  ctx.restore();
+  const kx = E.back(seg(t, 2.0, 2.35)), flash = t > 2.0 && t < 3.6 ? 0.75 + 0.25 * Math.sin(t * 20) : 0;
+  if (kx > 0 && flash) { ctx.save(); ctx.translate(carX, carY); ctx.scale(kx, kx); ctx.globalAlpha = flash; ctx.strokeStyle = C.red; ctx.lineWidth = 22; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-60, -60); ctx.lineTo(60, 60); ctx.moveTo(60, -60); ctx.lineTo(-60, 60); ctx.stroke(); ctx.restore(); }
+  pill('NO CARS · NO BIKES', W / 2, 1200, 44, C.red, '#ffffff', seg(t, 2.2, 2.4), E.back(seg(t, 2.2, 2.6)));
+  pill('⚠ WRONG SIDE = CHALLAN', W / 2, 1295, 40, C.yellow, '#0b1932', seg(t, 3.9, 4.1), E.back(seg(t, 3.9, 4.3)));
+} };
+
+window.SCENES = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v.dur]));
+window.draw = (name, t) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px'; S[name].draw(t); };
+window.ready = Promise.all(['40px InterDisp', '800 40px Inter', '700 40px Inter', '600 40px Inter'].map(f => document.fonts.load(f))).then(() => true);
+</script>
+</body></html>
