@@ -69,3 +69,10 @@ The HeyGen script must NOT include the Modi parts; the clips are cut in between 
 Creator doesn't want Modi throughout. New flow: Mann Ki Baat clip 0:24–0:32 ("not like that anymore… you can get your lost
 phone back") opens the video; everything after is the avatar or app screens. The Nellore citizen and "new SIM" facts are now
 in the creator's own lines. Draft script in the Claude doc "Sanchar Saathi Reel Script" (~64 s), awaiting the creator's approval.
+
+## Script approved (2 Dec 2026), in the Claude doc "Sanchar Saathi Reel Script"
+Order: Modi clip (0:24–0:32) → AVATAR intro → SCREEN: SIMs, lost phone, Chakshu, more tools, Play Store → AVATAR CTA. ~64 s.
+Only 2 lines are on camera (intro ~10 s, CTA ~6 s), so a full HeyGen render would waste credits.
+Recommended production: the creator records the whole voice-over on the phone; Claude cuts the two avatar-line audio clips;
+the creator uploads those to HeyGen as audio (lip-sync) → ~16 s of HeyGen credits instead of ~60 s; one consistent real voice.
+Open: the SIMs-line suggestion in the doc is not accepted yet (the voice script keeps the creator's own wording).
