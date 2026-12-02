@@ -49,3 +49,18 @@ Episode/date not confirmed online, so credit it as "PM Modi, Mann Ki Baat".
 | 4:42–4:52 | "Tell more people… our small precautions make the digital world safer" |
 
 Use: 2–3 short clips (3–5 s each), keep the AIR / Mann Ki Baat credit visible, add Telugu captions over the Hindi voice.
+
+## Agreed flow (2 Dec 2026), the creator writes the lines in their own slang
+Target ~75 s: about 62 s of avatar/voice (~140–160 words) + ~13 s of Mann Ki Baat clips (Modi's own voice).
+The HeyGen script must NOT include the Modi parts; the clips are cut in between lines with their own audio.
+
+| # | Part | On screen | Facts to use (safe wording) |
+|---|---|---|---|
+| 1 | Hook (~10 s) | 🎭 avatar | SIMs in your name without your knowledge? Lost phone gone forever? |
+| 2 | Modi clip 1 (~4 s) | 🎙️ MKB 0:40–0:43 | "Its name is Sanchar Saathi" (lead-in line before it) |
+| 3 | SIMs in your name (~10 s) | 📱 app 1:24–2:24 | Shows every number on your ID; mark Not my number / Not required. Creator's story: 4 numbers |
+| 4 | Lost phone (~8 s + 4 s) | 📱 app 3:51–4:24, 1:15 banner; 🎙️ MKB 1:37–1:42 | Block by IMEI, unusable even with a new SIM; unblock when found; 15.20 lakh phones recovered (app banner) |
+| 5 | Chakshu (~8 s + 5 s) | 📱 app 3:21–3:51, 4:27 banner; 🎙️ MKB 3:27–3:32 | Report fraud calls/SMS/WhatsApp; 61.87 lakh actions on citizens' reports; Modi praises a Nellore (AP) citizen |
+| 6 | More tools (~6 s) | 📱 app 4:30–5:00 | Genuine phone check via *#06# (second-hand phones); international call showing an Indian number; trusted bank numbers |
+| 7 | Free + Telugu (~5 s) | 📱 app 0:00–0:11, 0:30 | Free government app, 23 languages incl. Telugu |
+| 8 | CTA (~6 s) | 🎭 avatar | Share with family, comment |
