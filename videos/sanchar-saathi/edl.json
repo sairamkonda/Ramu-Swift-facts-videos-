@@ -1,0 +1,268 @@
+{
+  "title": "Sanchar Saathi",
+  "output": "sanchar-saathi-reel",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "branding": {
+    "watermark": {
+      "file": "../../brand/corner-badge.png",
+      "x": 30,
+      "y": 170,
+      "scale": 0.9,
+      "opacity": 0.92
+    },
+    "end_card": {
+      "file": "../../brand/end-card-1080x1920.png",
+      "delay": 0.15,
+      "fade": 0.4,
+      "hold": 1.6
+    }
+  },
+  "sources": {
+    "app": "sources/app_rec.mp4",
+    "mkb": "sources/mannkibaat.mp4",
+    "heygen": "sources/heygen.mp4",
+    "music": "sources/music.mp3"
+  },
+  "boxes": {
+    "num_pill": [
+      320,
+      545,
+      440,
+      175
+    ],
+    "num_list": [
+      185,
+      915,
+      320,
+      510
+    ]
+  },
+  "crops": {
+    "mkb_full": [
+      0,
+      0,
+      1280,
+      592
+    ],
+    "mkb_inset": [
+      150,
+      30,
+      940,
+      520
+    ],
+    "app_banner": [
+      0,
+      215,
+      1080,
+      300
+    ]
+  },
+  "intro": {
+    "label": "PM Modi · Mann Ki Baat (AIR)",
+    "audio": {
+      "src": "mkb",
+      "in": 23.85,
+      "out": 33.45
+    },
+    "clips": [
+      {
+        "src": "mkb",
+        "in": 23.9,
+        "out": 28.2,
+        "crop": "mkb_full",
+        "fit": "contain",
+        "note": "man worried about lost phone"
+      },
+      {
+        "src": "mkb",
+        "in": 128.0,
+        "out": 130.8,
+        "crop": "mkb_inset",
+        "fit": "contain",
+        "note": "recovered phones on a table"
+      },
+      {
+        "src": "mkb",
+        "in": 133.0,
+        "out": 135.5,
+        "crop": "mkb_inset",
+        "fit": "contain",
+        "note": "police returning a phone"
+      }
+    ],
+    "captions": [
+      [
+        0.2,
+        6.05,
+        "కానీ ఇప్పుడు అలా కాదు…"
+      ],
+      [
+        6.2,
+        9.55,
+        "పోయిన మీ మొబైల్ ఫోన్ మీకు తిరిగి వస్తుంది!"
+      ]
+    ]
+  },
+  "lines": [
+    {
+      "id": 1,
+      "kind": "avatar",
+      "text": "అవును! Modi గారు Mann Ki Baat లో చెప్పిన ఈ ఫ్రీ గవర్నమెంట్ యాప్ పేరు Sanchar Saathi. ఫోన్ పోయినా, మీ పేరు మీద మీకు తెలియకుండా సిమ్‌లు ఉన్నా, ఫ్రాడ్ కాల్స్ వస్తున్నా, అన్నిటికీ ఇదే సొల్యూషన్!"
+    },
+    {
+      "id": 2,
+      "kind": "screen",
+      "text": "Sanchar Saathi లో మీ పేరు మీద ఉన్న అన్ని నంబర్లు కనిపిస్తాయి. నా పేరు మీద 4 నంబర్లు ఉన్నాయి! తెలియని నంబర్ ఉంటే Not My Number అని లేదా సూటబుల్ ఆప్షన్ రిపోర్ట్ చేయండి.",
+      "clips": [
+        {
+          "src": "app",
+          "in": 80.0,
+          "out": 81.9,
+          "note": "home: Citizen Centric Services"
+        },
+        {
+          "src": "app",
+          "in": 86.0,
+          "out": 91.0,
+          "blur": [
+            "num_pill",
+            "num_list"
+          ],
+          "note": "Mobile Numbers Registered: 4"
+        },
+        {
+          "src": "app",
+          "in": 94.0,
+          "out": 96.5,
+          "blur": [
+            "num_pill"
+          ],
+          "note": "Select an option dialog"
+        },
+        {
+          "src": "app",
+          "in": 121.0,
+          "out": 123.4,
+          "blur": [
+            "num_pill",
+            "num_list"
+          ],
+          "note": "Not Required chosen"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "screen",
+      "text": "ఫోన్ పోయిందా? పోలీస్ కంప్లైంట్ ఇచ్చి, IMEI తో ఫోన్‌ని బ్లాక్ చేయండి. ఇక కొత్త సిమ్ వేసినా ఆ ఫోన్ ఎవరూ వాడలేరు. ఇలా ఇప్పటికే 15 లక్షలకు పైగా ఫోన్లు తిరిగి దొరికాయి!",
+      "clips": [
+        {
+          "src": "app",
+          "in": 234.6,
+          "out": 237.6,
+          "note": "Block Your Lost/Stolen Mobile menu"
+        },
+        {
+          "src": "app",
+          "in": 243.6,
+          "out": 247.0,
+          "note": "device information form (IMEI)"
+        },
+        {
+          "src": "app",
+          "in": 203.0,
+          "out": 206.6,
+          "crop": "app_banner",
+          "fit": "contain",
+          "note": "banner: 15.20 lakh handsets recovered"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "screen",
+      "text": "ఫ్రాడ్ కాల్, SMS, WhatsApp మెసేజ్ వస్తే Chakshu లో రిపోర్ట్ చేయండి. మీరు రిపోర్ట్ చేస్తే ఆ ఫ్రాడ్ నంబర్ బ్లాక్ అవుతుంది. దాని వల్ల థౌజండ్స్‌కి పైగా కనెక్షన్లు కట్ అయ్యే ఛాన్స్ ఉంది… వేరే వాళ్ళకి సేమ్ రాకుండా ఉంటుంది.",
+      "clips": [
+        {
+          "src": "app",
+          "in": 206.9,
+          "out": 214.5,
+          "note": "home → Chakshu form: Call / SMS / WhatsApp"
+        },
+        {
+          "src": "app",
+          "in": 228.6,
+          "out": 229.6,
+          "note": "declaration + Submit Request"
+        },
+        {
+          "src": "app",
+          "in": 267.2,
+          "out": 268.9,
+          "crop": "app_banner",
+          "fit": "contain",
+          "note": "banner: 61.87 lakh actions on citizens' reports"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "screen",
+      "text": "సెకండ్ హ్యాండ్ ఫోన్ కొంటున్నారా? *#06# తో IMEI చూసి అది అసలైనదో కాదో చెక్ చేయండి. ఫేక్ ఇంటర్నేషనల్ కాల్స్ రిపోర్ట్, బ్యాంక్ అసలు నంబర్లు, అన్నీ ఇందులోనే!",
+      "clips": [
+        {
+          "src": "app",
+          "in": 270.0,
+          "out": 273.5,
+          "note": "Know Genuineness: *#06#, IMEI"
+        },
+        {
+          "src": "app",
+          "in": 288.0,
+          "out": 291.0,
+          "note": "Report international call with Indian number"
+        },
+        {
+          "src": "app",
+          "in": 297.0,
+          "out": 300.5,
+          "note": "Trusted Contact Details"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "screen",
+      "text": "పూర్తిగా ఫ్రీ, తెలుగుతో సహా 23 భాషల్లో. Play Store లో Sanchar Saathi అని సెర్చ్ చేయండి.",
+      "clips": [
+        {
+          "src": "app",
+          "in": 9.6,
+          "out": 11.9,
+          "note": "Play Store app page"
+        },
+        {
+          "src": "app",
+          "in": 29.5,
+          "out": 31.5,
+          "note": "splash: Government of India"
+        },
+        {
+          "src": "app",
+          "in": 33.7,
+          "out": 35.2,
+          "note": "language picker: 23 languages"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "avatar",
+      "text": "మీ పేరు మీద ఎన్ని సిమ్‌లు ఉన్నాయో చెక్ చేసి కామెంట్‌లో చెప్పండి! ఫ్యామిలీకి షేర్ చేయండి."
+    }
+  ]
+}

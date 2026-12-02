@@ -76,3 +76,12 @@ Only 2 lines are on camera (intro ~10 s, CTA ~6 s), so a full HeyGen render woul
 Recommended production: the creator records the whole voice-over on the phone; Claude cuts the two avatar-line audio clips;
 the creator uploads those to HeyGen as audio (lip-sync) → ~16 s of HeyGen credits instead of ~60 s; one consistent real voice.
 Open: the SIMs-line suggestion in the doc is not accepted yet (the voice script keeps the creator's own wording).
+
+## Final build v1 (2 Dec 2026)
+- HeyGen render (chat upload, 68.5 s, full script) aligned by best fit: 7 lines, even speaking speed (6.3–8.2 syl/s)
+- Intro: Mann Ki Baat audio 23.85–33.45 s ("However, it is not like that anymore… you can get your lost mobile phone back",
+  matched by the burned-in subtitles, which change exactly at the audio pauses). Visuals: worried man → recovered phones →
+  police returning a phone. Label "PM Modi · Mann Ki Baat (AIR)" for the whole intro
+- Blurred: number pill and the masked numbers list on every SIM-check shot; avoided the Wi-Fi panel (0:12), the registration
+  success screen, track-ID screens and the Chakshu form once the number is filled in
+- Output `out/sanchar-saathi-reel_final.mp4`, 79.2 s (intro 9.6 + voice 68.5 + end card)

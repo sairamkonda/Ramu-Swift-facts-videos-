@@ -446,7 +446,7 @@ class Builder:
         ms = int(round(t * 1000))
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
-    def write_captions(self, events, total):
+    def write_captions(self, events, total, labels=()):
         ass = self.tmp / "captions.ass"
         head = f"""[Script Info]
 ScriptType: v4.00+
@@ -467,6 +467,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for a, b, text in events:
             rows.append(f"Dialogue: 0,{self.ts_ass(a)},{self.ts_ass(b)},Cap,,0,0,0,,"
                         r"{\fscx92\fscy92\t(0,110,\fscx100\fscy100)}" + text)
+        for a, b, text in labels:
+            rows.append(f"Dialogue: 1,{self.ts_ass(a)},{self.ts_ass(b)},Tag,,0,0,0,,{text}")
         if self.mode == "draft":
             rows.append(f"Dialogue: 1,{self.ts_ass(0)},{self.ts_ass(total)},Tag,,0,0,0,,"
                         "DRAFT · avatar + new clips pending")
@@ -486,11 +488,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             bounds, pauses = align_boundaries(lines, self.src["heygen"], self.edl.get("heygen_breaks"))
         else:
             bounds = estimate_boundaries(lines)
-        total = bounds[-1]
-        for ln, a, b in zip(lines, bounds[:-1], bounds[1:]):
-            print(f"  line {ln['id']} {ln['kind']:6s} {a:6.2f} → {b:6.2f}  ({b - a:4.1f}s)")
-
+        intro = self.edl.get("intro")
+        d0 = 0.0
         pieces = []
+        if intro:  # e.g. a news / speech clip with its own audio, before the HeyGen voice
+            ia = intro["audio"]
+            d0 = round(round((ia["out"] - ia["in"]) * self.fps) / self.fps, 3)
+            pieces += self.line_pieces({"id": 0, "kind": "screen", "clips": intro["clips"]}, 0.0, d0)
+            print(f"  intro          0.00 → {d0:6.2f}  ({d0:4.1f}s, own audio)")
+        voice_bounds = bounds
+        total = bounds[-1] + d0
+        for ln, a, b in zip(lines, bounds[:-1], bounds[1:]):
+            print(f"  line {ln['id']} {ln['kind']:6s} {a + d0:6.2f} → {b + d0:6.2f}  ({b - a:4.1f}s)")
         for ln, a, b in zip(lines, bounds[:-1], bounds[1:]):
             pieces += self.line_pieces(ln, a, b)
         lst = self.tmp / "pieces.txt"
@@ -499,32 +508,49 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
              "-c", "copy", str(silent)])
 
-        events = self.caption_events(lines, bounds, pauses)
+        events = [(a + d0, b + d0, t) for a, b, t in self.caption_events(lines, voice_bounds, pauses)]
+        labels = []
+        if intro:
+            events = [tuple(c) for c in intro.get("captions", [])] + events
+            if intro.get("label"):
+                labels.append((0.0, d0, intro["label"]))
+        bounds = [0.0] + [b + d0 for b in voice_bounds] if intro else voice_bounds
+        lines = ([{"id": 0, "kind": "intro"}] + lines) if intro else lines
         brand = self.edl.get("branding", {})
         wm, ec = brand.get("watermark"), brand.get("end_card")
-        speech_end = speech_layout(self.src["heygen"])[2] if self.mode == "final" else total - 0.3
+        speech_end = (speech_layout(self.src["heygen"])[2] + d0) if self.mode == "final" else total - 0.3
         ec_start = speech_end + (ec or {}).get("delay", 0.15)
         out_total = max(total, ec_start + ec["fade"] + ec["hold"]) if ec else total
         if ec:  # no captions over the end card
             events = [(a, min(b, ec_start), t) for a, b, t in events if a < ec_start]
-        ass, srt = self.write_captions(events, out_total)
+        ass, srt = self.write_captions(events, out_total, labels)
         out = self.out_dir / f"{self.edl['output']}_{self.mode}.mp4"
         sub = f"ass=filename='{ass}':fontsdir='{FONTS}':shaping=complex"
 
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(silent)]
         afc = ""
+        fmt = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
         if self.mode == "final":
             cmd += ["-i", str(self.src["heygen"])]
+            n_in, voice = 2, f"[1:a]{fmt}[vo]"
+            if intro:
+                ia = intro["audio"]
+                cmd += ["-ss", f"{ia['in']:.3f}", "-t", f"{d0:.3f}", "-i", str(self.src[ia["src"]])]
+                gain = ia.get("gain_db", 0)
+                voice = (f"[2:a]{fmt},volume={gain}dB,afade=t=out:st={d0 - 0.08:.3f}:d=0.08,"
+                         f"apad=whole_dur={d0:.3f}[ia];[1:a]{fmt}[hv];[ia][hv]concat=n=2:v=0:a=1[vo]")
+                n_in = 3
             if self.has("music"):
                 cmd += ["-stream_loop", "-1", "-i", str(self.src["music"])]
-                afc = (f"[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:"
-                       f"normalize=0,apad=whole_dur={out_total:.3f}[a]")
+                afc = (f"{voice};[{n_in}:a]volume=0.10[m];[vo][m]amix=inputs=2:duration=first:"
+                       f"dropout_transition=0:normalize=0,apad=whole_dur={out_total:.3f}[a]")
+                n_in += 1
             else:
-                afc = f"[1:a]apad=whole_dur={out_total:.3f}[a]"
+                afc = f"{voice};[vo]apad=whole_dur={out_total:.3f}[a]"
         else:
             cmd += ["-f", "lavfi", "-t", f"{out_total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
             afc = "[1:a]anull[a]"
-        n_in = 3 if (self.mode == "final" and self.has("music")) else 2
+            n_in = 2
 
         # video: hold the last frame for the end card, corner badge, end card, then captions
         vfc = [f"[0:v]tpad=stop_mode=clone:stop_duration={max(0.0, out_total - total) + 0.1:.3f}[v0]"]
