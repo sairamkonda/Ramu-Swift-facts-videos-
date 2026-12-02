@@ -10,8 +10,10 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   - Use only music the creator has rights to (`sources/music.mp3` if they send one), otherwise generate original music
     with `tools/make_music.py` (moods: upbeat, awareness, chill; `sfx` makes whoosh, chime and riser). Never use
     copyrighted songs.
-  - `tools/build_reel.py` already mixes `sources/music.mp3` at low volume. Generated music, voice ducking and SFX
-    placement are not wired into the builder yet; add them when building the next video.
+  - `tools/build_reel.py` does this automatically through the `audio` block in `edl.json` (for example
+    `"music": "generate:awareness"`, or `sources/music.*` when the creator sends a track): the music ducks under the
+    voice (about 19 dB below speech), a whoosh plays at every line change, a riser leads out of an intro clip, and a
+    chime plays on the end card. Keep it on, and check the voice-to-music gap after each build.
 - **Brand every video:** corner badge on all frames, the logo end card at the close, and the logo on the thumbnail
   (`brand/`).
 - **Captions in Telugu script**, with English only for names (app names, brands, people).

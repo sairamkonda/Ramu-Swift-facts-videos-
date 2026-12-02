@@ -21,6 +21,13 @@
       "hold": 1.6
     }
   },
+  "audio": {
+    "music": "generate:awareness",
+    "music_db": -12,
+    "duck_threshold": 0.03,
+    "duck_ratio": 8,
+    "sfx_db": -4
+  },
   "sources": {
     "app": "sources/app_rec.mp4",
     "mkb": "sources/mannkibaat.mp4",

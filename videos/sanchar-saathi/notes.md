@@ -85,3 +85,8 @@ Open: the SIMs-line suggestion in the doc is not accepted yet (the voice script 
 - Blurred: number pill and the masked numbers list on every SIM-check shot; avoided the Wi-Fi panel (0:12), the registration
   success screen, track-ID screens and the Chakshu form once the number is filled in
 - Output `out/sanchar-saathi-reel_final.mp4`, 79.2 s (intro 9.6 + voice 68.5 + end card)
+
+## Music + SFX (2 Dec 2026)
+Original generated "awareness" music (tools/make_music.py), ducked under the voice: measured voice -20.4 dB, music under
+speech -39.6 dB (19 dB gap), music in pauses -32 dB. SFX: riser into line 1 after the Modi intro, whoosh at each line change,
+chime on the end card. Integrated loudness -19.1 LUFS, peak -3.2 dBFS.

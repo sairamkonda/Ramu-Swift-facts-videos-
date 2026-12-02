@@ -540,11 +540,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 voice = (f"[2:a]{fmt},volume={gain}dB,afade=t=out:st={d0 - 0.08:.3f}:d=0.08,"
                          f"apad=whole_dur={d0:.3f}[ia];[1:a]{fmt}[hv];[ia][hv]concat=n=2:v=0:a=1[vo]")
                 n_in = 3
-            if self.has("music"):
-                cmd += ["-stream_loop", "-1", "-i", str(self.src["music"])]
-                afc = (f"{voice};[{n_in}:a]volume=0.10[m];[vo][m]amix=inputs=2:duration=first:"
-                       f"dropout_transition=0:normalize=0,apad=whole_dur={out_total:.3f}[a]")
-                n_in += 1
+            music_file, sfx_file = self.music_and_sfx(bounds, d0, ec_start if ec else None, out_total)
+            au = self.edl.get("audio", {})
+            if music_file:
+                loop = ["-stream_loop", "-1"] if self.has("music") else []
+                cmd += loop + ["-i", str(music_file), "-i", str(sfx_file)]
+                m, x = n_in, n_in + 1
+                # music ducks under the voice (sidechain), SFX on top, limiter to stay clean
+                afc = (f"{voice};[vo]apad=whole_dur={out_total:.3f},asplit=2[vmix][vkey];"
+                       f"[{m}:a]{fmt},atrim=0:{out_total:.3f},volume={au.get('music_db', -12)}dB,"
+                       f"afade=t=in:d=1.0,afade=t=out:st={out_total - 1.5:.3f}:d=1.5[mu];"
+                       f"[mu][vkey]sidechaincompress=threshold={au.get('duck_threshold', 0.03)}:"
+                       f"ratio={au.get('duck_ratio', 8)}:attack=20:release=350[mud];"
+                       f"[{x}:a]{fmt},volume={au.get('sfx_db', -4)}dB[fx];"
+                       f"[vmix][mud][fx]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
+                       f"alimiter=limit=0.95[a]")
+                n_in += 2
             else:
                 afc = f"{voice};[vo]apad=whole_dur={out_total:.3f}[a]"
         else:
@@ -579,6 +590,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         self.storyboard(out, lines, bounds)
         print(f"\nwrote {out}  ({total:.1f}s)\nwrote {srt}")
         return out
+
+    def music_and_sfx(self, bounds, d0, ec_start, total):
+        """Background music (the creator's sources/music.* or original generated music) and an SFX track:
+        a whoosh at every line change, a riser into the first line after an intro, a chime on the end card."""
+        au = self.edl.get("audio", {"music": "generate:upbeat"})
+        if au.get("music") == "none":
+            return None, None
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import numpy as np
+        import make_music as mm
+        if self.has("music"):
+            music_file = self.src["music"]
+        else:
+            mood = str(au.get("music", "generate:upbeat")).split(":", 1)[-1]
+            music_file = mm.write_wav(self.tmp / "music.wav", mm.music(mood, total + 0.5))
+            print(f"  music: generated '{mood}' ({total:.1f}s)")
+        sfx = {k: mm.__dict__[k]() for k in ("whoosh", "chime", "riser")}
+        track = np.zeros(int((total + 0.5) * mm.SR))
+        cuts = [b for b in bounds[1:-1]]
+        for t in cuts:
+            if intro_cut := (d0 and abs(t - d0) < 1e-3):
+                mm.place(track, sfx["riser"], max(0.0, t - len(sfx["riser"]) / mm.SR), 0.8)
+            else:
+                mm.place(track, sfx["whoosh"], max(0.0, t - 0.28), 0.9)
+        if ec_start:
+            mm.place(track, sfx["chime"], ec_start, 1.0)
+        sfx_file = mm.write_wav(self.tmp / "sfx.wav", track[: int(total * mm.SR)])
+        print(f"  sfx: {len(cuts)} transitions" + (", end-card chime" if ec_start else ""))
+        return music_file, sfx_file
 
     def storyboard(self, video, lines, bounds):
         frames = []
