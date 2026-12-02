@@ -64,3 +64,8 @@ The HeyGen script must NOT include the Modi parts; the clips are cut in between 
 | 6 | More tools (~6 s) | 📱 app 4:30–5:00 | Genuine phone check via *#06# (second-hand phones); international call showing an Indian number; trusted bank numbers |
 | 7 | Free + Telugu (~5 s) | 📱 app 0:00–0:11, 0:30 | Free government app, 23 languages incl. Telugu |
 | 8 | CTA (~6 s) | 🎭 avatar | Share with family, comment |
+
+## Change (2 Dec 2026): Modi only as the opening hook
+Creator doesn't want Modi throughout. New flow: Mann Ki Baat clip 0:24–0:32 ("not like that anymore… you can get your lost
+phone back") opens the video; everything after is the avatar or app screens. The Nellore citizen and "new SIM" facts are now
+in the creator's own lines. Draft script in the Claude doc "Sanchar Saathi Reel Script" (~64 s), awaiting the creator's approval.
