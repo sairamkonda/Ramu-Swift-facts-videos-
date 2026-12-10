@@ -1,8 +1,20 @@
 # Gold check reel (BIS hallmark + ibjarates.com): notes
 
-Status: waiting for the HeyGen render (`sources/avatar.mp4`). The creator's full spec (script, edit plan, 8 English cards,
-caption rules, steps) was pasted in chat on 9 Dec 2026. Show the timestamp plan and wait for OK before rendering.
+Status: first full render done 10 Dec 2026 (`python3 videos/gold-check/render.py` → `out/gold-check/final.mp4`, 79.9 s,
+`final.srt`, `contact_sheet.jpg`). The creator's spec (script, edit plan, 8 English cards, caption rules) was pasted in chat
+on 9 Dec 2026; "is it done" on 10 Dec was taken as the go-ahead on the timestamp plan.
 
+## How the render works
+- `render.py` has its own pipeline (build_reel can't do the avatar circle, building cards, reveal or spotlight):
+  shots → exact-frame pieces → cards layer (qtrle with alpha) → badge, end card, Ramabhadra captions, music + SFX.
+- Line breaks in the voice: build_reel's best fit (in `UNITS`); caption chunks are placed by a second best fit that
+  prefers pause onsets and wants long pauses where the script has punctuation.
+- Audio: voice +3 dB, generated "upbeat" music at -8 dB ducked (ratio 6) → voice about 20 dB above the music under
+  speech, -16.6 LUFS, peak -0.8 dBFS. SFX: whoosh per cut, riser + boom into the reveal, pop per card step, ding on
+  the 916 row, chime on the end card.
+- `--reuse` keeps the rendered shots and cards layer and only redoes captions, audio and the final mix.
+- HUID card (`make_huid_card.py`) is an illustration marked SAMPLE; its fields appear as the voice names them.
+- Avatar is 624x1112 from HeyGen; a 1080p download would be sharper (re-run render.py, nothing else changes).
 ## Spec highlights
 - 1080×1920, 30 fps, H.264 + AAC, `-preset veryfast`, output `final.mp4` + a 6-frame contact sheet
 - Avatar full screen: hook, 3 marks, MCX, closing (from "మీరు షాప్‌కి వెళ్ళే ముందు")

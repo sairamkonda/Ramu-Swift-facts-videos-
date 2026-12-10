@@ -170,6 +170,28 @@ def chime():
     return out / np.max(np.abs(out)) * 0.45
 
 
+def pop(dur=0.16, low=260.0, high=980.0):
+    """Short 'bloop' for cards popping in."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = low + (high - low) * np.exp(-t * 38)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26)
+    click = RNG.standard_normal(n) * np.exp(-t * 400) * 0.25
+    out = x + click
+    return out / np.max(np.abs(out)) * 0.5
+
+
+def boom(dur=0.7):
+    """Bigger impact for a title reveal: low thump + bright pop."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 40 + 90 * np.exp(-t * 18)
+    thump = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6)
+    out = thump
+    out[: len(pop())] += pop() * 1.2
+    return out / np.max(np.abs(out)) * 0.6
+
+
 def riser(dur=1.2):
     n = int(dur * SR)
     t = np.arange(n) / SR

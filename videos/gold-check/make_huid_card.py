@@ -5,7 +5,8 @@
 
 Writes sources/huid_card.mp4 (1080×1920, 30 fps, animated: card pops in, HUID types in, fields appear,
 ring photo pops, weight pulses) and huid_card_preview.png (last frame). Layout keeps the top third free for the
-English cards, the bottom third free for captions, and the bottom-right corner free for the avatar circle.
+English cards, the bottom third free for captions, and the bottom-left corner free for the avatar circle.
+Fields appear as the voice names them (jeweller, purity, photo, weight); times are seconds into the shot.
 """
 import subprocess
 import sys
@@ -20,7 +21,10 @@ INK, WHITE, MUTED = (20, 24, 38), (255, 255, 255), (110, 118, 140)
 GOLD, GOLD_D, GREEN, YELLOW = (226, 176, 66), (170, 120, 30), (34, 160, 90), (255, 210, 63)
 
 HUID = "7K3P9A"
-FIELDS = [("Purity", "22K916"), ("Article", "Ring"), ("Jeweller", "BIS-registered  ✓"), ("Weight", "8.24 g")]
+# label, value, when it appears (synced to "జ్యువెలర్ ఎవరు, ప్యూరిటీతో పాటు, నగ ఫోటో, వెయిట్ కూడా వచ్చేస్తాయి")
+FIELDS = [("Jeweller", "BIS-registered  ✓", 0.35), ("Purity", "22K916", 1.45), ("Article", "Ring", 2.05),
+          ("Weight", "8.24 g", 3.75)]
+TYPE_START, TYPE_STEP, VERIFIED_AT, PHOTO_AT = 0.08, 0.06, 0.5, 2.75
 
 
 def font(name, size):
@@ -93,20 +97,19 @@ def card_frame(t, ring, total):
     d.text((cw - 40 - tw / 2 - 16, 60), "SAMPLE", font=tag, fill=INK, anchor="mm")
 
     # HUID typing
-    typed = HUID[: max(0, min(len(HUID), int((t - 0.45) / 0.09) + 1))] if t > 0.45 else ""
+    typed = HUID[: max(0, min(len(HUID), int((t - TYPE_START) / TYPE_STEP) + 1))] if t > TYPE_START else ""
     d.text((40, 168), "HUID", font=font("Inter-SemiBold.otf", 30), fill=MUTED, anchor="lm")
     d.rounded_rectangle([150, 138, 430, 198], radius=14, outline=(200, 205, 220), width=3)
-    caret = "|" if (t < 1.1 and int(t * 4) % 2 == 0) else ""
+    caret = "|" if (t < VERIFIED_AT and int(t * 8) % 2 == 0) else ""
     d.text((170, 168), typed + caret, font=font("Inter-ExtraBold.otf", 36), fill=INK, anchor="lm")
-    if t > 1.15:
-        a = min(1.0, (t - 1.15) / 0.25)
+    if t > VERIFIED_AT:
+        a = min(1.0, (t - VERIFIED_AT) / 0.25)
         col = tuple(int(255 - (255 - c) * a) for c in GREEN)
         d.text((460, 168), "✓ Verified", font=font("Inter-ExtraBold.otf", 34), fill=col, anchor="lm")
 
     # fields
     fy, fx = 250, 40
-    for i, (k, v) in enumerate(FIELDS):
-        st = 1.45 + i * 0.28
+    for i, (k, v, st) in enumerate(FIELDS):
         if t < st:
             continue
         a = min(1.0, (t - st) / 0.2)
@@ -122,13 +125,13 @@ def card_frame(t, ring, total):
         d.text((fx + 190, y), v, font=font("Inter-ExtraBold.otf", 40), fill=val, anchor="lm")
 
     # ring photo
-    if t > 2.0:
-        p = ease_out_back((t - 2.0) / 0.45)
+    if t > PHOTO_AT:
+        p = ease_out_back((t - PHOTO_AT) / 0.45)
         sz = max(1, int(300 * p))
         r = ring.resize((sz, sz), Image.LANCZOS)
         px, py = cw - 40 - 300 + (300 - sz) // 2, 232 + (300 - sz) // 2
         card.alpha_composite(r, (px, py))
-        if t > 2.3:
+        if t > PHOTO_AT + 0.3:
             d.text((cw - 40 - 150, 556), "Photo", font=font("Inter-SemiBold.otf", 28), fill=MUTED, anchor="mm")
     d.text((cw // 2, ch - 28), "Illustration. Photo & weight appear for newly hallmarked jewellery.",
            font=font("Inter-SemiBold.otf", 22), fill=MUTED, anchor="mm")
@@ -151,7 +154,7 @@ def render(seconds=5.0):
         sc = 0.6 + 0.4 * ease_out_back(t / 0.4)
         cw, ch = int(card.width * sc), int(card.height * sc)
         c = card.resize((cw, ch), Image.LANCZOS) if sc != 1 else card
-        cx, cy = W // 2, 690 + 320          # card centre: between the top-third cards and the captions
+        cx, cy = W // 2, 890                # card centre: below the top-third cards, above the avatar circle
         frame.alpha_composite(c, (cx - cw // 2, cy - ch // 2))
         last = frame.convert("RGB")
         proc.stdin.write(last.tobytes())
