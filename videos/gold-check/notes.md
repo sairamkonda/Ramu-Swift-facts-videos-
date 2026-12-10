@@ -14,6 +14,12 @@ on 9 Dec 2026; "is it done" on 10 Dec was taken as the go-ahead on the timestamp
   the 916 row, chime on the end card.
 - `--reuse` keeps the rendered shots and cards layer and only redoes captions, audio and the final mix.
 - HUID card (`make_huid_card.py`) is an illustration marked SAMPLE; its fields appear as the voice names them.
+- HeyGen's own auto-edit of the script (`sources/heygen_edit.mp4`, 81 s, different voice take) was sent on 10 Dec.
+  Two of its graphics are reused as framed cards, retimed to our voice and cropped above HeyGen's burned-in captions:
+  "MCX LIVE GOLD MARKET" (33.7-46.4 s, replaces the MCX avatar shot and English card 4) and "BEFORE YOU BUY: PRICE
+  CHECK" (63.0-69.3 s, replaces that avatar shot and card 7). Not used: its "3 authenticity marks" panel (generic
+  ring photos), its BIS Care result mock (imitates the app, names a jeweller), and the parts our reveal / 916
+  spotlight already cover.
 - Avatar is 624x1112 from HeyGen; a 1080p download would be sharper (re-run render.py, nothing else changes).
 ## Spec highlights
 - 1080×1920, 30 fps, H.264 + AAC, `-preset veryfast`, output `final.mp4` + a 6-frame contact sheet

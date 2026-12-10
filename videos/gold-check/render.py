@@ -9,7 +9,9 @@ emoji that build up word by word, an "ibjarates.com" reveal, a spotlight on the 
 It reuses build_reel's timing helpers and make_music's original music + SFX.
 
 Writes out/gold-check/final.mp4 (1080x1920, 30 fps, H.264 + AAC), final.srt and contact_sheet.jpg.
-Sources (git-ignored) in sources/: avatar.mp4, bisapp.mp4, ibjarates.mp4, huid_card.mp4 (make_huid_card.py).
+Sources (git-ignored) in sources/: avatar.mp4, bisapp.mp4, ibjarates.mp4, huid_card.mp4 (make_huid_card.py),
+heygen_edit.mp4 (HeyGen's auto-edit of the same script; its MCX and "before you buy" graphics are reused, retimed
+to this voice, cropped above HeyGen's burned-in captions).
 """
 import math
 import shutil
@@ -28,6 +30,7 @@ import make_music as mm  # noqa: E402
 
 SRC = HERE / "sources"
 AVATAR, BISAPP, IBJA, HUIDCARD = (SRC / f for f in ("avatar.mp4", "bisapp.mp4", "ibjarates.mp4", "huid_card.mp4"))
+HEYGEN_EDIT = SRC / "heygen_edit.mp4"   # HeyGen's own auto-edit of the script: two of its graphics are reused
 OUT = REPO / "out" / "gold-check"
 TMP = REPO / "tmp" / "gold-check"
 FONTS = REPO / "fonts"
@@ -119,17 +122,56 @@ SHOTS = [
     ("screen", 23.531, 28.779, dict(src=BISAPP, circle="pop",
                                     clips=[(13.35, 14.5, 300), (15.0, 16.6, 110), (25.9, 28.25, 110)])),
     ("huid", 28.779, 33.727, dict(circle="on")),
-    ("avatar", 33.727, 48.169, {}),
+    ("graphic", 33.727, 46.419, dict(g="mcx")),
+    ("avatar", 46.419, 48.169, {}),
     ("reveal", 48.169, 49.94, {}),
     ("screen", 49.94, 53.145, dict(src=IBJA, circle="pop", clips=[(0.2, 1.4, 110), (3.2, 5.2, 110)])),
     ("screen", 53.145, 59.096, dict(src=IBJA, circle="on", clips=[(14.0, 20.2, 500)])),
     ("spot", 59.096, 62.948, dict(circle="on")),
-    ("avatar", 62.948, 78.772, {}),
+    ("graphic", 62.948, 69.286, dict(g="buy")),
+    ("avatar", 69.286, 78.772, {}),
 ]
+
+
+def shot_start(kind):
+    return next(a for k, a, _, _ in SHOTS if k == kind)
+
+
+# HeyGen graphics: source rows kept (above HeyGen's captions), (output time, source time) keypoints that retime the
+# graphic to this voice (equal source times = hold), and source times where an element pops in (for a pop sound).
+GRAPHICS = {
+    "mcx": dict(rows=(70, 906), events=[34.72, 35.52, 39.76],   # title, Mon-Fri panel, MARKET CLOSED
+                keys=[(33.727, 34.62), (34.00, 34.90), (35.25, 35.45), (36.30, 36.50), (41.05, 39.70),
+                      (41.80, 40.45), (46.419, 46.45)]),
+    "buy": dict(rows=(20, 760), events=[65.75, 66.70, 67.92, 69.10],   # header, 916 rate, making, GST
+                keys=[(62.948, 65.55), (63.60, 66.20), (64.75, 66.62), (65.00, 66.87), (66.45, 67.85),
+                      (66.70, 68.10), (67.75, 69.05), (68.00, 69.30), (69.286, 69.30)]),
+}
+GFX_BOX = (1000, 258, 1468)   # max width, top, bottom of the framed graphic
+
+
+def graphic_geometry(name):
+    y0, y1 = GRAPHICS[name]["rows"]
+    sc = min(GFX_BOX[0] / 624, (GFX_BOX[2] - GFX_BOX[1]) / (y1 - y0))
+    gw, gh = int(624 * sc) // 2 * 2, int((y1 - y0) * sc) // 2 * 2
+    return gw, gh, (W - gw) // 2, GFX_BOX[1] + (GFX_BOX[2] - GFX_BOX[1] - gh) // 2
+
+
+def graphic_event_times(name):
+    keys = GRAPHICS[name]["keys"]
+    out = []
+    for e in GRAPHICS[name]["events"]:
+        for (m0, s0), (m1, s1) in zip(keys, keys[1:]):
+            if s0 <= e <= s1 and s1 > s0:
+                out.append(m0 + (e - s0) / (s1 - s0) * (m1 - m0))
+                break
+    return out
 SPOT_STILL, SPOT_SRC_Y, SPOT_ROW = 77.0, 1000, (1500, 1660)   # clean table frame; Gold 916 row band (source px)
 
 
 # English cards: lines of (text, colour, step); a token shows from steps[step]. Times follow the voice.
+# The MCX card ("Live MCX: Mon-Fri, 9 AM - 11:55 PM | Closed Sat, Sun & select holidays") and the "+ Making charges
+# + GST extra" card are carried by the HeyGen graphics shown at those lines, so they are not drawn here.
 def card_specs(ec_start):
     w, y, r = WHITE, YELLOW, RED
     return [
@@ -138,16 +180,11 @@ def card_specs(ec_start):
              [[("BIS logo", y, 0), (" + ", w, 1), ("22K916", y, 1)], [("+ 6-digit ", w, 2), ("HUID", y, 2)]]),
         Card([23.70, 25.85, 31.50], 33.62,
              [[("BIS Care", w, 0), (" → ", y, 1), ("Verify HUID", y, 1)], [("→ ", y, 2), ("photo + weight", y, 2)]]),
-        Card([33.85, 37.40, 41.10], 46.30,
-             [[("Live ", w, 0), ("MCX", y, 0), (": Mon–Fri", w, 0)], [("9 AM – 11:55 PM", y, 1)],
-              [("Closed Sat, Sun & select holidays", r, 2)]], scales=[1.0, 1.0, 0.72]),
         Card([49.97], 53.05, [[("🔥 ", w, 0), ("ibjarates.com", y, 0)], [("India's gold benchmark", w, 0)]],
              scales=[1.0, 0.8]),
         Card([53.35, 56.40, 59.40], 62.85,
              [[("Updates ", w, 0), ("~12 PM", y, 0), (" & ", w, 1), ("~5 PM", y, 1)],
               [("22K = ", w, 2), ("“916”", y, 2), (" rate", w, 2)]]),
-        Card([66.50, 67.80], 69.20, [[("+ ", y, 0), ("Making charges", w, 0)], [("+ ", y, 1), ("GST", y, 1),
-                                                                                  (" extra", w, 1)]]),
         Card([69.55, 73.20], ec_start - 0.05,
              [[("Gold rate: ⬆️ or ⬇️?", w, 0)], [("Comment below! 👇", y, 1)]]),
     ]
@@ -314,6 +351,44 @@ class Pieces:
         inputs = ["-i", str(HUIDCARD)] + circle_inputs(frame_of(a) / FPS, frames / FPS)
         self.list.append(encode(inputs, g, frames, self.path()))
 
+    def graphic(self, name):
+        """A HeyGen graphic as a gold-framed card over the blurred avatar backdrop, retimed piece by piece."""
+        y0, y1 = GRAPHICS[name]["rows"]
+        gw, gh, gx, gy = graphic_geometry(name)
+        mask, frame = TMP / f"gfx_{name}_mask.png", TMP / f"gfx_{name}_frame.png"
+        ss = 2
+        m = Image.new("L", (gw * ss, gh * ss), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, gw * ss - 1, gh * ss - 1], radius=26 * ss, fill=255)
+        m.resize((gw, gh), Image.LANCZOS).save(mask)
+        fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([gx - 6, gy + 10, gx + gw + 6, gy + gh + 22], radius=34,
+                                             fill=(0, 0, 0, 170))
+        fr.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+        ring = Image.new("RGBA", (W * ss, H * ss), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).rounded_rectangle([(gx - 7) * ss, (gy - 7) * ss, (gx + gw + 7) * ss, (gy + gh + 7) * ss],
+                                               radius=33 * ss, outline=GOLD + (255,), width=7 * ss)
+        fr.alpha_composite(ring.resize((W, H), Image.LANCZOS))
+        fr.save(frame)
+        keys = GRAPHICS[name]["keys"]
+        for (m0, s0), (m1, s1) in zip(keys, keys[1:]):
+            frames = frame_of(m1) - frame_of(m0)
+            want = frames / FPS
+            hold = s1 - s0 < 0.05
+            src_len = 0.2 if hold else s1 - s0
+            speed = 1.0 if hold else want / src_len
+            g = (f"[0:v]fps={FPS},setpts=PTS-STARTPTS,setpts=PTS*{speed:.4f},fps={FPS},"
+                 f"crop=624:{y1 - y0}:0:{y0},scale={gw}:{gh}:flags=lanczos,format=rgba,"
+                 f"tpad=stop_mode=clone:stop_duration={want + 1:.2f}[g0];[2:v]format=gray[gm];[g0][gm]alphamerge[g];"
+                 f"[1:v]fps={FPS},setpts=PTS-STARTPTS,scale={W}:1925,scale=270:481,boxblur=8:2,scale={W}:1925,"
+                 f"crop={W}:{H}:0:0,eq=brightness=-0.14[bg];[bg][3:v]overlay=0:0[bgf];"
+                 f"[bgf][g]overlay={gx}:{gy},trim=end_frame={frames},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v]")
+            t0 = frame_of(m0) / FPS
+            inputs = ["-ss", f"{s0:.3f}", "-t", f"{src_len:.3f}", "-i", str(HEYGEN_EDIT),
+                      "-ss", f"{t0:.3f}", "-t", f"{want + 1:.3f}", "-i", str(AVATAR),
+                      "-loop", "1", "-i", str(mask), "-loop", "1", "-i", str(frame)]
+            self.list.append(encode(inputs, g, frames, self.path()))
+
     def frames_piece(self, a, b, render_fn, circle):
         frames = frame_of(b) - frame_of(a)
         d = TMP / f"seq{self.n + 1:03d}"
@@ -409,7 +484,7 @@ def spot_renderer():
     x0, x1, pivot = 40, 950, 480
     row = still.crop((x0, r0, x1, r1)).convert("RGBA")
     oy = PANEL_Y + (r0 - SPOT_SRC_Y)                   # row top on screen
-    pulse_at = 61.39 - SHOTS[7][1]                     # "నైన్ వన్ సిక్స్ రేట్ చూడండి"
+    pulse_at = 61.39 - shot_start("spot")              # "నైన్ వన్ సిక్స్ రేట్ చూడండి"
 
     def render(i, n):
         t = i / FPS
@@ -729,7 +804,10 @@ def music_and_sfx(cards, total, ec_start):
     for c in cards:
         for k, s in enumerate(c.steps):
             mm.place(track, pop1 if k == 0 else pop2, s, 0.55 if k == 0 else 0.4)
-    mm.place(track, ding, SHOTS[7][1] + 0.3, 0.45)
+    mm.place(track, ding, shot_start("spot") + 0.3, 0.45)
+    for name in GRAPHICS:
+        for t in graphic_event_times(name):
+            mm.place(track, pop1, t, 0.5)
     mm.place(track, chime, ec_start, 1.0)
     sfx = mm.write_wav(TMP / "sfx.wav", track[: int(total * mm.SR)])
     return music, sfx
@@ -754,7 +832,7 @@ def contact_sheet(video, times, path):
 
 
 def main():
-    for p in (AVATAR, BISAPP, IBJA, HUIDCARD):
+    for p in (AVATAR, BISAPP, IBJA, HUIDCARD, HEYGEN_EDIT):
         if not p.exists():
             raise SystemExit(f"missing {p}")
     reuse = "--reuse" in sys.argv and (TMP / "base.mp4").exists() and (TMP / "cards.mov").exists()
@@ -797,6 +875,8 @@ def render_pieces(base):
             pcs.screen(a, b, o["src"], o["clips"], o["circle"])
         elif kind == "huid":
             pcs.huid(a, b)
+        elif kind == "graphic":
+            pcs.graphic(o["g"])
         elif kind == "reveal":
             pcs.frames_piece(a, b, reveal_renderer(), circle=False)
         elif kind == "spot":
@@ -829,7 +909,7 @@ def mix_final(base, base_dur, layer, ass, music, sfx, ec_start, out_total):
          "-filter_complex", vfc + ";" + afc, "-map", "[v]", "-map", "[a]", "-t", T, "-r", str(FPS),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
-    contact_sheet(final, [5.0, 16.6, 27.7, 32.9, 49.2, 61.2], OUT / "contact_sheet.jpg")
+    contact_sheet(final, [5.0, 27.7, 42.0, 49.2, 61.2, 68.3], OUT / "contact_sheet.jpg")
     print(f"\nwrote {final} ({out_total:.2f}s)\nwrote {OUT / 'final.srt'}\nwrote {OUT / 'contact_sheet.jpg'}")
 
 
