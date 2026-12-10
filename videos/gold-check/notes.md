@@ -21,6 +21,9 @@ on 9 Dec 2026; "is it done" on 10 Dec was taken as the go-ahead on the timestamp
   ring photos), its BIS Care result mock (imitates the app, names a jeweller), and the parts our reveal / 916
   spotlight already cover.
 - Avatar is 624x1112 from HeyGen; a 1080p download would be sharper (re-run render.py, nothing else changes).
+- Thumbnails (`make_thumbnail.py`): thumbnail.jpg (shock face, avatar 18.56 s) and thumbnail_doubt.jpg (head-tilt
+  "really?" face, 1.20 s). Website kept off the thumbnail and title on purpose; gold "22K 916 ?" coin, no BIS logo.
+- `upload.txt`: Instagram caption, YouTube title, description and tags in Telugu script with a Tenglish backup.
 ## Spec highlights
 - 1080×1920, 30 fps, H.264 + AAC, `-preset veryfast`, output `final.mp4` + a 6-frame contact sheet
 - Avatar full screen: hook, 3 marks, MCX, closing (from "మీరు షాప్‌కి వెళ్ళే ముందు")
