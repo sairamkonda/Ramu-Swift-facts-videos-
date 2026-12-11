@@ -1,6 +1,6 @@
 GOLD HISTORY REEL (60-YEAR PRICE GRAPH + WHO HOLDS MORE GOLD) - UPLOAD TEXT
 Video file: final_gold_video.mp4
-Thumbnail: thumbnail.png (surprised face) or thumbnail_doubt.png ("really?" face)
+Thumbnail: thumbnail.png (shocked face) or thumbnail_excited.png, thumbnail_tilt.png, thumbnail_smile.png
 Captions file: final_gold_video.srt
 
 
@@ -76,7 +76,7 @@ BEFORE POSTING
 
 - Music and sound effects are already in the video (original, copyright free). Don't add music from the app,
   or keep it at the lowest volume.
-- Instagram: Edit cover -> Add from camera roll -> thumbnail.png (or thumbnail_doubt.png).
+- Instagram: Edit cover -> Add from camera roll -> thumbnail.png (or one of the other face options).
 - Instagram: Advanced settings -> turn on the AI label.
 - YouTube: "Altered or synthetic content" -> Yes (AI avatar).
 - Optional on YouTube: upload final_gold_video.srt as Telugu captions.

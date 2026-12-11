@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Make the 9:16 cover / thumbnail for the gold-history reel (same style as videos/gold-check's thumbnail).
 
-  python3 videos/gold-history/make_thumbnail.py [--face wow|doubt]
+  python3 videos/gold-history/make_thumbnail.py [--face shock|excited|tilt|smile | --all]
 
-Reads the HeyGen avatar from sources/ and the logo from brand/; writes thumbnail.png (wow) or
-thumbnail_doubt.png next to this file. The avatar sits on the right; on the left a mini version of the video's
+Reads the HeyGen avatar from sources/ and the logo from brand/; writes thumbnail.png (shock face, the default) or
+thumbnail_<face>.png next to this file. The avatar sits on the right; on the left a mini version of the video's
 60-year price graph (1964 to the Jan 2026 record, then the red dip to today). The big text is the video title
 (Gold, Wait and Graph in English, as in the title). Key text sits inside the centre 3:4 area (y 240-1680), so
 Instagram's profile-grid crop keeps it.
@@ -39,7 +39,9 @@ TELUGU = FONTS / "NotoSansTelugu-Bold.ttf"
 W, H = 1080, 1920
 RED, WHITE, INK = (226, 38, 44), (255, 255, 255), (8, 10, 20)
 # time in the original avatar.mp4 -> face centre in the 624x1112 frame
-FACES = {"wow": (38.10, (257, 312)), "doubt": (16.50, (272, 304))}
+FACES = {"shock": (60.85, (258, 297)), "excited": (45.70, (272, 310)), "tilt": (63.80, (252, 350)),
+         "smile": (29.00, (268, 300))}
+DEFAULT_FACE = "shock"
 FACE_AT, ZOOM = (712, 560), 2.05
 
 
@@ -123,7 +125,7 @@ def mixed_pill(im, cx, y, text, size, fg, bg, pad=(40, 16)):
     return y + h
 
 
-def make(face_name="wow"):
+def make(face_name=DEFAULT_FACE):
     t, centre = FACES[face_name]
     im = background(grab(HERE / "sources" / "avatar.mp4", t), centre)
     graph(im)
@@ -156,7 +158,7 @@ def make(face_name="wow"):
     bottom = mixed_pill(im, W // 2, gb[3] + 28, "60 ఏళ్ల Graph చెప్పే నిజం!", 56, WHITE, RED, pad=(38, 16))
     print(f"text block y {y}-{bottom} (3:4 safe area 240-1680)")
 
-    out = HERE / ("thumbnail.png" if face_name == "wow" else f"thumbnail_{face_name}.png")
+    out = HERE / ("thumbnail.png" if face_name == DEFAULT_FACE else f"thumbnail_{face_name}.png")
     im.save(out, optimize=True)
     print("wrote", out)
     return out
@@ -164,5 +166,8 @@ def make(face_name="wow"):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--face", choices=sorted(FACES), default="wow")
-    make(ap.parse_args().face)
+    ap.add_argument("--face", choices=sorted(FACES), default=DEFAULT_FACE)
+    ap.add_argument("--all", action="store_true", help="make every face option")
+    args = ap.parse_args()
+    for name in (FACES if args.all else [args.face]):
+        make(name)
