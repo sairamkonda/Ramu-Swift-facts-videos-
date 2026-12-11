@@ -114,7 +114,7 @@ def make(face_name="wow"):
     d = ImageDraw.Draw(im)
 
     y = 985
-    y = prev.pill(d, W // 2, y, "60 ఏళ్ల గ్రాఫ్ చెప్పే నిజం!", font(TELUGU, 52), WHITE, RED) + 18
+    y = mixed_pill(im, W // 2, y, "60 ఏళ్ల Graph చెప్పే నిజం!", 54, WHITE, RED, pad=(36, 16)) + 18   # same words as the title
     f1 = prev.fit_font(d, "America vs", HEAD, 158, 980)
     d.text((W // 2, y), "America vs", font=f1, fill=WHITE, anchor="mt", stroke_width=8, stroke_fill=INK)
     bb = d.textbbox((W // 2, y), "America vs", font=f1, anchor="mt", stroke_width=8)
