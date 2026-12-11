@@ -192,6 +192,30 @@ def boom(dur=0.7):
     return out / np.max(np.abs(out)) * 0.6
 
 
+def clink(pitch=1.0):
+    """Small metallic tick for a coin or gold bar landing (pitch scales the partials)."""
+    dur = 0.22
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for f, a, d in ((2950, 1.0, 38), (4410, 0.6, 52), (6230, 0.35, 70), (1780, 0.4, 30)):
+        out += a * np.sin(2 * np.pi * f * pitch * t + RNG.uniform(0, 6.28)) * np.exp(-t * d)
+    out += RNG.standard_normal(n) * np.exp(-t * 600) * 0.3
+    return out / np.max(np.abs(out)) * 0.4
+
+
+def shimmer(dur=1.3, notes=16):
+    """Gold shimmer: a quick upward cascade of bright bell tinkles that rings out."""
+    out = np.zeros(int((dur + 0.6) * SR))
+    for k in range(notes):
+        f = hz(36 + [0, 4, 7, 12, 16, 19, 24][k % 7] + 12 * (k // 7 % 2), 110.0)
+        tn = tone(f, 0.6, harmonics=(1.0, 0.25, 0.08))
+        tn *= np.exp(-np.arange(len(tn)) / SR * 9)
+        place(out, tn, k * dur * 0.55 / notes + RNG.uniform(0, 0.015), 1.0 - 0.4 * k / notes)
+    out *= np.linspace(1, 0, len(out)) ** 0.5
+    return out / np.max(np.abs(out)) * 0.35
+
+
 def riser(dur=1.2):
     n = int(dur * SR)
     t = np.arange(n) / SR
