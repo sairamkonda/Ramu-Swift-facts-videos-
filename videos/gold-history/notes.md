@@ -57,8 +57,10 @@ End card (logo + "Follow Ramu Swift Facts") from 70.05 s, on "Ramu Swift Facts �
 - India is #8; Switzerland (#7) is not in the given list, so the bar chart shows a gap row before India.
 
 ## Thumbnails and upload text
-- `make_thumbnail.py`: avatar on the right (wow face at 38.1 s, doubt face at 16.5 s of the original avatar), two
-  bars on the left (🇺🇸 vs 🏠), red pill "60 ఏళ్ల గ్రాఫ్ చెప్పే నిజం!", "America vs" + gold "మన ఇళ్లు 🤔",
-  white pill "ఎవరి దగ్గర ఎక్కువ Gold?". Key text inside the 3:4 area.
+- `make_thumbnail.py`: avatar on the right (wow face at 38.1 s, doubt face at 16.5 s of the original avatar), a mini
+  60-year price graph on the left (1964: ₹63, Jan 2026: ₹1.76 L, today ~₹1.28 L in red), and the video title as
+  the big text, at the creator's request: "ఇప్పుడు Gold కొనాలా," (Gold in gold), big gold "Wait చేయాలా? 🤔", red
+  pill "60 ఏళ్ల Graph చెప్పే నిజం!" (Gold, Wait and Graph in English, as in the title). Text block y 1052-1419,
+  inside the 3:4 area.
 - `upload.txt`: the creator's YouTube title, Instagram caption, description with sources and hedges, tags,
   before-posting checklist, Tenglish backup.

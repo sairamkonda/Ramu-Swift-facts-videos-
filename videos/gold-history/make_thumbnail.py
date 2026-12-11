@@ -4,9 +4,10 @@
   python3 videos/gold-history/make_thumbnail.py [--face wow|doubt]
 
 Reads the HeyGen avatar from sources/ and the logo from brand/; writes thumbnail.png (wow) or
-thumbnail_doubt.png next to this file. The avatar sits on the right; on the left two bars tease the payoff
-(America's official gold vs our homes). Key text sits inside the centre 3:4 area (y 240-1680), so Instagram's
-profile-grid crop keeps it.
+thumbnail_doubt.png next to this file. The avatar sits on the right; on the left a mini version of the video's
+60-year price graph (1964 to the Jan 2026 record, then the red dip to today). The big text is the video title
+(Gold, Wait and Graph in English, as in the title). Key text sits inside the centre 3:4 area (y 240-1680), so
+Instagram's profile-grid crop keeps it.
 """
 import argparse
 import importlib.util
@@ -67,30 +68,47 @@ def background(face, centre):
     return Image.composite(Image.new("RGB", (W, H), INK), canvas, shade)
 
 
-def bars(im):
-    """Left side: America's official gold (blue) vs Indian homes (gold, glowing), on one baseline."""
-    base = 935
-    glow = R.glow(260, (255, 190, 60), 150)
-    im.paste(glow, (295 - 260, 760 - 260), glow)
+def graph(im):
+    """Left side: the 60-year price line from the video (given yearly data, then Jan 2026 record and today's dip)."""
+    x0, x1, base, top = 46, 408, 1000, 520
+    v_max = R.JAN26[1]
+    px = lambda yr: x0 + (yr - 1964) / (R.NOW26[0] - 1964) * (x1 - x0)
+    py = lambda v: base - v / v_max * (base - top)
+    pts = [(px(yr), py(v)) for yr, v in R.SERIES]
+    peak = len(R.GOLD_YEARS)                                       # index of the Jan 2026 point
+
+    glow = R.glow(250, (255, 190, 60), 120)
+    im.paste(glow, (330 - 250, 690 - 250), glow)
+    # gold area under the line, fading down
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon(pts + [(pts[-1][0], base), (pts[0][0], base)], fill=255)
+    fade = np.zeros((H, W), np.float32)
+    fade[top - 20:base] = np.linspace(170, 30, base - top + 20)[:, None]
+    mask = Image.fromarray((np.asarray(mask, np.float32) / 255 * fade).astype(np.uint8), "L")
+    im.paste(Image.new("RGB", (W, H), (236, 168, 34)), (0, 0), mask)
+
     d = ImageDraw.Draw(im)
-    us = (64, base - 200, 194, base)
-    home = (232, base - 360, 362, base)
-    for (x0, y0, x1, y1), top, bot in ((us, (96, 150, 236), (40, 82, 170)), (home, (255, 232, 140), (214, 146, 22))):
-        h = y1 - y0
-        grad = np.linspace(0, 1, h)[:, None, None]
-        arr = (np.array(top) * (1 - grad) + np.array(bot) * grad).astype(np.uint8)
-        col = Image.fromarray(np.broadcast_to(arr, (h, x1 - x0, 3)).copy(), "RGB")
-        mask = Image.new("L", (x1 - x0, h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, x1 - x0 - 1, h + 20], radius=18, fill=255)
-        im.paste(col, (x0, y0), mask)
-        d.rounded_rectangle([x0, y0, x1, y1 + 20], radius=18, outline=INK, width=5)
-    d.rectangle([30, base, 400, base + 30], fill=INK)
-    d.line([(30, base), (400, base)], fill=(255, 255, 255), width=4)
-    for ch, (x0, y0, x1, _), hgt in (("🇺🇸", us, 88), ("🏠", home, 110)):
-        em = R.emoji_img(ch, hgt)
-        im.paste(em, ((x0 + x1) // 2 - em.width // 2, y0 - hgt - 14), em)
+    d.rectangle([24, base, 420, base + 30], fill=INK)
+    d.line([(24, base), (420, base)], fill=WHITE, width=4)
+    for seg, col in ((pts[:peak + 1], (255, 206, 70)), (pts[peak:], (255, 92, 84))):
+        d.line(seg, fill=INK, width=17, joint="curve")
+        d.line(seg, fill=col, width=9, joint="curve")
+    for (x, y), col, r in ((pts[0], (255, 206, 70), 11), (pts[peak], (255, 236, 150), 13), (pts[-1], (255, 92, 84), 15)):
+        d.ellipse([x - r - 4, y - r - 4, x + r + 4, y + r + 4], fill=INK)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=col, outline=WHITE, width=3)
+
+    def tag(text, color, right, cy, size=34, bg=(10, 12, 24)):
+        img, _ = R.rich(text, size, color)
+        w, h = img.width + 28, img.height + 18
+        d.rounded_rectangle([right - w, cy - h // 2, right, cy + h // 2], radius=h // 2, fill=bg,
+                            outline=color, width=3)
+        im.paste(img, (right - w + 14, cy - img.height // 2), img)
+
+    tag("Jan 2026: ₹1.76 L", (255, 236, 150), int(pts[peak][0]) - 26, int(pts[peak][1]) - 4)
+    tag("Today ~₹1.28 L", (255, 120, 110), int(pts[-1][0]) - 34, int(pts[-1][1]) + 6)
+    tag("1964: ₹63", WHITE, 238, base - 52)
     sp = ImageDraw.Draw(im, "RGBA")
-    for x, y, s in ((380, 600, 26), (210, 640, 18), (392, 760, 16)):
+    for x, y, s in ((392, 470, 22), (300, 590, 14)):
         R.star(sp, x, y, s, 1.0)
 
 
@@ -108,25 +126,35 @@ def mixed_pill(im, cx, y, text, size, fg, bg, pad=(40, 16)):
 def make(face_name="wow"):
     t, centre = FACES[face_name]
     im = background(grab(HERE / "sources" / "avatar.mp4", t), centre)
-    bars(im)
+    graph(im)
     lb = prev.logo_badge(300)
     im.paste(lb, (40, 262), lb)
     d = ImageDraw.Draw(im)
 
-    y = 985
-    y = mixed_pill(im, W // 2, y, "60 ఏళ్ల Graph చెప్పే నిజం!", 54, WHITE, RED, pad=(36, 16)) + 18   # same words as the title
-    f1 = prev.fit_font(d, "America vs", HEAD, 158, 980)
-    d.text((W // 2, y), "America vs", font=f1, fill=WHITE, anchor="mt", stroke_width=8, stroke_fill=INK)
-    bb = d.textbbox((W // 2, y), "America vs", font=f1, anchor="mt", stroke_width=8)
-    text = "మన ఇళ్లు"
-    f2 = prev.fit_font(d, text, HEAD, 236, 760)
+    # line 1, white with "Gold" in gold: ఇప్పుడు Gold కొనాలా,
+    y = 1052
+    parts = ["ఇప్పుడు ", "Gold", " కొనాలా,"]
+    f1 = prev.fit_font(d, "".join(parts), HEAD, 150, 1010)
+    widths = [d.textlength(t, font=f1) for t in parts]
+    x = W / 2 - sum(widths) / 2
+    xs = [x + sum(widths[:i]) for i in range(len(parts))]
+    prev.gold_text(im, (int(xs[1] + widths[1] / 2), y), parts[1], f1, 8)   # gold first: its shadow sits under
+    d = ImageDraw.Draw(im)
+    for i in (0, 2):
+        d.text((xs[i], y), parts[i], font=f1, fill=WHITE, anchor="lt", stroke_width=8, stroke_fill=INK)
+    bb = d.textbbox((W // 2, y), "".join(parts), font=f1, anchor="mt", stroke_width=8)
+
+    # line 2, big gold: Wait చేయాలా? 🤔
+    text = "Wait చేయాలా?"
+    f2 = prev.fit_font(d, text, HEAD, 230, 870)
     em = R.emoji_img("🤔", int(f2.size * 0.62))
     tw = d.textlength(text, font=f2)
-    gap = 26
+    gap = 22
     cx = int(W / 2 - (em.width + gap) / 2)
-    gb = prev.gold_text(im, (cx, bb[3] - 6), text, f2, 10)
+    gb = prev.gold_text(im, (cx, bb[3] - 4), text, f2, 10)
     im.paste(em, (int(cx + tw / 2 + gap), (gb[1] + gb[3]) // 2 - em.height // 2 + 6), em)
-    mixed_pill(im, W // 2, gb[3] + 26, "ఎవరి దగ్గర ఎక్కువ Gold?", 56, INK, WHITE)
+    bottom = mixed_pill(im, W // 2, gb[3] + 28, "60 ఏళ్ల Graph చెప్పే నిజం!", 56, WHITE, RED, pad=(38, 16))
+    print(f"text block y {y}-{bottom} (3:4 safe area 240-1680)")
 
     out = HERE / ("thumbnail.png" if face_name == "wow" else f"thumbnail_{face_name}.png")
     im.save(out, optimize=True)
