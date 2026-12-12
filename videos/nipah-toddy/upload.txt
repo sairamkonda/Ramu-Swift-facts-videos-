@@ -1,6 +1,6 @@
-NIPAH + కల్లు REEL (WHY NOW? 3 REASONS + BAMBOO COVER SOLUTION) - UPLOAD TEXT (DRAFT, before the render)
+NIPAH + కల్లు REEL (WHY NOW? 3 REASONS + BAMBOO COVER SOLUTION) - UPLOAD TEXT (final, 12 Dec 2026)
 Video files: final_youtube.mp4 (Subscribe end card), final_instagram.mp4 (Follow end card)
-Thumbnail: thumbnail.png (curious face) or the second face option
+Thumbnail: thumbnail.png (curious face) or thumbnail_surprised.png (surprised face)
 Captions file: final.srt
 
 
@@ -73,8 +73,8 @@ BEFORE POSTING
 
 [ ] Jagtial ఆంక్షలు ఇంకా ఉన్నాయా check చేయండి (Karimnagar: వారం రోజులు; Jagtial: "until further orders" అని కూడా వచ్చింది).
     Script లో "ఆంక్షలు పెట్టారు" అని ఉంటే, ఎత్తేసినా line నిజమే. Description లో "పెట్టారు" అని ఉంది.
-[ ] HeyGen లో spelling కల్లు అని ఉందో చూడండి, కళ్ళు కాదు.
-[ ] HeyGen preview లో 1998, Nipah సరిగ్గా పలుకుతున్నాయో చూడండి.
+[x] HeyGen render లో కల్లు సరిగ్గా పలికింది (కళ్ళు కాదు), 1998 క్లియర్ గా ఉంది, Nipah "నిపా" అని పలికింది. (12 Dec check)
+[ ] Instagram లో కూడా voice "subscribe" అంటుంది (script లో అలాగే ఉంది); end card మాత్రం "Follow" చూపిస్తుంది. OK అయితే వదిలేయండి.
 [ ] Description లో source links పెట్టాం (పైన). మీ దగ్గర ANI, Particle links ఉంటే అవి కూడా add చేయండి
     (18,890 గీత కార్మికుల number కి Particle link కావాలి).
 - Music and sound effects are already in the video (original, copyright free). Don't add music from the app.

@@ -1,8 +1,8 @@
 # Nipah + కల్లు reel: "కల్లు 2000 ఏళ్లు, గబ్బిలాలు 5 కోట్ల ఏళ్లు! Nipah ఇప్పుడే ఎందుకు?"
 
-Status (12 Dec 2026): the creator sent the HeyGen script, title, thumbnail brief, cards, caption, checklist and
-sources. Planning only. **The build starts when the HeyGen render arrives.** The creator wants the final cut to be
-fully visual: a drawn scene under every line, not a talking head.
+Status (12 Dec 2026): **built.** The HeyGen render arrived the same day (105 s, 550x978). The final cut is fully
+visual: an animated scene explains every topic, with the avatar in a small ring and on full screen only for the two
+questions to the viewer. See "Build" at the end.
 
 ## Script as sent (HeyGen, all lines in the avatar's voice)
 1. కల్లు మనం రెండు వేల ఏళ్లుగా తాగుతున్నాం. గబ్బిలాలు ఐదు కోట్ల ఏళ్లుగా భూమి మీద ఉన్నాయి. మరి Nipah ఇప్పుడే
@@ -112,6 +112,46 @@ the pot is drawn instead.
   2% vs 83% ✅ (hence card 6). Later follow-up: only about 15% of gachhis used skirts all season.
 - Bats 52 million+ years: Icaronycteris gunnelli, oldest bat skeletons (2023; NHM news story) ✅
 - Toddy in Sangam literature: Indian Journal of Psychiatry, "Drinking habits in ancient India" (2016) ✅
+
+## What the HeyGen voice actually says (Whisper large-v3, read 12 Dec before building)
+`transcript_heygen.json` has the words with timings. The voice follows the pasted script almost word for word:
+- కల్లు is said correctly (not కళ్ళు), "1998" is clear, Nipah is said "నిపా".
+- "అసలు shock!" is **not spoken**: reason 3 goes "మూడోది," straight into "గబ్బిలాలు మన దగ్గరికి రాలేదు…". The captions
+  and the riser follow the voice, not the script.
+- The village line says "…ఈ virus కి Nipah అని పెట్టారు".
+- None of edits A–F went into the render: the line "మన దగ్గర కూడా ఇలాంటి మరణాలను…" stays, the forest line has no
+  "a theory" hedge, and the voice says "subscribe" on both platforms (the Instagram end card still says Follow).
+- On-screen balance for the unhedged lines: a card "Toddy link: suspected / NOT confirmed yet", a footer citing the
+  1997–98 fires and haze (Chua et al. 2002), and the Bangladesh card uses the measured 83% (2010 round).
+
+## Build (12 Dec 2026)
+`render.py` (scenes, captions, audio, mix) and `gfx.py` (drawing kit: cairo vector art, Noto icons, maps). Run from
+the repo root:
+
+    python3 videos/nipah-toddy/render.py                 # full build → out/nipah-toddy/
+    python3 videos/nipah-toddy/render.py --still 12,45   # a sheet of stills → tmp/nipah-toddy/stills_sheet.jpg
+    python3 videos/nipah-toddy/render.py --window 30 40  # a short preview
+    python3 videos/nipah-toddy/render.py --reuse         # keep the picture, redo captions, audio and mix
+    python3 videos/nipah-toddy/make_thumbnail.py --face curious|surprised
+
+- Voice edit: pauses over 0.5 s cut to 0.4 s, then 1.08x speed: 105.3 s → 90.9 s (speech ends 89.1 s, end card from
+  87.2 s).
+- Scenes, in order: hook (palm + 2,000+ counter vs bat + fossil + 5 కోట్ల counter, then "ఇప్పుడే ఎందుకు? 🤔" and the
+  3 + 💡 slots); 1998 Malaysia map with the crowd and "మెదడు జ్వరం"; the student with the microscope and the heads
+  shaking ❌ → ✅; the Sungai Nipah signboard; the India map with "మన దగ్గర" and "మామూలు మెదడు జ్వరం?" under a magnifying glass; the bat shield with virus dots bouncing
+  off; the bat → pot → person chain with the "అరుదు" stamp; forest, fire and haze with bats flying to the farms; the
+  avatar asking "కల్లు బంద్ చేయాలా?"; the Telangana district map with Jagtial and Karimnagar lit and "తాత్కాలికం";
+  the dashed toddy ↔ virus link with "?"; the tapper climbing and the 18,890 counter; the Bangladesh map and the
+  bamboo skirt wrapping the pot; 10 nights side by side (8/10 vs 0/10); the three ✅ pills; the verdict board; the
+  avatar asking for opinions; the logo end card.
+- Numbered header chips for the three reasons, the "?" and the 💡 solution; source footers under maps and figures.
+- Audio: original "awareness" music (tools/make_music.py), sidechain-ducked; the voice sits 19.5 dB above the music
+  while speaking. Whoosh on every scene change, pops on cards and pills, flutter for bats, crackle for the fire,
+  ticks for the counters and moons, a thud on the "అరుదు" stamp, a chime on the end card. Mixed to -14 LUFS.
+- Captions: 42 lines, Ramabhadra, snapped to Whisper word starts; English only for names (Nipah, Malaysia,
+  Telangana, Jagtial, Karimnagar, Bangladesh, Ramu Swift Facts).
+- Thumbnails: `thumbnail.png` (curious face, 7.1 s) and `thumbnail_surprised.png` (92.6 s). Key text inside y 240–1680.
+- Art licences: `assets/README.md` (Noto Emoji Apache 2.0, map data ISC / Natural Earth).
 
 ## What the build needs
 - The HeyGen render as a Google Drive link: 1080p if the plan allows (the last two were 624x1112), 9:16, no burned-in
