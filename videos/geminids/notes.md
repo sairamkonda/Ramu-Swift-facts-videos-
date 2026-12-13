@@ -25,7 +25,7 @@ and captions stay in Telugu script; their English words stay in English.
 7. ఇప్పుడు ముఖ్యమైన ముచ్చట: December fourteen, రాత్రి పదిన్నర తర్వాత, చంద్రుడు దిగిపోయాక చూడొచ్చు. Interest ఉంటే బెస్ట్ టైం రాత్రి one నుంచి four దాకా.
 8. City lights కి దూరంగా, ఊరి బయట పొలాల దగ్గరికి వెళ్తే బెస్ట్. లేదంటే terrace మీద లైట్లన్నీ ఆపేసి, ఆకాశం మొత్తం చూడండి. Telescope కూడా అవసరం లేదు.
 9. Phone పక్కన పెట్టి, కళ్లు చీకటికి అలవాటు పడటానికి ఇరవై నిమిషాలు పడుతుంది. చలి మస్తు ఉంటుంది, కాబట్టి blanket తీసుకెళ్తే better! చీకటిలో నిమిషానికి ఒకటి దాకా కనిపించొచ్చు!
-10. (on camera) మీరు excited గా ఉన్నారా? అయితే comment లో చెప్పండి! Family groups లో share చేయండి, ఎవ్వరూ miss కావొద్దు. ఇలాంటి facts కోసం Ramu Swift Facts ని subscribe లేదా follow చేయండి!
+10. (on camera) మీరు ఏ ఊరు నుంచి చూడబోతున్నారు? Comments లో మీ ఊరి పేరు చెప్పండి! Family groups లో share చేయండి, ఎవ్వరూ miss కావొద్దు. ఇలాంటి facts కోసం Ramu Swift Facts ని subscribe లేదా follow చేయండి!
 
 Fixes on top of the creator's edit: "thoka chukkalu" became రాలే చుక్కలు (తోకచుక్క means comet, and line 3 says
 showers come from comet dust); బుధ గ్రహం became Mercury planet and the Japan year was added (both asked in the doc);
@@ -82,7 +82,7 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | 5 | How did it break up? Still a mystery · Japan's DESTINY+: launch planned 2028, flyby about 2030 |
 | 6 | Every December, Earth crosses the trail · 2026 peak: Dec 14 |
 | 7-9 | Checklist: 📅 Mon Dec 14, after 10:30 PM (moon sets) · ⏰ Best 1-4 AM · 🌃 Away from city lights · 👀 No telescope needed · 📵 20 min for eyes to adjust · 🧣 Take a blanket · Dark sky: up to ~1 per minute · "Screenshot this 📸" |
-| 10 | Excited? Comment below 👇 · Share with family |
+| 10 | Watching from which town? Comment your town 👇 · Share with family |
 
 ## Visual plan (house style: avatar ring bottom-left, captions above the bottom UI zone)
 | Line | Scene |
@@ -94,7 +94,7 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | 5 | The rock with a big "?" and cracks; "Still a mystery" stamp; a spacecraft flies toward it |
 | 6 | Earth's orbit crossing the debris trail; Earth moves in; a "Dec 14" calendar pops |
 | 7-9 | The checklist ticks item by item over a sky that gets darker as the moon sets; city glow on the left fading to a dark hillside full of meteors on the right; a person lying on a terrace with a blanket |
-| 10 | Avatar full screen with a comment bubble "Excited! 🌠", share icon, then the logo end card (Subscribe / Follow) |
+| 10 | Avatar full screen with comment bubbles of town names ("Warangal 🌠", "Karimnagar", "Siddipet"), share icon, then the logo end card (Subscribe / Follow) |
 
 Music: original "upbeat" (tools/make_music.py). SFX: whoosh on scene changes, soft sparkle on each meteor, riser into the
 twist, chime on the end card.
