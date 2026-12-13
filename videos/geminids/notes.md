@@ -1,7 +1,7 @@
 # Geminids reel: "Dec 14 రాత్రి ఆకాశం నుంచి వందల రాళ్లు!"
 
-Status (13 Dec 2026): script final, waiting for the HeyGen render. **Time-critical:** the peak night is Mon 14 Dec, so
-post today (Sun 13 Dec) 7-9 PM, or Monday by noon at the latest. Don't build until the creator says "build".
+Status (13 Dec 2026): built from the HeyGen render; final videos, captions, thumbnails and `upload.txt` ready.
+**Time-critical:** the peak night is Mon 14 Dec, so post today (Sun 13 Dec) 7-9 PM, or Monday by noon at the latest.
 
 ## Key dates (India, IST)
 | What | When |
@@ -119,7 +119,7 @@ Night sky with one big glowing meteor; face from the render; "Dec 14 రాత�
 - Perihelion 0.14 AU, closer to the Sun than Mercury; surface ~750°C at perihelion. ✅
 - Found 11 Oct 1983 in IRAS data (Green and Davies): first asteroid discovered from spacecraft images. ✅
 - Mystery: Phaethon's tail is sodium gas, not dust (NASA, 2023); how it supplied the Geminid stream is unresolved. ✅
-- DESTINY+ (JAXA): launch targeted for FY2028, Phaethon flyby about 2030. ✅ ("పంపబోతోంది", no year in the voice.)
+- DESTINY+ (JAXA): launch targeted for FY2028, Phaethon flyby about 2030. ✅ (v3 voice says "2028 లో పంపబోతోంది".)
 - Name myth dropped in v2 (creator: not relatable).
 
 ## Sources
@@ -132,3 +132,41 @@ Night sky with one big glowing meteor; face from the render; "Dec 14 రాత�
 - Sky & Telescope: https://skyandtelescope.org/astronomy-press-releases/meteors-in-moonlight-geminids-peak-on-december-13th/
 - 3200 Phaethon: https://en.wikipedia.org/wiki/3200_Phaethon
 - JAXA DESTINY+: https://destiny.isas.jaxa.jp/
+
+## Build (13 Dec 2026)
+`render.py` (scenes, captions, audio, mix), `cues.py` (cue times and caption lines) and `gfx.py` (drawing kit, copied
+from the Nipah reel). Run from the repo root:
+
+    python3 videos/geminids/render.py                 # full build → out/geminids/
+    python3 videos/geminids/render.py --still 12,45   # a sheet of stills → tmp/geminids/stills_sheet.jpg
+    python3 videos/geminids/render.py --window 30 40  # a short preview
+    python3 videos/geminids/render.py --reuse         # keep the picture, redo captions, audio and mix
+    python3 videos/geminids/make_thumbnail.py --face wow|smile
+
+- HeyGen render: 538x956 portrait (stored 956x538 with rotation), 25 fps, 109.75 s. `sources/avatar.mp4` (git-ignored).
+- Voice edit: pauses over 0.45 s cut to 0.35 s, then 1.10x speed: 109.75 s → 94.7 s (speech ends 92.9 s, end card
+  from 90.8 s). Cue times from Whisper large-v3 (`transcript_heygen.json`, silences in `pauses.txt`).
+- The voice vs the script: "అవే మనం wish చేసుకునే రాలే చుక్కలు!" is not spoken, so the tease scene shows a
+  "🌠 shooting stars = ఈ రాళ్లే!" pill instead. Line 10 adds "and take care" after "ఎవ్వరూ miss కావొద్దు"; a small
+  "Take care" safety note shows there.
+- Scenes, in order: avatar full screen with meteors and "Dec 14 రాత్రి 🌠 / వందల రాళ్లు! ☄️"; Earth with rocks
+  burning up and "నేల మీద పడినవి: 0 ✅"; "వర్షంలా!" meteor storm over the village; sand grain under a magnifier;
+  speed gauge to 35 km/s; Telangana map with the Hyderabad → Warangal trip and timer; height ruler with the 80 km
+  line; comet dust ❌ vs the Phaethon rock; orbit with Mercury, Earth and Phaethon plus a thermometer to 750°C;
+  anvil glowing red; twist rays and the cracked rock with "?"s; Japan flag, 2028, DESTINY+; Earth crossing the
+  Phaethon trail with the "DEC 14 Peak!" calendar; the "ఎప్పుడు? ఎక్కడ? ఎలా?" checklist (7 ticks as the voice says
+  them) over clock, moonset, best 1-4 AM bar; city lights ❌ vs dark fields ✅; terrace lights OFF; eye adapting over
+  20 minutes; cold face and blanket; about 1 a minute; avatar full screen with town-name comment pills, "మీ ఊరు ఏది?
+  📍", the family-share pill and "Take care"; the logo end card.
+- Safety notice (creator's ask): a small amber ⚠️ pill right of the avatar ring while the voice sends people out at
+  night: "ఒంటరిగా వెళ్లకండి, family తో వెళ్లండి" (fields), "చీకట్లో terrace అంచుకు దూరంగా ఉండండి" (terrace),
+  "torch దగ్గర ఉంచుకోండి, ఒంటరిగా వెళ్లకండి" (line 9), then "Take care" in the close.
+- Audio: original "upbeat" music (tools/make_music.py), sidechain-ducked; the voice sits 19.4 dB above the music while
+  speaking. Whoosh on every scene change, pops on headers, cards, notes and town pills, zips and shimmers on meteors,
+  a riser into the twist, ticks for the timer and checklist, crackle on the anvil, a chime on the end card. Mixed to
+  -14 LUFS, peak -1 dBFS.
+- Captions: 49 lines, Ramabhadra, snapped to Whisper word starts; Telugu script, English only for names (December,
+  Hyderabad, Warangal, Phaethon, Mercury, Japan, Ramu Swift Facts).
+- Thumbnails: `thumbnail.png` (wow face, 100.0 s in the HeyGen file) and `thumbnail_smile.png` (51.5 s). Key text
+  inside y 240-1680.
+- Art licences: `assets/README.md` (Noto Emoji Apache 2.0, Telangana map ISC).
