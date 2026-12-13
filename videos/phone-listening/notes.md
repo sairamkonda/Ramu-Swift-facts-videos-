@@ -8,7 +8,35 @@ Angle: everyone has had it happen (talk about shoes, see a shoe ad). The video a
 mic is not the reason, the real reasons are more interesting, there is one real new thing to know (Meta AI chats are used
 for ads), and it ends with three settings anyone can change in a minute. Mood: curious and light, not scary.
 
-## Script draft (HeyGen, creator to adjust the slang)
+## Script v2 (13 Dec, after the creator's feedback): built to hold viewers to the end
+The creator had this happen to them (spoke to a friend, never typed, then saw the ad) and isn't convinced the phone
+doesn't listen. So the video doesn't tell viewers they're wrong: it opens with that story, promises proof on their own
+phone at the end, and pays it off with the Privacy dashboard. The 2018 screen-recording finding is dropped (it confused
+the point).
+
+1. (on camera) నిన్న friend తో ఒక product గురించి మాట్లాడా. Type చేయలేదు, search చేయలేదు. Instagram open చేస్తే... అదే ad! Phone వింటుందా? చివర్లో మీ phone లోనే proof చూపిస్తా.
+2. నిజానికి America లో ఒక ad company, "మేము phone mic తో విని ads చూపిస్తాం" అని గొప్పగా అమ్మింది.
+3. కానీ ఈ సంవత్సరం అక్కడి government దర్యాప్తు చేస్తే... అంతా అబద్ధం! దాదాపు 8 కోట్ల రూపాయల fine పడింది.
+4. మరి mic లేకుండా ad ఎలా వచ్చింది? 4 secret దారులు.
+5. నాలుగు: మీ friend. తను ముందే search చేసి ఉండొచ్చు, అందుకే ఆ topic తెచ్చాడు. మీరు friends, ఒకే చోట ఉన్నారు అని apps కి తెలుసు.
+6. మూడు: మీరు వాడే shopping apps, websites, మీరు ఏం చూశారో Instagram కి చెప్తాయి. ఆ list మీ Accounts Center లోనే ఉంది!
+7. రెండు: మన brain trick. వంద సార్లు మాట్లాడినప్పుడు ad రాలేదు, అవి గుర్తుండవు. వచ్చిన ఒక్కసారి మాత్రం గుర్తుంటుంది.
+8. ఒకటి, ఇదే అసలు షాక్: ఆ ad ముందే మీ feed లో వచ్చింది. మీరు గమనించకుండా scroll చేశారు. అందుకే ఆ product మీ నోట్లోకి వచ్చింది!
+9. మరి Instagram కి mic ఎందుకు? Reels, Stories sound తో record చేయడానికి, voice messages, calls కి. Mic on అయిన ప్రతిసారి పైన green dot వస్తుంది.
+10. (optional) నిజంగా పొరపాటున వినేవి కూడా ఉన్నాయి: smart speakers ఒక test లో రోజుకు 19 సార్ల వరకు వాటంతట అవే on అయ్యాయి.
+11. కానీ అసలు జాగ్రత్త పడాల్సింది mic కాదు. December 2025 నుంచి Meta AI తో మీరు చేసే chats, ads కోసం వాడుతున్నారు. Opt out లేదు!
+12. ఇప్పుడు proof: Settings, Privacy, Privacy dashboard, Microphone open చేయండి. గత 7 రోజుల్లో ఏ app ఎప్పుడు mic వాడిందో అక్కడ కనిపిస్తుంది. Instagram mic ని "Ask every time" కి మార్చండి.
+13. (on camera) మీ dashboard లో ఏ app కనిపించింది? Comment చేయండి! ఇలాంటి logic ఉన్న facts కోసం Ramu Swift Facts ని follow అవ్వండి.
+
+Length: about 215 words with line 10, about 195 without: roughly 75-80 s after the pause trim. Cut line 10 first if it
+runs long. Cards and the visual plan below are for v1 and get updated once v2 is approved.
+
+New facts in v2: Instagram's mic uses (Reels and Stories with sound, Live, voice messages, DM calls) are app features;
+Privacy dashboard history is 7 days on Android 13+ and 24 hours on Android 12 (Google help, answer 13530434), called
+Permission manager on Samsung; smart speakers woke by mistake 1.5-19 times a day in the Northeastern/Imperial test with
+TV audio (2020); "Ask every time" is an Android mic option since Android 11.
+
+## Script v1 (superseded): HeyGen, creator to adjust the slang
 On camera (avatar full screen): lines 1 and 11. Everything else is voice over drawn scenes and screen recordings. Only two
 lines are on camera, so the creator could record lines 2-10 in their own voice to save HeyGen credits.
 
