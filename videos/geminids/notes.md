@@ -167,6 +167,7 @@ from the Nipah reel). Run from the repo root:
   -14 LUFS, peak -1 dBFS.
 - Captions: 49 lines, Ramabhadra, snapped to Whisper word starts; Telugu script, English only for names (December,
   Hyderabad, Warangal, Phaethon, Mercury, Japan, Ramu Swift Facts).
-- Thumbnails: `thumbnail.png` (wow face, 100.0 s in the HeyGen file) and `thumbnail_smile.png` (51.5 s). Key text
-  inside y 240-1680.
+- Thumbnails: `thumbnail.png` (wow face, 100.0 s in the HeyGen file) and `thumbnail_smile.png` (51.5 s). Excited
+  options (creator asked for more energy): `thumbnail_shock.png` (open-mouth "O", 35.65 s), `thumbnail_shout.png`
+  (84.7 s), `thumbnail_grin.png` (big open grin, 2.4 s), `thumbnail_laugh.png` (104.4 s). Key text inside y 240-1680.
 - Art licences: `assets/README.md` (Noto Emoji Apache 2.0, Telangana map ISC).
