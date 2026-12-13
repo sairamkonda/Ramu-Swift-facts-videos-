@@ -12,7 +12,26 @@ post today (Sun 13 Dec) 7-9 PM, or Monday by noon at the latest. Don't build unt
 | Moon | thin crescent, sets about 10-10:30 PM: dark sky |
 | Backup | Sun night / Mon early morning 2:30-4:30 AM (fewer) |
 
-## Script v2 (13 Dec): Telangana slang, HeyGen-ready
+## Script v3 (13 Dec): FINAL, creator's edit (shared doc: "Geminids reel: HeyGen script")
+Light slang, edited by the creator in the doc. Their Tenglish words are typed in Telugu script so HeyGen says them right
+and captions stay in Telugu script; their English words stay in English.
+
+1. (on camera) December fourteen రాత్రి, ఆకాశం నుంచి వందల రాళ్లు మన వైపు దూసుకొస్తాయి! Tension వద్దు, ఒక్కటి కూడా కింద పడదు. అవే మనం wish చేసుకునే రాలే చుక్కలు! ఇవి ఎప్పుడు చూస్తే వర్షంలా కనిపిస్తాయో చివర్లో చెప్తా.
+2. ఈ రాళ్లన్నీ ఒక్కోటి ఇసుక రేణువంత ఉంటది! మరి అంత చిన్నవి ఎలా కనిపిస్తాయి? స్పీడ్! సెకనుకు ముప్పై ఐదు కిలోమీటర్లు. అంటే Hyderabad నుంచి Warangal కు నాలుగు సెకన్లలో! ఆ స్పీడ్ కి ఎనభై కిలోమీటర్ల పైనే మండిపోయి, వెలుగు గీతలా కనిపిస్తాయి.
+3. మరి ఇవి ఎక్కడి నుంచి వస్తాయి? Normal గా meteor showers, తోకచుక్కల దుమ్ము నుంచి వస్తాయి. కానీ ఇవి మాత్రం ఒక రాయి నుంచి వస్తాయి: Phaethon అనే ఆరు కిలోమీటర్ల length ఉన్న asteroid!
+4. ఇది సూర్యుడికి అన్నిటికంటే దగ్గరగా ఉండే Mercury planet కంటే కూడా దగ్గరగా వెళ్తుంది. అప్పుడు ఏడు వందల యాభై డిగ్రీల దాకా వేడెక్కుతుంది. కొలిమిలో ఇనుము ఎర్రగా మారేంత వేడి!
+5. అసలు twist ఏంటంటే: ఒక్క రాయి నుంచి ఇన్ని ముక్కలు ఎలా విడిపోయాయో, సైంటిస్టులకు ఇప్పటికీ తెలియదు! అందుకే Japan, twenty twenty-eight లో దాని దగ్గరికి ఒక spacecraft పంపబోతోంది.
+6. ప్రతి December మన భూమి ఆ ముక్కల దారిలోంచి వెళ్తుంది. ఈ సారి peak, ఈ December లోనే...
+7. ఇప్పుడు ముఖ్యమైన ముచ్చట: December fourteen, రాత్రి పదిన్నర తర్వాత, చంద్రుడు దిగిపోయాక చూడొచ్చు. Interest ఉంటే బెస్ట్ టైం రాత్రి one నుంచి four దాకా.
+8. City lights కి దూరంగా, ఊరి బయట పొలాల దగ్గరికి వెళ్తే బెస్ట్. లేదంటే terrace మీద లైట్లన్నీ ఆపేసి, ఆకాశం మొత్తం చూడండి. Telescope కూడా అవసరం లేదు.
+9. Phone పక్కన పెట్టి, కళ్లు చీకటికి అలవాటు పడటానికి ఇరవై నిమిషాలు పడుతుంది. చలి మస్తు ఉంటుంది, కాబట్టి blanket తీసుకెళ్తే better! చీకటిలో నిమిషానికి ఒకటి దాకా కనిపించొచ్చు!
+10. (on camera) మీరు excited గా ఉన్నారా? అయితే comment లో చెప్పండి! Family groups లో share చేయండి, ఎవ్వరూ miss కావొద్దు. ఇలాంటి facts కోసం Ramu Swift Facts ని subscribe లేదా follow చేయండి!
+
+Fixes on top of the creator's edit: "thoka chukkalu" became రాలే చుక్కలు (తోకచుక్క means comet, and line 3 says
+showers come from comet dust); బుధ గ్రహం became Mercury planet and the Japan year was added (both asked in the doc);
+"subscribe/follow" is spoken as "subscribe లేదా follow"; small grammar fixes in lines 3, 7 and 8.
+
+## Script v2 (superseded: full Telangana slang, "too much")
 Creator's changes: drop the Greek myth (not relatable) and write it in their Telangana slang. Numbers are typed as words
 so HeyGen reads them right; captions will show digits. Local comparisons: Hyderabad to Warangal (about 148 km by road,
 so about 4 s at 35 km/s), a blacksmith's forge (iron glows red around 750°C), fields outside the village, a రగ్గు.
@@ -60,10 +79,10 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | 3 | Most showers: comet dust · Geminids: an ASTEROID · 3200 Phaethon, about 5-6 km wide |
 | 3 | Found in 1983 by the IRAS satellite: first asteroid found from space |
 | 4 | Closer to the Sun than Mercury · Surface up to ~750°C: iron glows red at this heat |
-| 5 | How did it break up? Still a mystery · Japan's DESTINY+ will fly past (about 2030) |
+| 5 | How did it break up? Still a mystery · Japan's DESTINY+: launch planned 2028, flyby about 2030 |
 | 6 | Every December, Earth crosses the trail · 2026 peak: Dec 14 |
 | 7-9 | Checklist: 📅 Mon Dec 14, after 10:30 PM (moon sets) · ⏰ Best 1-4 AM · 🌃 Away from city lights · 👀 No telescope needed · 📵 20 min for eyes to adjust · 🧣 Take a blanket · Dark sky: up to ~1 per minute · "Screenshot this 📸" |
-| 10 | Comment your count 👇 · Share with family |
+| 10 | Excited? Comment below 👇 · Share with family |
 
 ## Visual plan (house style: avatar ring bottom-left, captions above the bottom UI zone)
 | Line | Scene |
@@ -75,7 +94,7 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | 5 | The rock with a big "?" and cracks; "Still a mystery" stamp; a spacecraft flies toward it |
 | 6 | Earth's orbit crossing the debris trail; Earth moves in; a "Dec 14" calendar pops |
 | 7-9 | The checklist ticks item by item over a sky that gets darker as the moon sets; city glow on the left fading to a dark hillside full of meteors on the right; a person lying on a terrace with a blanket |
-| 10 | Avatar full screen with a comment bubble "🌠 x 23?", share icon, then the logo end card (Subscribe / Follow) |
+| 10 | Avatar full screen with a comment bubble "Excited! 🌠", share icon, then the logo end card (Subscribe / Follow) |
 
 Music: original "upbeat" (tools/make_music.py). SFX: whoosh on scene changes, soft sparkle on each meteor, riser into the
 twist, chime on the end card.
