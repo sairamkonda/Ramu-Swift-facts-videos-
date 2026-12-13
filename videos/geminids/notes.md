@@ -12,7 +12,25 @@ post today (Sun 13 Dec) 7-9 PM, or Monday by noon at the latest. Don't build unt
 | Moon | thin crescent, sets about 10-10:30 PM: dark sky |
 | Backup | Sun night / Mon early morning 2:30-4:30 AM (fewer) |
 
-## Script (final draft, HeyGen; creator may adjust the slang)
+## Script v2 (13 Dec): Telangana slang, HeyGen-ready
+Creator's changes: drop the Greek myth (not relatable) and write it in their Telangana slang. Numbers are typed as words
+so HeyGen reads them right; captions will show digits. Local comparisons: Hyderabad to Warangal (about 148 km by road,
+so about 4 s at 35 km/s), a blacksmith's forge (iron glows red around 750°C), fields outside the village, a రగ్గు.
+
+1. (on camera) December పద్నాలుగు రాత్రి, ఆకాశం నుంచి వందల రాళ్లు మన దిక్కు దూసుకొస్తయ్! ఫికర్ వద్దు, ఒక్కటి గూడ కింద పడేది లేదు. అవే మనం wish జేసుకునే shooting stars! ఎప్పుడు సూస్తే మస్తు కనబడ్తయో చివర్ల చెప్త.
+2. గీ రాళ్లల్ల ఎక్కువ ఇసుక రేణువంతనే ఉంటయ్! మరి గంత చిన్నవి ఎట్ల కనబడ్తయ్? స్పీడ్! సెకనుకు ముప్పై ఐదు కిలోమీటర్లు. అంటే Hyderabad నుంచి Warangal కు నాలుగు సెకన్లల్ల! గా స్పీడ్ కు ఎనభై కిలోమీటర్ల పైన్నే మండిపోయి, వెలుగు గీతల్లెక్క కనబడ్తయ్.
+3. మరి ఇవి ఏడికెల్లి వస్తయ్? ఎక్కువ meteor showers తోకచుక్కల దుమ్ము నుంచి వస్తయ్. కానీ గివి మాత్రం ఒక రాయి నుంచి: Phaethon అనే ఆరు కిలోమీటర్ల asteroid.
+4. గది సూర్యునికి అన్నిటికంటే దగ్గరుండే బుధ గ్రహం కంటే గూడ దగ్గరకు పోతది. అప్పుడు ఏడు వందల యాభై డిగ్రీల దాక వేడెక్కుతది. కొలిమిల ఇనుము ఎర్రగైనంత వేడి!
+5. ఇగ అసలు twist: ఒక్క రాయి నుంచి ఇన్ని ముక్కలు ఎట్ల ఊడిపడ్డయో, సైంటిస్టులకు ఇప్పటికీ తెల్వదు! అందుకే Japan దాని దగ్గరకు ఒక spacecraft పంపుతున్నది.
+6. ప్రతి December ల మన భూమి గా ముక్కల దారిల్నుంచి పోతది. ఈ సారి peak, December పద్నాలుగు.
+7. ఇగ ముఖ్యమైన ముచ్చట: December పద్నాలుగు సోమవారం రాత్రి పదిన్నర తర్వాత, చంద్రుడు దిగిపోయినంక సూడుండ్రి. బెస్ట్ టైం రాత్రి ఒంటి గంట నుంచి నాలుగు దాక.
+8. సిటీ లైట్లకు దూరంగ, ఊరి బయట పొలాల కాడికి పోండ్రి. లేదంటే terrace మీద లైట్లన్నీ బంజేయుండ్రి. పండుకోని ఆకాశం మొత్తం సూడుండ్రి, telescope అక్కర్లేదు.
+9. Phone పక్కకు పెట్టుండ్రి, కండ్లు చీకటికి అలవాటైతానికి ఇరవై నిమిషాలు పడ్తది. చలి మస్తుంటది, రగ్గు తీస్కపోండ్రి! చీకట్ల నిమిషానికి ఒక్కటి దాక కనబడొచ్చు!
+10. (on camera) మీకు ఎన్ని కనబడ్డయో కామెంట్ల లెక్క చెప్పుండ్రి! Family group ల share జేయుండ్రి, ఎవ్వలు miss గావొద్దు. గిసొంటి logic ఉన్న facts కోసం Ramu Swift Facts ని follow జేయుండ్రి!
+
+About 200 words: roughly 75 s after the pause trim.
+
+## Script v1 (superseded: standard Telugu, had the Greek myth)
 Built to hold viewers: the hook shocks and promises the "when to watch" at the end; every line ends in a question the
 next line answers; the twist (mystery) lands at about 40 s; the payoff is the longest part.
 
@@ -38,10 +56,10 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | Line | Cards |
 |---|---|
 | 1 | Mon, Dec 14 night 🌠 · Not stars. Space rocks! |
-| 2 | Most are sand-grain size · 35 km/s = Hyderabad to Vijayawada in 8 sec · Burns up 65-90 km high |
+| 2 | Most are sand-grain size · 35 km/s = Hyderabad to Warangal in ~4 sec · Burns up 65-90 km high |
 | 3 | Most showers: comet dust · Geminids: an ASTEROID · 3200 Phaethon, about 5-6 km wide |
 | 3 | Found in 1983 by the IRAS satellite: first asteroid found from space |
-| 4 | Closer to the Sun than Mercury · Surface up to ~750°C · Named after the boy who drove the Sun's chariot |
+| 4 | Closer to the Sun than Mercury · Surface up to ~750°C: iron glows red at this heat |
 | 5 | How did it break up? Still a mystery · Japan's DESTINY+ will fly past (about 2030) |
 | 6 | Every December, Earth crosses the trail · 2026 peak: Dec 14 |
 | 7-9 | Checklist: 📅 Mon Dec 14, after 10:30 PM (moon sets) · ⏰ Best 1-4 AM · 🌃 Away from city lights · 👀 No telescope needed · 📵 20 min for eyes to adjust · 🧣 Take a blanket · Dark sky: up to ~1 per minute · "Screenshot this 📸" |
@@ -51,9 +69,9 @@ HeyGen: type numbers as words so they're read right: 35 km = ముప్పై 
 | Line | Scene |
 |---|---|
 | 1 | Avatar full screen, then the night sky: rocks streak in toward Earth, a "STOP" freeze, they burn into shooting stars; "Make a wish? 🌠" sparkle |
-| 2 | Zoom into one streak: a glowing sand grain next to a rice grain for scale; a Hyderabad → Vijayawada line drawn in 8 s with a speed counter to 35 km/s; a height bar (plane 10 km, Everest 9 km, meteor 80 km) |
+| 2 | Zoom into one streak: a glowing sand grain next to a rice grain for scale; a Hyderabad → Warangal line drawn in 4 s on a Telangana map with a speed counter to 35 km/s; a height bar (plane 10 km, Everest 9 km, meteor 80 km) |
 | 3 | Split screen: comet with a dusty tail vs a rocky asteroid; label 3200 Phaethon; a 1983 satellite sweeps by with a "FOUND" stamp |
-| 4 | Drawn orbits: Sun, Mercury's orbit, Phaethon's long thin orbit diving inside it; the rock glows orange; a small chariot icon for the name |
+| 4 | Drawn orbits: Sun, Mercury's orbit, Phaethon's long thin orbit diving inside it; the rock glows orange; a small forge with a red-hot iron rod next to the 750°C tag |
 | 5 | The rock with a big "?" and cracks; "Still a mystery" stamp; a spacecraft flies toward it |
 | 6 | Earth's orbit crossing the debris trail; Earth moves in; a "Dec 14" calendar pops |
 | 7-9 | The checklist ticks item by item over a sky that gets darker as the moon sets; city glow on the left fading to a dark hillside full of meteors on the right; a person lying on a terrace with a blanket |
@@ -76,13 +94,14 @@ Night sky with one big glowing meteor; face from the render; "Dec 14 రాత�
   crescent setting ~10-10:30 PM; active 4-20 Dec. ✅
 - Rates: ZHR up to ~150 is a perfect-sky figure; the script says "up to about one a minute" in a dark place. ✅
 - Size: sand-grain to pea-size bits; most about a grain of sand. ✅ Burn height: 85% burn up 64-89 km (NASA). ✅
-- Speed ~35 km/s ✅. Hyderabad-Vijayawada ~275 km by road → ~8 s.
+- Speed ~35 km/s ✅. Hyderabad-Warangal ~148 km by road → ~4 s (v1 used Hyderabad-Vijayawada ~275 km → ~8 s).
+- Iron glows red from about 500-600°C and cherry red around 750-800°C, so the forge comparison holds.
 - Most showers come from comets; Geminids from 3200 Phaethon, 5-6 km (estimates 5.1-6.25). ✅
 - Perihelion 0.14 AU, closer to the Sun than Mercury; surface ~750°C at perihelion. ✅
 - Found 11 Oct 1983 in IRAS data (Green and Davies): first asteroid discovered from spacecraft images. ✅
 - Mystery: Phaethon's tail is sodium gas, not dust (NASA, 2023); how it supplied the Geminid stream is unresolved. ✅
 - DESTINY+ (JAXA): launch targeted for FY2028, Phaethon flyby about 2030. ✅ ("పంపబోతోంది", no year in the voice.)
-- Name: Phaethon, son of Helios, who drove the Sun's chariot and lost control (Greek myth). ✅
+- Name myth dropped in v2 (creator: not relatable).
 
 ## Sources
 - EarthSky: https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/
