@@ -1,7 +1,7 @@
 GEMINIDS REEL (DEC 14 రాత్రి ఆకాశం నుంచి వందల రాళ్లు! WHEN, WHERE, HOW TO WATCH) - UPLOAD TEXT (final, 13 Dec 2026)
 Video files: final_youtube.mp4 (Subscribe end card), final_instagram.mp4 (Follow end card)
 Thumbnail: thumbnail.png (wow face) or thumbnail_smile.png (smiling face); excited options: thumbnail_shock.png,
-thumbnail_shout.png, thumbnail_grin.png, thumbnail_laugh.png
+thumbnail_shout.png, thumbnail_grin.png, thumbnail_laugh.png; neutral face: thumbnail_neutral.png, thumbnail_calm.png
 Captions file: final.srt
 
 Why this version: the first line answers what people search this week ("Dec 14 రాత్రి shooting stars"), the caption

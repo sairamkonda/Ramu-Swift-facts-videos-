@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the 9:16 cover / thumbnail for the Geminids reel.
 
-  python3 videos/geminids/make_thumbnail.py [--face wow|smile|shock|shout|grin|laugh]
+  python3 videos/geminids/make_thumbnail.py [--face wow|smile|shock|shout|grin|laugh|neutral|calm]
 
 Reads the HeyGen avatar from sources/ and the logo from brand/; writes thumbnail.png (wow) or thumbnail_smile.png
 next to this file. Same build as the Nipah cover: the face on top (the HeyGen backdrop is already night blue), then a
@@ -32,7 +32,7 @@ WHITE, INK, GOLD, CORAL, ICE = (255, 255, 255), (6, 8, 22), (255, 200, 60), (255
 # time in avatar.mp4 -> face centre in the 538x956 frame
 FACES = {"wow": (100.00, (232, 232)), "smile": (51.50, (250, 222)),
          "shock": (35.65, (236, 240)), "shout": (84.70, (229, 241)), "grin": (2.40, (250, 246)),
-         "laugh": (104.40, (234, 241))}
+         "laugh": (104.40, (234, 241)), "neutral": (0.00, (250, 246)), "calm": (61.30, (239, 241))}
 
 
 def grab(video, t):
