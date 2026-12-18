@@ -175,10 +175,10 @@ def make(face_name="smile"):
     gold_text(im, (W // 2, 1110), head, f2, 10)
 
     d = ImageDraw.Draw(im)
-    box = pill(d, W // 2 - 90, 1420, "మన Android లో Gemini", font(HEAD, 64), WHITE, VIOLET, pad=(44, 16),
-               radius=56)
-    spk = with_shadow(g.surface_to_pil(g.icon("sparkles", 92)).convert("RGBA"), 8, 0.5, (0, 6))
-    im.alpha_composite(spk, (box[0] - 100, box[1] - 26))
+    box = pill(d, W // 2 - 60, 1420, "మన Android లో Gemini Live", font(HEAD, 56), WHITE, VIOLET, pad=(40, 16),
+               radius=52)
+    spk = with_shadow(g.surface_to_pil(g.icon("sparkles", 84)).convert("RGBA"), 8, 0.5, (0, 6))
+    im.alpha_composite(spk, (box[0] - 74, box[1] - 30))
     out = HERE / ("thumbnail.png" if face_name == "smile" else f"thumbnail_{face_name}.png")
     im.convert("RGB").save(out, optimize=True)
     return out

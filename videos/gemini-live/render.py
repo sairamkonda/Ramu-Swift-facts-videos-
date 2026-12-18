@@ -895,8 +895,8 @@ def phone_screen_gemini(t, glow_k=1.0, listen=False):
                 c.set_line_width(4)
                 c.stroke()
         sparkle(c, cx, cy, r, 1.0, 0.0, True)
-        spr = text((("Gemini", WHITE),), 34, "x", 0, False)
-        blit(c, spr, cx, iy + ih * 0.7)
+        spr = text((("Gemini Live", WHITE),), 34, "x", 0, False)
+        blit(c, spr, cx, iy + ih * 0.7, min(1.0, iw * 0.86 / spr.get_width()))
         for k in range(14):                # listening bar
             hh = 8 + (30 * abs(math.sin(t * 6 + k * 0.7)) if listen else 4)
             g.rounded_rect(c, ix + iw * 0.18 + k * iw * 0.047, iy + ih * 0.85 - hh / 2, 8, hh, 4)
@@ -925,7 +925,7 @@ def sc_android(c, t):
         title_fit(c, "Tension వద్దు! 😎", 540, TITLE_Y, st, 96, GOLD)
     st = ap(t, T.android, 0.4, T.tried - 0.05)
     if st:
-        blit_st(c, tpill("📱 మన Android phone లో Gemini", 44, WHITE, border=VIOLET), 540, TITLE_Y, st)
+        blit_st(c, tpill("📱 మన Android phone లో Gemini Live", 44, WHITE, border=VIOLET), 540, TITLE_Y, st)
     if t >= T.listen - B:
         icon_at(c, "speaking-head", 175, 950, 130, ap(t, T.listen - B, 0.4, T.does))
         sound_waves(c, 275, 950, t, T.listen - B, 0.0, 3, TEAL, g.fade(t, T.listen - B, 0.3, T.does, 0.25))
@@ -1126,7 +1126,7 @@ def sc_compare(c, t):
         g.set_rgb(c, TEAL, st[1])
         c.set_line_width(4 + 3 * win)
         c.stroke()
-        blit(c, text((("Gemini ✨", WHITE),), 40, "x"), 800, 642, 1.0, st[1])
+        blit(c, text((("Gemini Live ✨", WHITE),), 40, "x"), 800, 642, 1.0, st[1])
         draw_phone(c, 800, 830, 290, st[1], phone_screen_gemini(t, 1.0, True))
         blit(c, tpill("📱 మన జేబులోనే", 34, WHITE, fill=(16, 50, 44), border=TEAL), 800, 1046, 1.0, st[1])
         c.restore()
@@ -1307,7 +1307,7 @@ def ov_close(c, t):
         title_fit(c, "ఏ పని నచ్చింది? 🤔", 540, 1190, st, 92, GOLD)
     st = ap(t, T.first, 0.4, T.comments - 0.05)
     if st:
-        title_fit(c, "Gemini కి ఫస్ట్ task? ✨", 540, 1190, st, 84, GOLD)
+        title_fit(c, "Gemini Live కి ఫస్ట్ task? ✨", 540, 1190, st, 84, GOLD)
     st = ap(t, T.comments, 0.4, EC_START)
     if st:
         blit_st(c, pill((("💬 Comments లో రాయండి! 👇", NAVY),), 48, fill=GOLD, border=None, padx=36), 540, 1190, st)
@@ -1341,12 +1341,12 @@ HEADERS = [
     ("laptop", "ChatGPT Skydive", T.mouth, T.but - B - 0.05),
     ("warning", "ఒక catch ఉంది", T.catch, T.price_q - B - 0.05),
     ("money-with-wings", "Pro plan ధర", T.price, T.tension - B - 0.05),
-    ("sparkles", "Android లో Gemini", T.android, T.wa - B - 0.05),
+    ("sparkles", "Android లో Gemini Live", T.android, T.wa - B - 0.05),
     (1, "WhatsApp message", T.wa, T.maps - B - 0.05),
     (2, "Maps navigation", T.maps, T.settings - B - 0.05),
     (3, "Settings", T.settings, T.fav - B - 0.05),
     (4, "అడిగాకే చేస్తుంది", T.drive, T.cmp - B - 0.05),
-    ("high-voltage", "Skydive vs Gemini", T.cmp, T.warn - B - 0.05),
+    ("high-voltage", "Skydive vs Gemini Live", T.cmp, T.warn - B - 0.05),
     ("warning", "జాగ్రత్త", T.handover - B + 0.1, T.which - B - 0.05),
 ]
 
@@ -1359,13 +1359,13 @@ def _ln(*parts):
 CARDS = [
     ((_ln(("ChatGPT Skydive:", GOLD)), _ln(("you talk, it uses your computer", WHITE))), T.drives, T.but - B, "top"),
     ((_ln(("Mac only · ChatGPT Pro · ", WHITE), ("₹10,000+ a month", GOLD)),), T.ten + 0.4, T.tension - B, "top"),
-    ((_ln(("Gemini on Android:", GOLD)), _ln(("you say it, it does it", WHITE))), T.does, T.wa - B, "top"),
+    ((_ln(("Gemini Live on Android:", GOLD)), _ln(("you say it, it does it", WHITE))), T.does, T.wa - B, "top"),
     ((_ln(("WhatsApp message,", WHITE)), _ln(("asked in Telugu", GOLD))), T.wa + 0.3, T.maps - B, "col"),
     ((_ln(("Maps navigation,", WHITE)), _ln(("started by voice", GOLD))), T.maps + 0.3, T.settings - B, "col"),
     ((_ln(("Wi-Fi · Bluetooth · Flashlight", WHITE)), _ln(("DND by voice", GOLD))), T.settings + 0.3, T.fav - B,
      "col"),
     ((_ln(("It asks before it", WHITE)), _ln(("deletes or sends", GOLD))), T.sure + 0.3, T.cmp - B, "col"),
-    ((_ln(("Skydive: Mac + ₹10,000 a month", WHITE)), _ln(("Gemini: your Android phone", TEAL))), T.pocket + 0.4,
+    ((_ln(("Skydive: Mac + ₹10,000 a month", WHITE)), _ln(("Gemini Live: your Android phone", TEAL))), T.pocket + 0.4,
      T.warn - B, "top"),
     ((_ln(("Not sure what it will do?", WHITE)), _ln(("Don't tap Allow", AMBER))), T.allow + 0.3, T.bank - B, "top"),
 ]

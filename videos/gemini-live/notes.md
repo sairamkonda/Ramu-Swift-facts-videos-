@@ -166,3 +166,6 @@ first on a fresh checkout (it writes `out/gemini-live/clips/`). Run from the rep
 - Thumbnails: `thumbnail.png` (smile, 40.9 s in the HeyGen file) and `thumbnail_wow.png` (surprised "O", 19.6 s,
   the price reaction); an excited option is one flag away (`--face excited`, 4.1 s). Key text inside y 240-1680.
 - Art licences: `assets/README.md` (Noto Emoji Apache 2.0; no brand logos drawn).
+- Name (creator, 18 Dec): the feature in the recordings is **Gemini Live**, so every drawn label, card, header chip,
+  the thumbnail pill and upload.txt say "Gemini Live". The voice says "Gemini", so the captions keep "Gemini" to match
+  the speech.
