@@ -1,6 +1,7 @@
 # Gemini Live reel: ChatGPT Skydive hook → Gemini Live screen sharing
 
-Status (18 Dec 2026): planning. Waiting for the creator's Gemini Live screen-sharing recordings. Next step: cut the
+Status (18 Dec 2026): script v1 drafted in the shared doc ("Gemini Live reel: HeyGen script"), waiting for the
+creator's edits and their Gemini Live screen-sharing recordings. Next step: cut the
 useful clips, then write the script around them. Don't build until the creator says "build".
 
 ## Idea (creator)
