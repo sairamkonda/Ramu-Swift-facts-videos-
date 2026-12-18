@@ -1,8 +1,7 @@
 # Gemini Live reel: ChatGPT Skydive hook → Gemini Live screen sharing
 
-Status (18 Dec 2026): script v1 drafted in the shared doc ("Gemini Live reel: HeyGen script"), waiting for the
-creator's edits and their Gemini Live screen-sharing recordings. Next step: cut the
-useful clips, then write the script around them. Don't build until the creator says "build".
+Status (18 Dec 2026): **built** in the Nipah house style (the creator asked for it: "it went huge viral"). The
+HeyGen render arrived the same day (106.6 s, 546x972). See "Build" at the end.
 
 ## Idea (creator)
 Open with the viral ChatGPT Skydive hook, then build hype for Gemini Live, using the creator's own Gemini Live
@@ -109,3 +108,61 @@ airplane mode are not in the recording.
 Gemini is called అది. Dropped: the "which Prabhu" line (clip 2) and the Docs search line; clip 5's file list now leads
 into the delete confirmation (line 7). Line 6 (settings by voice) uses clip 7. Line 9 is the awareness line: if you aren't familiar with it or don't understand what it will
 do, don't tap Allow and don't use AI for it; never near bank apps, OTPs or payments.
+
+## Build (18 Dec 2026)
+`render.py` (scenes, clips, captions, audio, mix), `cues.py` (cue times and caption lines), `gfx.py` (drawing kit,
+copied from the Geminids reel) and `make_thumbnail.py`. The screen recordings come from `cut_clips.py`, so run that
+first on a fresh checkout (it writes `out/gemini-live/clips/`). Run from the repo root:
+
+    python3 videos/gemini-live/cut_clips.py              # the 7 blurred clips → out/gemini-live/clips/
+    python3 videos/gemini-live/render.py                 # full build → out/gemini-live/
+    python3 videos/gemini-live/render.py --still 12,45   # a sheet of stills → tmp/gemini-live/stills_sheet.jpg
+    python3 videos/gemini-live/render.py --window 30 40  # a short preview
+    python3 videos/gemini-live/render.py --reuse         # keep the picture, redo captions, audio and mix
+    python3 videos/gemini-live/make_thumbnail.py --face smile|wow|excited
+
+- HeyGen render: `sources/heygen.mp4` (git-ignored), 546x972 portrait (stored 972x546 with rotation), 25 fps.
+- Voice edit: pauses over 0.40 s cut to 0.30 s, then 1.12x (pitch kept): 106.6 s → 85.7 s (speech ends 84.0 s,
+  end card from 82.3 s). Cue times from Whisper large-v3 (`transcript_heygen.json`, silences in `pauses.txt`).
+- The voice follows the final script, including "Wi-Fi … airplane mode" in line 6. Whisper garbled two English
+  stretches ("Final decision మనదే", "files, apps"); their words are dropped from the transcript and those cues come
+  from the pauses.
+- Nipah style: every line has its own drawn scene, the avatar sits in a gradient ring at the bottom-left, and goes
+  full screen only where the voice talks straight to the viewer: "ఆ plan ధర ఎంతో తెలుసా?", "కానీ ఒక్క మాట,
+  జాగ్రత్తగా వినండి", and the closing question. Numbered header chips 1-4 for the demos, icon chips elsewhere,
+  the creator's 9 English cards, source footers.
+- Scenes, in order: trending feed with "ఈ వారం VIRAL! 🔥" and a parachute dropping onto "ChatGPT Skydive!"; a
+  laptop whose cursor clicks through six apps by itself, the voice pill, the mouse crossed out, "పనులన్నీ
+  అయిపోతాయి!"; "కానీ…", the "ఒక CATCH ఉంది!" stamp, a lock dropping on the laptop, "ChatGPT Pro plan ఉంటేనే",
+  "Mac లో మాత్రమే"; the price tag counting up to ₹10,000+ with 😱 and flying money; "Tension వద్దు! 😎", an
+  Android phone with a Gemini-style sparkle listening, four task icons ticking, the "నేను TRY చేసా!" stamp;
+  then the creator's recordings in a phone frame on the right with the chat on the left:
+  1 WhatsApp (clip 1: the Telugu request, "✅ తెలుగులోనే message రెడీ", "✨ పంపమంటారా?", "🗣️ పంపించేసెయ్!",
+  "✅ వెళ్లిపోయింది!" with an envelope flying off), 2 Maps (clip 4, ticks for "Maps open" and "Navigation start"),
+  3 Settings (clip 7 beside five quick-settings tiles that light up as the voice names them, "టక్కున ON! ⚡"),
+  4 "అడిగాకే చేస్తుంది" (clips 5 → 6 → 3: the file list, the Drive "are you sure?" dialog with "✨ పక్కా నా? 🤔",
+  the Send card, "Final decision మనదే! 👍"); Skydive (Mac + ₹10,000) VS Gemini (మన జేబులోనే) with "మన
+  తెలుగులోనే! ✅"; the warning on a warmer, calmer background: messages, files and apps flying from a phone to a
+  robot, "అలవాటు లేదా? / అర్థం కాలేదా?", a permission dialog where the finger hovers over Allow and never taps,
+  Allow crossed out, "AI ని వాడకండి!", then Bank apps / OTP / Payments with no-entry signs and "అస్సలు వద్దు!";
+  the avatar full screen with task pills, "ఏ పని నచ్చింది?", "Gemini కి ఫస్ట్ task?", "Comments లో రాయండి! 👇";
+  the logo end card.
+- Clip sync: each clip runs on a time map so its moments land on the voice: the WhatsApp card on "message రెడీ
+  చేసి", the question on "పంపమంటారా", the reply on "పంపించేసెయ్", the sent line on "వెళ్లిపోయింది"; Maps opens on
+  "Maps open చేసి", navigation on "navigation"; Bluetooth flips on "Bluetooth", DND on "Do Not Disturb", the
+  flashlight card on "టక్కున on"; the Drive dialog on "వెంటనే delete చేయలే", its buttons on "పక్కా నా?".
+- Honesty: footers say "నా phone లో నా test" and what was blurred. Wi-Fi and airplane mode aren't in the recording,
+  so their tiles light only as the voice names them, with the footer "Wi-Fi, airplane mode కూడా: Google help page
+  ప్రకారం". The price footer gives both India Pro tiers (₹10,699 or ₹19,900 a month with GST). The first name
+  "Prabhu" stays on the WhatsApp card, as in the script; the contact list with numbers was cut.
+- Audio: original music (tools/make_music.py): "upbeat" for the hook and the demos, crossfading to the steady
+  "awareness" bed for the warning and back for the close; sidechain-ducked, the voice sits 19.3 dB above the music
+  while speaking. Whoosh on every scene change, pops on headers, cards and bubbles, clicks for the cursor and the
+  tiles, ticks for the price counter, a riser and boom into the price, a zap on "టక్కున on", soft thuds (no
+  playful sounds) in the warning, a chime on the end card. Mixed to -14.2 LUFS, peak -1.2 dBFS.
+- Captions: 90 chunks, Ramabhadra, snapped to Whisper word starts; Telugu script, English only for names (ChatGPT
+  Skydive, ChatGPT Pro, Android, Gemini, WhatsApp, Google Maps, Wi-Fi, Bluetooth, Drive, the "Allow" button, Ramu
+  Swift Facts). `out/gemini-live/final.srt`.
+- Thumbnails: `thumbnail.png` (smile, 40.9 s in the HeyGen file) and `thumbnail_wow.png` (surprised "O", 19.6 s,
+  the price reaction); an excited option is one flag away (`--face excited`, 4.1 s). Key text inside y 240-1680.
+- Art licences: `assets/README.md` (Noto Emoji Apache 2.0; no brand logos drawn).
