@@ -62,7 +62,7 @@ Prabhu. Not screen sharing. 143.7 s, 418x928, **no sound** (the audio track is s
 `clip2_pick_contact_and_send.mp4` (9.1 s), `clip3_you_tap_send.mp4` (5.3 s).
 
 Script impact: this feature acts (it sends the message after you confirm), so it is closer to Skydive than screen
-sharing. Line 7's "Gemini only tells you" doesn't fit these clips; reword when the script is updated.
+sharing. Script v2 in the doc is built on these action clips instead of screen sharing.
 
 ## Recording 2 (19 Dec): `sources/screen2.mp4`
 Gemini overlay on the home screen, then Google Maps opens and starts driving navigation by itself. 33.5 s, 560x1242.
@@ -94,3 +94,9 @@ is unknown. The Live bubble moves while Gemini talks (about 15-27, 41-48, 50-57,
 `clip5_docs_found.mp4` (5.4 s): Gemini Live talking → the Docs cards pop up.
 `clip6_drive_asks_before_delete.mp4` (6.2 s): the Drive "are you sure?" dialog → Cancel and Delete become active.
 Script use: clip 6 shows Gemini asks before a delete, which fits the safety line (line 9).
+
+## Script v2 (in the doc)
+12 lines, about 75 s. Lines 1, 3, 11, 12 on camera. Line 8 (settings by voice: Wi-Fi, Bluetooth, flashlight, DND,
+airplane mode) still needs a recording. Line 11 is the awareness line the creator asked for: if you aren't familiar
+with it or don't understand what it will do, don't tap Allow and don't use AI for it; never near bank apps, OTPs or
+payments.
