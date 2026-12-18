@@ -1,0 +1,46 @@
+# Gemini Live reel: ChatGPT Skydive hook → Gemini Live screen sharing
+
+Status (18 Dec 2026): planning. Waiting for the creator's Gemini Live screen-sharing recordings. Next step: cut the
+useful clips, then write the script around them. Don't build until the creator says "build".
+
+## Idea (creator)
+Open with the viral ChatGPT Skydive hook, then build hype for Gemini Live, using the creator's own Gemini Live
+screen-sharing clips.
+
+## Facts so far (check again before the script)
+- **ChatGPT Skydive** (OpenAI, launched mid-December 2026): sees your screen, listens and acts on the computer by
+  voice (clicks, types, edits). Viral demos: video editing, games, eBay sniping, Figma screens.
+  - ChatGPT desktop app for **macOS only**; Windows "being worked on", no date.
+  - **Pro** (and Business Premium) only; not in Go or Plus. India is not excluded (only EEA, UK, Switzerland).
+  - India price of Pro: one source says ₹10,699 a month with GST, another says ₹19,900. **Conflicting: confirm
+    on openai.com/chatgpt/pricing before using a number.**
+  - Privacy: it needs a live feed of the screen and the mic; OpenAI says no video or audio is kept or used for
+    training, but a transcript may be saved.
+- **Gemini Live screen sharing** (Google): sees your phone screen (or camera) and talks with you about it, live.
+  - Free for all Android users with the Gemini app since April-May 2025 (not free on iPhone). Coverage is from 2025:
+    confirm on the creator's phone that it still shows "Share screen with Live" without a subscription.
+  - Start: open the Gemini overlay → "Share screen with Live". Stop: "Stop sharing" in the notification shade.
+
+## Honesty line for the script
+Skydive **does** things on the computer; Gemini Live **sees and tells you** what to do, it doesn't tap for you.
+So the pitch is not "Gemini does the same for free". It is closer to: "Skydive needs a Mac and a Pro plan; on the
+Android phone in your pocket, Gemini Live can already see your screen and guide you, in Telugu, without a
+subscription." No claims we can't show in the creator's own clips.
+
+## Hook footage
+OpenAI's launch video and other people's viral demos are not ours to reuse (YouTube Content ID, Instagram
+takedowns). Plan: recreate the hook with motion graphics (a laptop screen with the cursor moving on its own, a
+voice bubble, "Skydive" headline cards), or a quick shot of news headlines with credit. No OpenAI logo on our
+thumbnail.
+
+## Clip wishlist (Gemini Live screen sharing on the creator's Android phone)
+Record with the phone's screen recorder set to "media + mic" so Gemini's voice and the creator's are both in it.
+Talk in Telugu where possible (checks whether Gemini answers in Telugu, the big local hook).
+1. A confusing settings screen (storage full, a hidden setting): Gemini says where to tap.
+2. A suspicious SMS or WhatsApp message: "ఇది scam ఆ?" (fits the channel's safety topics).
+3. An English letter, bill or form: "Telugu లో explain చెయ్".
+4. Shopping: two phones or products on Flipkart or Amazon: "ఏది better?".
+5. An English reel or YouTube video: "ఇది ఏం చెప్తుంది?".
+6. Maps or a train/bus booking screen: plan a trip.
+7. A homework or exam question on screen.
+Privacy: avoid real names, numbers, UPI IDs, addresses and OTPs on screen; anything left gets blurred.
