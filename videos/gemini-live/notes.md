@@ -80,3 +80,17 @@ shown, so the destination is unknown (route: 220 km, 4 hr 55 min). Ask the creat
 navigation on, "Turn left".
 
 For the next recordings: set the screen recorder to record **media + mic**, so the request to Gemini is heard.
+
+## Recording 3 (19 Dec): `sources/screen3.mp4`
+Gemini Live overlay on the home screen. 72 s, 560x1242, **no sound** again, and no text on screen, so what was asked
+is unknown. The Live bubble moves while Gemini talks (about 15-27, 41-48, 50-57, 64-67 s).
+- 21.2 s: Google Docs result cards pop up ("vMotion Optimizat…" and a second one cut off at the edge). The titles look
+  like work files: blurred; "Google Docs" and "Open" stay readable.
+- 49.5 s: Google Drive confirmation, "Are you sure you want to proceed with this action? video_generation_0", Cancel
+  and Delete greyed out until 55.1 s. 59.0 s: the dialog and the cards close with no visible tap, so the recording
+  doesn't show whether Delete or Cancel was pressed. Ask the creator; the clip stops while the choice is open.
+- Cut: the long idle and talking stretches with nothing changing on screen, the close at 59 s, the end.
+
+`clip5_docs_found.mp4` (5.4 s): Gemini Live talking → the Docs cards pop up.
+`clip6_drive_asks_before_delete.mp4` (6.2 s): the Drive "are you sure?" dialog → Cancel and Delete become active.
+Script use: clip 6 shows Gemini asks before a delete, which fits the safety line (line 9).

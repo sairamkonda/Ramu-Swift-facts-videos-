@@ -8,6 +8,7 @@
 Sources (creator's screen recordings, variable frame rate, rotated to portrait):
   screen1.mp4  418x928, no sound: Gemini sending WhatsApp messages in Telugu.
   screen2.mp4  560x1242, Maps voice only: Gemini opening Google Maps and starting navigation.
+  screen3.mp4  560x1242, no sound: Gemini Live finding Google Docs files and asking before deleting a Drive file.
 Segments are (in, out, speed) in source seconds; the last frame of each clip holds for HOLD seconds so the final line
 can be read.
 """
@@ -25,6 +26,8 @@ HOLD = 1.2
 # screen1: the "Multiple contacts match" list shows other people's names and phone numbers; its header stays readable.
 # screen2: the map shows the creator's live location (village names, the position dot); a lighter blur keeps the
 # route line and colours but no readable place names. The turn banner and the ETA bar stay sharp.
+# screen3: the Google Docs result cards show the creator's document titles (work files); "Google Docs" and "Open"
+# stay readable. The cards pop up at 21.2 s without animation.
 BLUR = {"screen1": [
     ((14, 465, 390, 340, 14), 17.3, 26.75),
     ((14, 330, 390, 470, 14), 26.75, 27.05),
@@ -40,6 +43,9 @@ BLUR = {"screen1": [
     ((536, 64, 24, 116, 10), 26.00, 33.60),    # navigation: map at the right edge of the banner
     ((172, 176, 388, 76, 10), 26.00, 33.60),   # navigation: beside the "Then" chip
     ((0, 244, 560, 836, 10), 25.45, 33.60),    # navigation: the map, down to the ETA bar
+], "screen3": [
+    ((100, 928, 212, 46, 10), 21.22, 49.60),   # first Docs card: the document title
+    ((500, 928, 60, 46, 10), 21.22, 49.60),    # second Docs card, cut off at the edge: its title
 ]}
 
 CLIPS = {
@@ -73,6 +79,16 @@ CLIPS = {
         (23.15, 23.85, 1.0),    # "Finding best route…"
         (25.50, 27.70, 1.0),    # navigation on: 4 hr 55 min, 220 km; Maps says "Turn left" at 25.6
                                 # (starts after the turn banner settles: the slide-in shows town names)
+    ]),
+    # Recording 3: Gemini Live on the home screen pulls up Google Docs files (titles blurred).
+    "clip5_docs_found": ("screen3", False, [
+        (19.40, 23.60, 1.0),    # Gemini Live talking → the Docs result cards pop up
+    ]),
+    # Recording 3: asked to delete a Drive file, Gemini shows a Google Drive confirmation first.
+    "clip6_drive_asks_before_delete": ("screen3", False, [
+        (48.80, 50.60, 1.0),    # "Are you sure you want to proceed with this action? video_generation_0"
+        (50.60, 55.10, 3.0),    # Cancel and Delete still greyed out
+        (55.10, 56.80, 1.0),    # Cancel and Delete active: the choice is yours
     ]),
 }
 
