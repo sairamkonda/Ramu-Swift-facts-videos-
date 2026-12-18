@@ -95,8 +95,9 @@ is unknown. The Live bubble moves while Gemini talks (about 15-27, 41-48, 50-57,
 `clip6_drive_asks_before_delete.mp4` (6.2 s): the Drive "are you sure?" dialog → Cancel and Delete become active.
 Script use: clip 6 shows Gemini asks before a delete, which fits the safety line (line 9).
 
-## Script v2 (in the doc)
-12 lines, about 75 s. Lines 1, 3, 11, 12 on camera. Line 8 (settings by voice: Wi-Fi, Bluetooth, flashlight, DND,
-airplane mode) still needs a recording. Line 11 is the awareness line the creator asked for: if you aren't familiar
-with it or don't understand what it will do, don't tap Allow and don't use AI for it; never near bank apps, OTPs or
-payments.
+## Final script (in the doc)
+10 lines, about 65 s, plus a clean HeyGen agent script (no labels, pauses as dots). Lines 1, 3, 9, 10 on camera.
+Gemini is called అది. Dropped: the "which Prabhu" line (clip 2) and the Docs search line; clip 5's file list now leads
+into the delete confirmation (line 7). Line 6 (settings by voice: Wi-Fi, Bluetooth, flashlight, DND, airplane mode)
+still needs a recording. Line 9 is the awareness line: if you aren't familiar with it or don't understand what it will
+do, don't tap Allow and don't use AI for it; never near bank apps, OTPs or payments.
