@@ -63,3 +63,20 @@ Prabhu. Not screen sharing. 143.7 s, 418x928, **no sound** (the audio track is s
 
 Script impact: this feature acts (it sends the message after you confirm), so it is closer to Skydive than screen
 sharing. Line 7's "Gemini only tells you" doesn't fit these clips; reword when the script is updated.
+
+## Recording 2 (19 Dec): `sources/screen2.mp4`
+Gemini overlay on the home screen, then Google Maps opens and starts driving navigation by itself. 33.5 s, 560x1242.
+The audio has only the Maps voice ("Turn left" at 25.6 s); the creator's request to Gemini is neither heard nor
+shown, so the destination is unknown (route: 220 km, 4 hr 55 min). Ask the creator before naming it in a caption.
+- 0-20 s: Gemini listening on the home screen. 20.2 s: Maps opens. 22.3 s: satellite view with the position dot.
+  23.2 s: "Finding best route…". 24.9 s: navigation starts. 25.5-26 s: the turn banner slides in. 30.6 s: a Maps
+  menu popup (not used).
+- Privacy: the map shows the creator's live location (village and road names, the position dot). The satellite view
+  is fully blurred; in navigation the map, the status bar and the edges around the turn banner are blurred, and the
+  banner slide-in is blurred too. The turn banner, the "Then" chip and the ETA bar stay sharp.
+- Cut: the long idle wait on the home screen, the Maps menu popup, the end.
+
+`clip4_maps_navigation.mp4` (6.7 s, with the Maps audio): listening → Maps opens → "Finding best route…" →
+navigation on, "Turn left".
+
+For the next recordings: set the screen recorder to record **media + mic**, so the request to Gemini is heard.
