@@ -45,3 +45,21 @@ Talk in Telugu where possible (checks whether Gemini answers in Telugu, the big 
 6. Maps or a train/bus booking screen: plan a trip.
 7. A homework or exam question on screen.
 Privacy: avoid real names, numbers, UPI IDs, addresses and OTPs on screen; anything left gets blurred.
+
+## Recording 1 (19 Dec): `sources/screen1.mp4`
+Gemini app on the creator's Android phone, asked by voice in Telugu to send WhatsApp messages to a contact called
+Prabhu. Not screen sharing. 143.7 s, 418x928, **no sound** (the audio track is silent). Three runs:
+- 11-86 s: "WhatsApp open చేసి ప్రభు ki hi from Google Gemini అని మెసేజ్ పెట్టు." Several contacts match "Prabhu"
+  (list with names and phone numbers: blurred); "ఈ లిస్ట్ లో లాస్ట్ నెంబర్." works; card "Hi from Google Gemini";
+  "లేదు నువ్వు పంపించేసేయ్" → Gemini: Android security rules mean you tap Send yourself; a Focus-mode popup (cut);
+  "ప్రభుకి ఆ మెసేజ్ విజయవంతంగా వెళ్ళింది."
+- 86-108 s (best): "తిన్నావా ఏం చేస్తున్నావ్ అని మెసేజ్ పెట్టు." → card with the Telugu message → "పంపించేసేయ్." →
+  "ఆ మెసేజ్ కూడా ప్రభుకి వెళ్లిపోయింది."
+- 117-143 s: a repeat with the contact list again; not used.
+- Cut: the idle "Your move, Sai!" start, waits while text streams, the Focus popup, the third run.
+
+`cut_clips.py` writes `out/gemini-live/clips/`: `clip1_telugu_message_sent.mp4` (8.0 s),
+`clip2_pick_contact_and_send.mp4` (9.1 s), `clip3_you_tap_send.mp4` (5.3 s).
+
+Script impact: this feature acts (it sends the message after you confirm), so it is closer to Skydive than screen
+sharing. Line 7's "Gemini only tells you" doesn't fit these clips; reword when the script is updated.
