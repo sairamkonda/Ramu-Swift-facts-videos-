@@ -95,9 +95,17 @@ is unknown. The Live bubble moves while Gemini talks (about 15-27, 41-48, 50-57,
 `clip6_drive_asks_before_delete.mp4` (6.2 s): the Drive "are you sure?" dialog → Cancel and Delete become active.
 Script use: clip 6 shows Gemini asks before a delete, which fits the safety line (line 9).
 
+## Recording 4 (19 Dec): `sources/screen4.mp4`
+Gemini Live overlay on the home screen switching settings. 34.4 s, 560x1242, **no sound**. Nothing private on screen.
+- 1.1 s Bluetooth on · 6.8 s Flashlight card, already on · 14.9 s flashlight off · 21.2 s Bluetooth off ·
+  26.5 s Do Not Disturb on · 31.8 s Do Not Disturb off.
+- Cut: the waits while Gemini talks, the switch-offs and the repeated Bluetooth card.
+
+`clip7_settings_by_voice.mp4` (5.5 s): Bluetooth on → Do Not Disturb on → Flashlight on (held), for line 6. Wi-Fi and
+airplane mode are not in the recording.
+
 ## Final script (in the doc)
 10 lines, about 65 s, plus a clean HeyGen agent script (no labels, pauses as dots). Lines 1, 3, 9, 10 on camera.
 Gemini is called అది. Dropped: the "which Prabhu" line (clip 2) and the Docs search line; clip 5's file list now leads
-into the delete confirmation (line 7). Line 6 (settings by voice: Wi-Fi, Bluetooth, flashlight, DND, airplane mode)
-still needs a recording. Line 9 is the awareness line: if you aren't familiar with it or don't understand what it will
+into the delete confirmation (line 7). Line 6 (settings by voice) uses clip 7. Line 9 is the awareness line: if you aren't familiar with it or don't understand what it will
 do, don't tap Allow and don't use AI for it; never near bank apps, OTPs or payments.

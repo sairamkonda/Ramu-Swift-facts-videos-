@@ -9,6 +9,7 @@ Sources (creator's screen recordings, variable frame rate, rotated to portrait):
   screen1.mp4  418x928, no sound: Gemini sending WhatsApp messages in Telugu.
   screen2.mp4  560x1242, Maps voice only: Gemini opening Google Maps and starting navigation.
   screen3.mp4  560x1242, no sound: Gemini Live finding Google Docs files and asking before deleting a Drive file.
+  screen4.mp4  560x1242, no sound: Gemini Live switching Bluetooth, flashlight and Do Not Disturb.
 Segments are (in, out, speed) in source seconds; the last frame of each clip holds for HOLD seconds so the final line
 can be read.
 """
@@ -89,6 +90,12 @@ CLIPS = {
         (48.80, 50.60, 1.0),    # "Are you sure you want to proceed with this action? video_generation_0"
         (50.60, 55.10, 3.0),    # Cancel and Delete still greyed out
         (55.10, 56.80, 1.0),    # Cancel and Delete active: the choice is yours
+    ]),
+    # Recording 4: settings by voice. Ends on the flashlight to land on "ఫ్లాష్ లైట్ ఆన్ చెయ్ అంటే, టక్కున ఆన్!".
+    "clip7_settings_by_voice": ("screen4", False, [
+        (0.30, 2.00, 1.0),      # Bluetooth card: the switch flips on at 1.1
+        (26.38, 27.60, 1.0),    # Do Not Disturb card, switching on at 26.5 (before 26.38: an old card, then blank)
+        (6.80, 8.20, 1.0),      # Flashlight card, already on (6.8)
     ]),
 }
 
