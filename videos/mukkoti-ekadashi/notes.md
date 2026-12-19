@@ -2,7 +2,9 @@
 
 Status: built. Final reel `out/mukkoti-ekadashi/final_mukkoti_video.mp4` (about 1:54), captions
 `final_mukkoti_video.srt`, thumbnails `thumbnail.png` (shock face), `thumbnail_excited.png`, `thumbnail_smile.png`,
-and `upload.txt`. Post by 5:30 AM on Sun Dec 20, 2026 (the gate opens that morning).
+and `upload.txt`. Real-photo thumbnails (`make_thumbnail.py --real --all`): `thumbnail_real.png`,
+`thumbnail_real_excited.png`, `thumbnail_real_smile.png`, with the creator's night photo of the temple and the LED
+Narasimha Swamy from ABN clip 03 (cropped right of the ABN watermark). Post by 5:30 AM on Sun Dec 20, 2026 (the gate opens that morning).
 
 Script: the "Expressive HeyGen version" in the shared doc "Mukkoti Ekadashi and Dharmapuri - Research and script
 planning". The whole script is spoken by the HeyGen avatar (`sources/avatar.mp4`, 1080x1920, 25 fps, 123.5 s).
