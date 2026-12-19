@@ -4,6 +4,7 @@
   python3 videos/mukkoti-ekadashi/render.py                # everything -> out/mukkoti-ekadashi/final_mukkoti_video.mp4
   python3 videos/mukkoti-ekadashi/render.py --preview gate # a short preview (gate | yama | padyam)
   python3 videos/mukkoti-ekadashi/render.py --reuse        # keep rendered shots + cards, redo captions, audio, mix
+  python3 videos/mukkoti-ekadashi/render.py --reuse --cards  # same, but also redo the card layer
   python3 videos/mukkoti-ekadashi/render.py --still 21.5   # one layout test frame (scene + cards + safe zones)
 
 Divine look: the avatar full screen for the hook, the Yama reveal and the "Om Namo Narayanaya" close; everywhere
@@ -1801,6 +1802,8 @@ def overlays():
         Card([S[19] + 0.1], S[21] - 0.05, [[("Where is the ", w, 0), ("Yama", r, 0), (" temple? 📍", w, 0)]], size=76),
         Card([S[25] + 0.1, T["yama2"]], S[26] - 0.05,
              [[("Right next to Swamy:", w, 0)], [("Yama Dharmaraju ", r, 1), ("🙏", w, 1)]], size=80),
+        Card([S[41] + 0.1], S[42] - 0.05, [[("You heard the ", w, 0), ("story", y, 0), (" too ", w, 0), ("✅", w, 0)]],
+             size=76),
         Card([S[44] + 0.04, T["namo"], T["narayana"]], S[45] - 0.05,
              [[("ఓం ", y, 0), ("నమో ", y, 1), ("నారాయణాయ ", y, 2), ("🙏", w, 2)]], size=92),
         Card([S[48] + 0.1, cue(48, "మీరు")], S[50] - 0.05,
@@ -2365,6 +2368,7 @@ def main():
     items = overlays()
     if not reuse:
         render_pieces(base, shots)
+    if not reuse or "--cards" in sys.argv:
         print("  cards: " + ", ".join(f"{c.size}px" for c in items if isinstance(c, Card)), flush=True)
         cards_layer(items, t0, t1, layer)
 

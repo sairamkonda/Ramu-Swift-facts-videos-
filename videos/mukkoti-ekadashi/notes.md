@@ -63,6 +63,9 @@ audio, captions and final mux.
 - **SFX:** temple bell at the open, whoosh on every cut, pops on card steps, riser + conch + bells + shimmer as the
   gate opens, gong hits on the Yama tease and reveal, bells on the padyam, chime on the end card.
 - **Brand:** corner badge until the end card, logo end card at 110.95 s, logo on the thumbnails.
+- **Check after the full build:** 113.95 s, 1080x1920 at 30 fps, -14.1 LUFS, peak -0.9 dBFS, voice 21.1 dB above the
+  music while speaking. The first build showed a blurred copy of the head above the avatar on the one avatar shot
+  without a card (89.5-91.7 s); the "You heard the story too" card now covers it (`--reuse --cards`).
 
 ## Gaps for the script
 No shot of the Yama Dharmaraju shrine, the Godavari turning south, the 3 AM abhishekam or the gate opening. The
