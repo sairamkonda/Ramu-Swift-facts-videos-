@@ -31,6 +31,11 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   `upload.txt` (Instagram caption, YouTube title, description and tags, in Telugu script with a Tenglish backup).
 - Large source media comes as Google Drive links. Keep it out of git (`videos/*/sources/` is ignored).
 
+## YouTube helper skills
+`.claude/skills/yt-*` (from Jakeschincariol/youtube-agent-skill, MIT, adapted for Telugu; see
+`.claude/skills/YT_AGENT_SOURCE.md`) help with hooks, title and thumbnail checks, comments, retention exports and
+planning. The rules above win where they differ. The channel's voice file is `.claude/youtube/voice.md`.
+
 ## Layout
 See `README.md`. One folder per video under `videos/<name>/` with `edl.json`, `notes.md`, `upload.txt` and
 thumbnails.
