@@ -21,6 +21,10 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   recordings, and skip shots that can't be blurred cleanly.
 - **Keep claims honest:** say "my experience" for personal results, never promise money or "free Premium", and
   never show or mention piracy sites.
+- **India's map is always India's official boundary**, including PoK and Aksai Chin (CoK). Never cut them off.
+  The Nipah reel showed India without them; the creator called it a big blunder. Use Natural Earth's India point-of-view
+  file (`ne_10m_admin_0_countries_ind`, public domain), never the default de facto borders, and check every map frame
+  that shows India's north before posting. A globe or map with no country borders drawn is fine.
 
 ## Workflow the creator expects
 - Plan and chat first. **Don't build until the creator says "build"**, or sends the final assets for an approved script.
