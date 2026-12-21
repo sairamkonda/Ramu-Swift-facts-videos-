@@ -1,7 +1,7 @@
 # Supermoon reel: "a pea can hide the Moon" (23 and 24 Dec 2026)
 
-Status (21 Dec 2026): **script final (second edit, below), waiting for the HeyGen video.** Don't build until it
-arrives.
+Status (21 Dec 2026): **built.** HeyGen video received; the reel, captions, two thumbnails and upload text are done
+(see "Build" at the end).
 Post by the morning of 23 December: the Supermoon is up on the evenings of 23 and 24 December in India.
 
 ## Creator's direction (21 Dec)
@@ -77,3 +77,41 @@ Ramabhadra, smaller and lower.
 Final MP4 (YouTube and Instagram end cards), `.srt`, two thumbnails (two faces; pea-and-Moon art, logo, key text in
 the 3:4 safe area) and `upload.txt` (title, caption, hashtags and pinned comment from the doc, Telugu with a Tenglish
 backup).
+
+## Build (21 Dec 2026)
+```
+python3 videos/supermoon/render.py            # out/supermoon/final_youtube.mp4, final_instagram.mp4, final.srt
+python3 videos/supermoon/render.py --shots    # shot timings
+python3 videos/supermoon/render.py --still 1,14.5,38.8    # test frames (tmp/supermoon/stills_sheet.jpg)
+python3 videos/supermoon/make_thumbnail.py [--face wow|smile]
+```
+- **Voice:** `sources/heygen.mp4` (HeyGen, 60.62 s). Pauses over 0.40 s cut to 0.30 s, then sped up 1.10x: 53.7 s
+  reel, speech ends at 51.5 s, end card from 50.7 s. Line cues are Whisper word times (`cues.py`, HeyGen seconds).
+- **Picture** (all drawn in code, nothing from HeyGen but the avatar and its voice): `scenery.py` makes the Moon
+  (real maria and ray craters, highlands toward white-gold), the Earth (Natural Earth land and city lights, December
+  snow, no country borders), the pea; `cine.py` is the kit (stars, bloom, lens streak, titles, palm, gopuram, village,
+  Charminar, skyline, the POV hand, the eye, grain, vignette). 17 shots, each with a camera move:
+  hook (pea eclipses the Moon) → avatar → village crane at moonrise → Earth pull-back (India at dusk) → Charminar
+  hero, "SUPERMOON" slam → to-scale zoom from the whole Earth-Moon line into the 27,732 km gap, two Earths drop in →
+  size split (+14%, +30%) → avatar "MISS IT?" → calendar pages to Feb 2028 → sunset, whip pan to the eastern moonrise
+  → eye closes → POV hand with the pea (a pebble on "లేదా రాయి") covers the Moon → Moon illusion → Telugu-states
+  night map with town names and comment bubbles → avatar share → hook reprise (loops) → logo end card.
+- **India's map:** the reel draws no India outline. The Earth has coastlines only and the map shows only the Telangana
+  and Andhra Pradesh state outlines (Natural Earth admin-1), so the PoK and Aksai Chin rule is not touched.
+- **Natural Earth data** (public domain), downloaded to `tmp/supermoon/ne/` (not in git) from
+  `https://naturalearth.s3.amazonaws.com/` (10m_cultural/ne_10m_admin_1_states_provinces.zip,
+  10m_cultural/ne_10m_populated_places_simple.zip, 50m_physical/ne_50m_land.zip, and the India point-of-view
+  10m_cultural/ne_10m_admin_0_countries_ind.zip kept for any future map of India). The two state outlines are
+  extracted to `assets/telugu_states.json` (in git).
+- **Music:** `score.py`, original, synthesised in code: D minor drone and string pads that change on the story's beats,
+  a celesta motif at the hook and the close, a plucked ostinato under the facts, heartbeat drums for the suspense,
+  risers into "Supermoon!" and "చంద్రుడు మాయం!", silence on "Miss అయితే?", back on 2028, resolving to F major on the
+  end card. Ducked under the voice: **voice 19.0 dB above the music**, final -14.2 LUFS, peak -1.3 dBFS.
+- **Sound effects:** earshot (installed by the environment setup script; sounds made with `earshot make`): whooshes
+  on cuts, a pass-by on the whip pan, reverse cymbal into the hero, bass drum and gong on "Supermoon!", downlifter and
+  boom on both "మాయం", crickets, wind and an owl in the village and the trick, timpani thuds for the two Earths, page
+  flips and a clock for 2028, pops on the map, a chime on the end card.
+- **Captions:** Ramabhadra, Telugu script (English only for "Supermoon" and "Ramu Swift Facts"), timed to Whisper
+  word starts. The ASS style must keep Spacing 0: a letter spacing of 1 breaks Telugu shaping (dotted circles).
+- **Deliverables:** `out/supermoon/final_youtube.mp4` (Subscribe card), `final_instagram.mp4` (Follow card),
+  `final.srt`, `thumbnail.png` (surprised face) and `thumbnail_smile.png`, `upload.txt`.
