@@ -1,6 +1,7 @@
 # Supermoon reel: "a pea can hide the Moon" (23 and 24 Dec 2026)
 
-Status (21 Dec 2026): **script final, waiting for the HeyGen video.** Don't build until it arrives.
+Status (21 Dec 2026): **script final (second edit, below), waiting for the HeyGen video.** Don't build until it
+arrives.
 Post by the morning of 23 December: the Supermoon is up on the evenings of 23 and 24 December in India.
 
 ## Creator's direction (21 Dec)
@@ -19,8 +20,13 @@ Post by the morning of 23 December: the Supermoon is up on the evenings of 23 an
 4. ఏడాదిలో అతి చిన్న full moon కంటే, 14 శాతం వరకు పెద్దగా, 30 శాతం వరకు brightగా ఉంటుంది.
 5. Miss అయితే? ఇంత దగ్గరగా మళ్లీ 2028లోనే!
 6. ఇప్పుడు ఆ trick. సూర్యాస్తమయం తర్వాత తూర్పు వైపు చూడండి. చంద్రుడు చాలా పెద్దగా కనిపిస్తాడు. ఒక కన్ను మూసి,
-   చెయ్యి చాచి, బఠానీ గింజ అడ్డం పెట్టండి. చంద్రుడు మాయం! ఆ పెద్ద size, మన brain చేసే magic.
-7. మీరు ఏ ఊరి నుంచి చూస్తున్నారు? Comment చేయండి. Ramu Swift Facts ని follow అవ్వండి!
+   చెయ్యి చాచి, బఠానీ గింజ లేదా ఏదైనా చిన్న రాయి అడ్డం పెట్టండి. చంద్రుడు మాయం! ఆ పెద్ద size, మన brain చేసే magic.
+7. మీరు ఏ ఊరి నుంచి చూస్తున్నారు? Comment చేయండి. మీ friends, familyకి share చేసి, Ramu Swift Facts ని subscribe
+   చేయండి!
+
+Second edit (21 Dec, creator): line 6 adds "లేదా ఏదైనా చిన్న రాయి" (or any small stone); line 7 asks to share with
+friends and family and to subscribe (was "follow"). The HeyGen agent prompt in the doc still has the old SCENE 6
+and SCENE 7 "Say" lines: they must be updated before it goes to HeyGen.
 
 ## Scene plan (all drawn; one scene per line or phrase)
 Night look: dark blue sky, stars, a warm golden Moon. English cards from the doc, Telugu captions in Ramabhadra.
@@ -34,11 +40,12 @@ Night look: dark blue sky, stars, a warm golden Moon. English cards from the doc
    bars counting to 14% and 30%. Small text "vs the smallest full moon of the year".
 5. **2028:** avatar full screen on "Miss అయితే?", calendar pages flip to 2028, the music drops out for a beat.
 6. **Trick:** numbered steps, one drawn shot each: 1 "LOOK EAST AFTER SUNSET" (sun setting west, compass, Moon
-   rising east); 2 "CLOSE ONE EYE" (a drawn eye closing); 3 "HOLD A PEA AT ARM'S LENGTH" (arm, fingers, pea);
-   the pea covers the Moon, "చంద్రుడు మాయం!". Then "brain magic": a brain with sparkles, the same Moon drawn high and
+   rising east); 2 "CLOSE ONE EYE" (a drawn eye closing); 3 "HOLD A PEA AT ARM'S LENGTH" (arm, fingers, a pea, then a
+   pea-sized pebble on "లేదా ఏదైనా చిన్న రాయి"); the pea covers the Moon, "చంద్రుడు మాయం!". Then "brain magic": a brain with sparkles, the same Moon drawn high and
    low with a ruler showing equal size (the Moon illusion).
 7. **Close:** avatar full screen, Telugu town pins popping on a map (Hyderabad, Warangal, Karimnagar, Vijayawada,
-   Tirupati...), comment arrow, follow, logo end card, then back to the pea-and-Moon shot so the reel loops.
+   Tirupati...), comment arrow, a share icon flying to friends and family, subscribe, logo end card (the Instagram
+   export's card says Follow: "subscribe" means paid subscriptions there), then back to the pea-and-Moon shot so the reel loops.
 
 ## Sound
 - Music: original, soft suspense and wonder, low under the voice (ducked about 19 dB). Drop out for a beat on
@@ -54,7 +61,8 @@ Night look: dark blue sky, stars, a warm golden Moon. English cards from the doc
 - Exact full moon 6:58 AM IST on 24 December; no telescope needed; best 20 to 30 minutes after sunset
   (Astroport Sariska).
 - The pea: the Moon spans about 0.56 degrees at this distance; a 7.5 mm pea at arm's length (62 cm) spans about
-  0.69 degrees, so it covers the Moon.
+  0.69 degrees, so it covers the Moon. Anything at least about 6 mm wide at arm's length covers it, so a
+  pea-sized pebble works too; a tiny grain doesn't. Draw the stone pea-sized.
 
 ## Deliverables
 Final MP4 (YouTube and Instagram end cards), `.srt`, two thumbnails (two faces; pea-and-Moon art, logo, key text in
