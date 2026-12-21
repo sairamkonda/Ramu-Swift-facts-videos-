@@ -5,12 +5,13 @@ arrives.
 Post by the morning of 23 December: the Supermoon is up on the evenings of 23 and 24 December in India.
 
 ## Creator's direction (21 Dec)
-- **Fully animated, visual video.** Every line gets its own drawn scene, the same house style as Nipah and Gemini
-  Live (the creator: "it went huge viral"). No empty background behind a talking head.
-- The avatar sits in a small ring. It goes full screen only when it talks straight to the viewer: the hook question
-  "నమ్మట్లేదా?", "Miss అయితే?" and the closing comment ask.
+- **Real, full cinematic animation, "like a top professional director".** Not flat explainer graphics: every line
+  is a designed shot with a camera move, depth, light and sound design. This replaces the Nipah-style ring layout.
+- The big shots stay clean (voice over the picture). The avatar comes in full screen only on the lines spoken to the
+  viewer: "నమ్మట్లేదా?", "Miss అయితే?" and the close. If HeyGen gives a green or transparent background, key the
+  avatar into the moonlit village instead of a plain backdrop.
 - From the HeyGen file, use **only the avatar and its voice.** If HeyGen adds its own cards, B-roll or captions,
-  draw ours over them or crop them out.
+  cover or crop them.
 
 ## Script (final, as in the creator's doc "Ramu Swift Facts - Supermoon script, 21 Dec 2026")
 1. ఒక్క బఠానీ గింజతో చంద్రుడిని మాయం చేయొచ్చు! నమ్మట్లేదా?
@@ -28,31 +29,39 @@ Second edit (21 Dec, creator): line 6 adds "లేదా ఏదైనా చి�
 friends and family and to subscribe (was "follow"). The HeyGen agent prompt in the doc still has the old SCENE 6
 and SCENE 7 "Say" lines: they must be updated before it goes to HeyGen.
 
-## Scene plan (all drawn; one scene per line or phrase)
-Night look: dark blue sky, stars, a warm golden Moon. English cards from the doc, Telugu captions in Ramabhadra.
-1. **Hook:** a green pea slides across a huge golden Moon until the Moon is gone. Card "CAN A PEA HIDE THE MOON?".
-   Avatar full screen on "నమ్మట్లేదా?".
-2. **Date:** a calendar with 23 and 24 DEC circled, a big Moon rising over a Telangana village (palm trees, houses),
-   then a city skyline. Cards "SUPERMOON: 23 and 24 DEC", then "CLOSEST SINCE 2018" with a 2018 → 2026 timeline.
-3. **Distance:** Earth and Moon with a distance ruler, the Moon slides closer; the gap counts up to "27,000+ KM";
-   two Earths drop side by side into the gap. Card "27,000+ KM CLOSER THAN AVERAGE".
-4. **Size:** split screen, the smallest full moon left, the Supermoon right (only a bit bigger, clearly brighter),
-   bars counting to 14% and 30%. Small text "vs the smallest full moon of the year".
-5. **2028:** avatar full screen on "Miss అయితే?", calendar pages flip to 2028, the music drops out for a beat.
-6. **Trick:** numbered steps, one drawn shot each: 1 "LOOK EAST AFTER SUNSET" (sun setting west, compass, Moon
-   rising east); 2 "CLOSE ONE EYE" (a drawn eye closing); 3 "HOLD A PEA AT ARM'S LENGTH" (arm, fingers, a pea, then a
-   pea-sized pebble on "లేదా ఏదైనా చిన్న రాయి"); the pea covers the Moon, "చంద్రుడు మాయం!". Then "brain magic": a brain with sparkles, the same Moon drawn high and
-   low with a ruler showing equal size (the Moon illusion).
-7. **Close:** avatar full screen, Telugu town pins popping on a map (Hyderabad, Warangal, Karimnagar, Vijayawada,
-   Tirupati...), comment arrow, a share icon flying to friends and family, subscribe, logo end card (the Instagram
-   export's card says Follow: "subscribe" means paid subscriptions there), then back to the pea-and-Moon shot so the reel loops.
+## Shot list (cinematic; every shot has a camera move, nothing static)
+Look: night grade (teal-blue shadows, warm gold moonlight), film grain, soft vignette, shallow depth of field,
+bloom and anamorphic flare on the Moon, motion blur on fast moves. Moon and Earth are shaded spheres (procedural
+craters and seas; Earth's night side with city lights over India), scenes are layered for parallax. Hands and the eye
+are silhouettes or stylised, never uncanny drawings. Title cards in English as film titles; Telugu captions in
+Ramabhadra, smaller and lower.
+1. **Hook, macro:** slow push-in on a giant golden Moon, crater detail; a pea drifts in out of focus, rack focus to
+   the pea, rim-lit by moonlight, as it eclipses the Moon; light dies with a sub-bass hit. Title "CAN A PEA HIDE THE
+   MOON?". Cut to the avatar on "నమ్మట్లేదా?".
+2. **Establishing crane:** from the stars down to a Telangana village at dusk (palm silhouettes, tiled roofs, a
+   temple tower, fireflies), the Moon rising huge on the horizon; "23 • 24 DEC" fades in across the sky. Pull back
+   to space on "2018 తర్వాత": a glowing 2018 → 2026 arc. "Supermoon!": hero shot, flare, title slam with a boom.
+3. **Space, distance:** camera trucks past Earth (city lights over India) to the Moon; a distance ruler, the Moon
+   slides closer, counter to 27,732 km; two Earths drop into the gap with a thud and a small camera shake.
+4. **Size:** a cinema split, the smallest full moon left (dim, smaller), the Supermoon right (brighter, slightly
+   bigger); 14% and 30% count up; an exposure bloom on the bright one.
+5. **2028:** the music cuts to silence, a snap zoom onto the avatar on "Miss అయితే?"; calendar pages blow away in
+   the night wind and land on 2028, a clock ticks.
+6. **The trick:** (1) sunset time-lapse in the west, whip-pan to the east as the Moon rises, compass on screen;
+   (2) extreme close-up of an eye closing, half the frame goes dark; (3) POV: a silhouetted arm reaches into frame
+   with a pea between two fingers (a pea-sized pebble on "లేదా ఏదైనా చిన్న రాయి") and covers the Moon:
+   "చంద్రుడు మాయం!" with a bass drop and the stars brightening. "brain magic": a glowing line-art brain, the Moon
+   drawn low and high with the same ring around both (the Moon illusion).
+7. **Close:** the avatar (in the village scene if keyed), Telugu town lights popping on a map (Hyderabad, Warangal,
+   Karimnagar, Vijayawada, Tirupati...), share arrows to friends and family, subscribe, logo end card (Instagram's
+   card says Follow: "subscribe" means paid subscriptions there), then the opening pea-and-Moon macro so it loops.
 
 ## Sound
-- Music: original, soft suspense and wonder, low under the voice (ducked about 19 dB). Drop out for a beat on
-  "Miss అయితే?", back on "2028".
-- SFX: whoosh on scene changes, a soft chime on the end card, a "pop" when the Moon vanishes behind the pea, a page
-  flick for the calendar, a thud as the two Earths drop. earshot is installed for these (see the environment setup
-  script).
+- Score: original cinematic music: a low drone and soft pulse that builds, a gentle bell or piano motif, big hits on
+  the reveals, silence on "Miss అయితే?", back in on "2028". Ducked about 19 dB under the voice.
+- Sound design: night ambience (crickets, a light wind) in the village shots, whooshes on the camera moves, a
+  sub-bass hit when the Moon vanishes, a thud for the two Earths, page flutter and clock ticks for 2028, a soft
+  chime on the end card. earshot is installed for these (see the environment setup script).
 
 ## Facts (from the creator's doc; recheck the date and time on the day)
 - Closest full moon since 2018, not beaten until February 2028: 356,740 km against an average of 384,472 km
