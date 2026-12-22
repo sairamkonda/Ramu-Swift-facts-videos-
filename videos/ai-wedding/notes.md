@@ -1,7 +1,25 @@
 # AI wedding reel: "what really happened" (OpenAI EIM1, Dec 2026)
 
-Status (22 Dec 2026): **script draft from the creator's doc, fact-checked (below).** Not built: waiting for the
+Status (22 Dec 2026): **script fact-checked, HeyGen agent prompt written (below).** Not built: waiting for the
 creator's "build" or the HeyGen video.
+
+## Direction
+Full cinematic animation, like the Supermoon reel (creator, 22 Dec). HeyGen gives only the avatar and its voice;
+all pictures, cards, captions, music and SFX are made in the edit. Music: steady, serious, with suspense.
+No OpenAI logo; the wedding is drawn as a game scene, never a photo of a real couple.
+
+## HeyGen agent prompt
+Shared doc: "AI wedding reel: HeyGen agent prompt" (https://claude.ai/artifact/Q3JZLohP82ubYnQsJFGUmM).
+- 9:16, avatar only, chest up, centred, plain dark navy blue background (the edit adds stars and light where the
+  backdrop is blue, as in Supermoon). No B-roll, text, captions, music, logo or intro; speech from the first frame.
+- Every word in Telugu letters, numbers as words (పదిహేను వేల, ఆరు లక్షల, ఈ ఐ ఎం వన్); 1.0x speed, the edit
+  trims pauses and speeds up.
+- Eight scenes, one per script line, each with an Expression and a Say line: disbelief (1), news-like (2),
+  uh-oh then calm (3), amused (4), playful (5), serious lean-in with a 1 s pause after పట్టుకుంది (6),
+  reassuring (7), question then warm CTA (8).
+- Two script changes from the fact check: line 2 జరిగింది -> మొదలైంది (the test ran 17 to 19 Dec), line 4
+  drops బొమ్మలు (coverage says poems and music, not drawings).
+- On camera: line 1, "ఇప్పుడు అసలు షాక్" and line 8; the rest plays over the animation.
 
 ## Script (creator's doc "Ramu Swift Facts - AI wedding - what really happened", 22 Dec 2026; about 150 words)
 1. AI పెళ్లి చేసుకుంది అని viral అవుతోంది. అది నిజం పెళ్లి కాదు. మరి అసలు ఏం జరిగింది?
