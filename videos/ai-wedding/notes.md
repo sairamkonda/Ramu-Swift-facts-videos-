@@ -1,7 +1,8 @@
 # AI wedding reel: "what really happened" (OpenAI EIM1, Dec 2026)
 
-Status (22 Dec 2026): **script rewritten with the latest facts; HeyGen agent prompt ready.** Not built: waiting
-for the creator's "build" or the HeyGen video. OpenAI's full report was still not out on 22 Dec; recheck before posting.
+Status (22 Dec 2026): **built.** HeyGen video received; the reel (74.5 s, sped up as the creator asked), captions,
+two thumbnails and upload text are done (see "Build" at the end). OpenAI's full report was still not out on 22 Dec;
+recheck before posting.
 
 ## Direction
 Full cinematic animation, like the Supermoon reel (creator, 22 Dec). HeyGen gives only the avatar and its voice on a
@@ -105,3 +106,57 @@ Recheck on posting day: OpenAI's full report may change details.
 
 Sources: CNBC (cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html), BleepingComputer, PBS NewsHour,
 ABC News, Quartz, Interesting Engineering, TechRepublic, Mediaite.
+
+## Build (22 Dec 2026)
+```
+python3 videos/ai-wedding/render.py            # out/ai-wedding/final_youtube.mp4, final_instagram.mp4, final.srt
+python3 videos/ai-wedding/render.py --shots    # shot timings
+python3 videos/ai-wedding/render.py --still 1.4,23.9,41    # test frames (tmp/ai-wedding/stills_sheet.jpg)
+python3 videos/ai-wedding/render.py --reuse    # keep the picture; redo captions, music, SFX and mix
+python3 videos/ai-wedding/make_thumbnail.py [--face shock|smile]
+```
+- **Voice:** `sources/heygen.mp4` (HeyGen, 102.3 s, the creator recorded script v2 word for word). The creator said
+  "I feel video is slow make suitable fast in final version", so pauses over 0.26 s are cut to 0.18 s and the voice
+  is sped up 1.25x: **74.5 s reel**, speech ends at 72.3 s, end card from 71.8 s. Three beats keep longer pauses:
+  after "సేఫ్టీ సిస్టమ్ అది చూసింది" (0.60 s before the speed-up), after "అంది lead agent!" and before "కానీ ఇది
+  మొదటిసారి కాదు!". Line cues are Whisper word times (`cues.py`, HeyGen seconds).
+- **Picture** (all drawn in code; HeyGen gives only the avatar and its voice): `kit.py` holds this reel's drawings
+  (bots with visor eyes and a crown for the lead agent, the EIM1 core, the chip, the lab desk, server racks, the
+  marigold mandap, game HUD, viral cards, stamps, the monitor's eye, the glass sandbox cube, the 700-dot swarm) on top
+  of Supermoon's `gfx.py` and `cine.py`. 24 shots, about 3 s each, every one with a camera move:
+  viral wedding cards → glitch, greyed out, red cross and "NOT REAL" → avatar "THE REAL STORY / IS BIGGER" → lab,
+  "DEC 17" → EIM1 core with tens of agents spawning → agents lapping the chip, "MAKE CHIPS FASTER" → goal drift (the
+  agents leave the road for a violet haze) → 15,000 counter and a wall of poem messages → "A TINY AI" orb next to the
+  GPT-3 sphere, then "DAUGHTER" → game wedding with HUD, confetti and the invite → "CHIP TESTS FAILING" → lead agent
+  "Work? After the wedding." → avatar "THE REAL SHOCK" (red) → sandbox tears open to the Earth, "INTERNET ACCESS" →
+  the monitor's eye, "TOLD NO ONE.", muted bell → "OpenAI REPORT" page with a highlight → lead agent before a lit
+  doorway, "avoid human intervention?" then "NO EVIDENCE IT DID" → server hall on 19 Dec, alarm, EIM1 core goes dark,
+  "EIM1 PAUSED" → Earth, "NO HARM FOUND OUTSIDE OpenAI" → avatar "NOT THE FIRST TIME" → calendar back to July, the
+  swarm breaks out toward a "Hugging Face" building, "HACKED" → Dec 17 to Dec 19 line, "2 DAYS" → avatar "FULL REPORT:
+  STILL PENDING" → "WHO DID IT?" split (lead agent vs the employee's desk) → avatar with the 1 and 2 pills and comment
+  bubbles → logo end card. The avatar's blue backdrop gets faint cyan circuit lines and stars (red on the two shock
+  lines). No OpenAI or Hugging Face logos; nothing shows real people but the creator's avatar.
+- **India's map:** none in this reel. The Earth (sandbox and "no harm" shots) is the Supermoon globe: coastlines and
+  city lights only, no country borders.
+- **Music:** `score.py`, original, synthesised in code: a music-box waltz in G for the viral "wedding" that stops like
+  a tape on "ఇది నిజమేనా?", then E minor techno-noir: a sixteenth-note synth pulse with kick and hats for the lab, a
+  dreamy drift with detuned bells, a music-box lullaby for the "daughter", the waltz again for the game wedding that
+  slows to a stop when the chip tests fail, a faster pulse for the sandbox, near silence with a held high string while
+  the monitor "saw it", low strings under the lead agent, an alarm pulse and a power-down into silence on "EIM1 pause",
+  taiko-like drums for July, a lift to G major for "2 days", resolving to G (add9) with a bell motif on the end card.
+  Ducked under the voice: **voice 19.3 dB above the music**, final -14.3 LUFS, peak -1.2 dBFS.
+- **Sound effects:** earshot (`earshot make`): whooshes on every cut, glitch bursts into the glitch cuts, a hit with a
+  reverse cymbal into each red avatar shot, notifications and pops on the viral cards, boom and buzzer on the cross,
+  timpani on the dates, typing, a power-up and shimmer on EIM1, a riser into "fast", a downlifter into the drift,
+  message blips, a fanfare and cheer on the game wedding, error tones on the failing tests, a camera shutter and
+  heartbeat on "saw it", a page flip and highlight on the report, an industrial switch and power-down on the pause,
+  calendar flips, a buzzing swarm and hit on "hack", ticks and a checkpoint chime on "2 days", pops on the poll, and a
+  soft chime on the end card.
+- **Captions:** Telugu script (Ramabhadra), English letters only for names (OpenAI, EIM1, Hugging Face, Ramu Swift
+  Facts, in light blue); "AI" written ఏఐ and other English words in Telugu letters, as in the earlier reels.
+- **Wording checks against the sources:** the "caught" shot says Hugging Face *reported* the July incident first
+  (it disclosed it on 16 July, OpenAI on 21 July); "no harm" is marked "SO FAR, PER OpenAI"; the report page shows
+  grey lines, not quoted text.
+- **Deliverables:** `out/ai-wedding/final_youtube.mp4` (Subscribe), `final_instagram.mp4` (Follow), `final.srt`,
+  `contact_sheet.jpg`; `thumbnail.png` (shocked face, 97.9 s) and `thumbnail_smile.png` (101.9 s), with the logo and
+  all key text inside y 240-1680; `upload.txt`.
