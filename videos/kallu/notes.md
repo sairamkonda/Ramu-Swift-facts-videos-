@@ -6,7 +6,9 @@ https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm. Recommended: **Script D, the 
 title, thumbnail text and pinned comment. It ends by asking viewers what మొగదాడు means. Extra facts in D: tapping
 starts at about 25-30 years (FAO EcoCrop, ICAR); the cut must be renewed daily or it heals and the flow drops (LRRD);
 fresh kallu "tastes like Limca" (Telugu Wikipedia). Left out on purpose: "an untapped palm dies" (disputed by a palm
-scientist, The Federal). Waiting for the creator's pick and village words. Don't build until "build".
+scientist, The Federal). HeyGen agent prompt for Script D is in the same doc (11 scenes, Telugu letters, an expression per scene, plain dark
+navy background; only scenes 1 and 11 need the avatar on camera). Waiting for the HeyGen video. Don't build until
+"build" or the HeyGen video arrives.
 
 ## The creator's ask (23 Dec)
 "Explain complete about it in Telugu": what kallu is, how it is prepared, what types there are. Connect to the
