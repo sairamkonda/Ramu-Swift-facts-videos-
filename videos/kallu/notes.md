@@ -50,8 +50,28 @@ Jagtial and Karimnagar curbs). This one is the full kallu explainer, so Nipah ge
 | కొబ్బరి కల్లు | Coconut | Kerala, Konaseema, coastal; not a Telangana staple |
 | నీరా | Any of these, unfermented | Sweet, no alcohol; Telangana's Neera Café on Necklace Road |
 
-Local names for kinds of palmyra toddy (one Telugu source): "poddathadu, parpudthadu, pandudthadu, mogadthadu".
-Probably పండు తాడు (female, fruit-bearing) and మొగ తాడు (male); the others are unexplained (ask the creator).
+### Seasonal names of thati kallu (searched 23 Dec)
+Pages could not be opened from this network (only search summaries with quoted lines), so check before posting.
+- **పొద్దాడు / పోద్దాడు / పొద్దాటి కల్లు:** male palmyra; February-March (Disha, Nalgonda: January-March). The big
+  flow, over 20 litres a tree in season; groves fill with people. Why it has this name: not found.
+- **పరుపు తాడు / పరుపుదాడు / పర్పుడు కల్లు:** female palmyra; April-June. Folk belief that it eases body aches and is
+  cooling (not proven; keep it out of the script).
+- **పండు తాడు / పండుదాల్ల కల్లు:** tapped after the fruits ripen ("old palm", per Namasthe Telangana); June-December;
+  must be tapped three days before it flows.
+- **మొగదాడు (mogadthadu):** fourth name in the Patharlapahad (Suryapet) Wikipedia list; no meaning found. The only other
+  meaning found is a cattle nose rope (ముక్కుతాడు), probably unrelated. Ask the creator.
+- My earlier guess (పండు = female, మొగ = male) was wrong: the sources make పొద్దాడు the male, పరుపు the female.
+- Other names: నీరా (Telugu Wikipedia: fresh kallu "tastes like Limca", no kick); తీపి / పుల్ల / చప్ప కల్లు (BigTV);
+  చెట్టు కల్లు versus కల్తీ కల్లు (Andhra Jyothy 2025: no palm or date trees within 50 km of Hyderabad; alleged 90 %
+  of the city's kallu is chemical).
+- Sources: Namasthe Telangana "ఔషధ పానీయం" (about 10 years old)
+  https://m.ntnews.com/article/%E0%B0%94%E0%B0%B7%E0%B0%A7-%E0%B0%AA%E0%B0%BE%E0%B0%A8%E0%B1%80%E0%B0%AF%E0%B0%82/699284 ;
+  Disha https://www.dishadaily.com/telangana/nalgonda/the-rising-tide-524846 ;
+  Patharlapahad https://en.wikipedia.org/wiki/Patharlapahad ;
+  BigTV https://www.bigtvlive.com/telangana/nipah-virus-tension-in-telangana-difference-between-neera-and-kallu.html ;
+  Andhra Jyothy https://www.andhrajyothy.com/2025/telangana/hyderabad-spurious-toddy-90-percent-fake-kallu-no-palm-trees-dangerous-chemicals-in-liquor-public-health-risk-ksv-1424289.html
+- Nipah update: curbs in Karimnagar, Metpally and Raikal lifted; collectors told not to impose new ones
+  (V6 Velugu https://www.v6velugu.com/telangana-lifts-toddy-tapping-curbs-in-karimnagar-metpally-and-raikal-amid-nipah-scare-).
 
 ## Telangana connection
 - **Gouds and geetha karmikulu.** Excise records (2025, via South First): about 77.78 lakh palm and date trees,
