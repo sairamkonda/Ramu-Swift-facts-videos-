@@ -1,8 +1,12 @@
 # Kallu (toddy) explainer: research notes
 
-Status (23 Dec 2026): **three script versions (A, B, C) drafted** in the shared doc
-https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm (one per hook, with a fact-check table). Waiting for the creator to
-pick one and give their village words. Don't build until the creator says "build" (or sends the HeyGen video).
+Status (23 Dec 2026): **four script versions drafted** in the shared doc
+https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm. Recommended: **Script D, the kallu calendar** (పొద్దాడు Feb-Mar,
+పరుపు Apr-Jun, పండు తాడు Jun-Dec, ఈత in winter), 226 words, about 78 s, with hook options, on-screen ideas per line,
+title, thumbnail text and pinned comment. It ends by asking viewers what మొగదాడు means. Extra facts in D: tapping
+starts at about 25-30 years (FAO EcoCrop, ICAR); the cut must be renewed daily or it heals and the flow drops (LRRD);
+fresh kallu "tastes like Limca" (Telugu Wikipedia). Left out on purpose: "an untapped palm dies" (disputed by a palm
+scientist, The Federal). Waiting for the creator's pick and village words. Don't build until "build".
 
 ## The creator's ask (23 Dec)
 "Explain complete about it in Telugu": what kallu is, how it is prepared, what types there are. Connect to the
