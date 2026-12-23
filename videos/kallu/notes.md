@@ -2,7 +2,7 @@
 
 Status (23 Dec 2026): **four script versions drafted** in the shared doc
 https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm. Recommended: **Script D, the kallu calendar** (పొద్దాడు Feb-Mar,
-పరుపు Apr-Jun, పండు తాడు Jun-Dec, ఈత in winter), 205 words, about 71 s (the creator dropped the safety line, old line 10), with hook options, on-screen ideas per line,
+పరుపు Apr-Jun, పండు తాడు Jun-Dec, ఈత in winter), tightened on 23 Dec to 186 words, about 64 s, ten short lines (the creator dropped the safety line), with hook options, on-screen ideas per line,
 title, thumbnail text and pinned comment. It ends by asking viewers what మొగదాడు means. Extra facts in D: tapping
 starts at about 25-30 years (FAO EcoCrop, ICAR); the cut must be renewed daily or it heals and the flow drops (LRRD);
 fresh kallu "tastes like Limca" (Telugu Wikipedia). Left out on purpose: "an untapped palm dies" (disputed by a palm
