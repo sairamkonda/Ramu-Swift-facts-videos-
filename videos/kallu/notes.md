@@ -1,7 +1,8 @@
 # Kallu (toddy) explainer: research notes
 
-Status (23 Dec 2026): **research done, questions sent to the creator.** No script yet; don't build until the creator
-says "build" (or sends the HeyGen video for an approved script).
+Status (23 Dec 2026): **three script versions (A, B, C) drafted** in the shared doc
+https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm (one per hook, with a fact-check table). Waiting for the creator to
+pick one and give their village words. Don't build until the creator says "build" (or sends the HeyGen video).
 
 ## The creator's ask (23 Dec)
 "Explain complete about it in Telugu": what kallu is, how it is prepared, what types there are. Connect to the
