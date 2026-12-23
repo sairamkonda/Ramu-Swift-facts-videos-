@@ -3,7 +3,7 @@
 Status (23 Dec 2026): **four script versions drafted** in the shared doc
 https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm. Recommended: **Script D, the kallu calendar** (పొద్దాడు Feb-Mar,
 పరుపు Apr-Jun, పండు తాడు Jun-Dec, ఈత in winter), tightened on 23 Dec to 186 words, about 64 s, ten short lines (the creator dropped the safety line), with hook options, on-screen ideas per line,
-title, thumbnail text and pinned comment. It ends by asking viewers which village they watch from and whether its famous kallu is thati or eetha (the creator dropped the మొగదాడు question). Extra facts in D: tapping
+title, thumbnail text and pinned comment. Close (creator's wording): మీకు ఏ కల్లు ఇష్టం? Comment చేయండి! మీ కల్లు lover దోస్తుకు ఈ video share చేసి, మన Ramu Swift Facts ని subscribe చేయండి! (179 words, about 62 s.) Extra facts in D: tapping
 starts at about 25-30 years (FAO EcoCrop, ICAR); the cut must be renewed daily or it heals and the flow drops (LRRD);
 fresh kallu "tastes like Limca" (Telugu Wikipedia). Left out on purpose: "an untapped palm dies" (disputed by a palm
 scientist, The Federal). HeyGen agent prompt for Script D is in the same doc (10 scenes, Telugu letters, an expression per scene, plain dark
