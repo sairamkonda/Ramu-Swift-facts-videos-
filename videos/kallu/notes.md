@@ -1,6 +1,6 @@
 # Kallu (toddy) explainer: research notes
 
-Status (23 Dec 2026): **four script versions drafted** in the shared doc
+Status (24 Dec 2026): **built** from the creator's HeyGen video (see Build below). Script in the shared doc
 https://claude.ai/artifact/JcDPECSxFpmc4wUJoQ3tdm. Recommended: **Script D, the kallu calendar** (పొద్దాడు Feb-Mar,
 పరుపు Apr-Jun, పండు తాడు Jun-Dec, ఈత in winter), tightened on 23 Dec to 186 words, about 64 s, ten short lines (the creator dropped the safety line), with hook options, on-screen ideas per line,
 title, thumbnail text and pinned comment. Close (creator's wording): మీకు ఏ కల్లు ఇష్టం? Comment చేయండి! ఏమైనా కల్లు type miss అయిందా? Comment! మీ కల్లు lover దోస్తుకు ఈ video share చేసి, మన Ramu Swift Facts ని subscribe చేయండి! Hook (creator's wording): మీరు అసలైన కల్లు lover ఐతే, ఈ మూడు పేర్లు తెలిసే ఉండాలి: పొద్దాడు, పరుపు, పండు తాడు! తెలవదా? ఒక్క నిమిషంలో తెలుసుకుందాం! Last లో ఒక interesting fact కూడా ఉంది! To pay that off, the 25-year fact moved to line 9 ("ఇగ last లో, promise చేసిన interesting fact!") and the daily-cut line moved up to line 8. (198 words, about 69 s with the longer close.) Scripts A-C removed from the doc on the creator's request. Extra facts in D: tapping
@@ -145,3 +145,63 @@ Hook options offered:
 - Nipah curbs eased (Telangana Today, 15 Dec 2026): https://telanganatoday.com/nipah-alert-telangana-lifts-toddy-tapping-curbs-in-jagtial-karimnagar
 - Nipah advisory on raw toddy (Hyderabad Mail): https://hyderabadmail.com/telangana-nipah-guidelines-raw-toddy-bat-bitten-fruits/
 - Toddy seasons in Hyderabad (Hans India): https://www.thehansindia.com/news/cities/hyderabad/15th-of-25-lakh-toddy-consumers-in-hyd-are-women-990752
+
+## Build (24 Dec 2026)
+```
+python3 videos/kallu/render.py            # out/kallu/final_youtube.mp4, final_instagram.mp4, final.srt, contact_sheet.jpg
+python3 videos/kallu/render.py --shots    # shot timings
+python3 videos/kallu/render.py --still 1,13.5,29    # test frames (tmp/kallu/stills_sheet.jpg)
+python3 videos/kallu/render.py --reuse    # keep the picture; redo captions, music, SFX and mix
+python3 videos/kallu/make_thumbnail.py [--face wow|smile]
+```
+- **Voice:** `sources/heygen.mp4` (HeyGen, 85.8 s, 612x1088 portrait stored rotated). The creator asked for none of
+  HeyGen's animations: only its voice is used, and the avatar for the two on-camera lines (1 and 10). HeyGen burned
+  name pills, "..." and a small logo into the avatar's lower band (y 0.72-0.92 of the frame); the avatar is pushed in
+  1.35x about the face so that band falls below y 1640, and an opaque dark-earth panel with faint palms covers
+  y 1622 to the bottom. Checked frame by frame at the pill times: nothing of HeyGen's graphics shows.
+- **Speed:** as the creator asked for the AI wedding reel, pauses over 0.26 s are cut to 0.18 s (0.28-0.30 s kept at
+  three line changes) and the voice is sped up 1.2x: **71.4 s reel**, speech ends at 69.2 s, end card from 69.0 s.
+- **What HeyGen actually said** (Whisper large-v3, `transcript_heygen.json`; the first 4.5 s, a misheard
+  "తేలికగా" and the close were re-run): Script D word for word, except the hook says "పరుపు తాడు" (not "పరుపు") and
+  the close runs "మీకు ఏ కల్లు ఇష్టం? ఏమైనా కల్లు టైప్ మిస్ అయిందా? కామెంట్ చేయండి! మీ కల్లు లవర్ దోస్తుకు..."
+  (one "కామెంట్ చేయండి" instead of two). Captions and the close's graphics follow the voice. Cues in `cues.py`
+  (Whisper word starts + 0.12 s, HeyGen seconds).
+- **Picture** (all drawn in code): `kit.py` holds the palmyra (fan leaves, male flower spikes, female fruit), the date
+  palm, the tapper with his మోకు, the flower stalk that gets sliced and heals, the pot (x-ray sap level), yeast,
+  bubbles, the alcohol meter, the kallu calendar wheel, ముంజలు, skies (dawn, day, gold, dusk, night, winter, rain),
+  Telugu titles with a dark backing. 23 shots, every one with a camera move: dawn grove with the tapper climbing,
+  "అసలైన కల్లు లవర్?" → avatar with our own name cards (పొద్దాడు, పరుపు, పండు తాడు), "తెలవదా?", a 1-minute ring
+  and a locked "?" FACT card → tilt from the trunk (crossed) to the flower stalk (ticked) → the climb in silhouette,
+  "మోకు", "రోజుకు 2 సార్లు" → the knife slices the stalk tip, drops, the pot swings in → drops fill the pot, "నీరా",
+  meter at 0 %, a soda glass "Limca లెక్క!" (no brand on the glass) → clock, yeast drifting into the pot, foam, meter
+  to 4-6 %, beer mug → the calendar wheel spins in and turns to ఫిబ్రవరి-మార్చి → male palm, "మొగ చెట్టు",
+  "పెద్ద సీజన్", 20+ లీటర్లు → female palm "పరుపు తాడు" → ముంజలు → ripe fruit "పండు తాడు" → three days and
+  nights of cuts, then one drop → winter mist, ఈత palm with its pot → night V-cut, moon to dawn → ఈత × తాటి bars
+  (తీపి, మత్తు) → the cut heals and the drops stop, "కల్లు తగ్గుతది" → rain and lightning on the climber → fireworks
+  and diyas, a month of ticks, "సెలవు లేదు!" → the FACT card unlocks → seedling to tall palm, 0 to 25 years,
+  "పాతికేళ్లు!" → a person beside the village palm, "మీకంటే పెద్దదే!" → avatar with kallu chips, "ఏ కల్లు మిస్
+  అయింది?", comment bubbles, share, bell → logo end card. The avatar's blue backdrop gets warm amber light, faint
+  palms and fireflies. Corner badge on every frame.
+- **India's map:** none in this reel.
+- **Music:** `score.py`, original, synthesised in code, Telangana-folk flavour at 100 BPM in D: a bansuri-like flute
+  call over a tanpura drone at dawn, dappu hits on the three names, a roll into "ఒక్క నిమిషం", a riser and bells on
+  "interesting fact", a light 3-3-2 dappu groove with the flute tune for the climb, bubbly plucks for neera and
+  yeast, a hit on "beer", the full groove with fills on each season, a drone with bells for the winter night, a harder
+  groove for rain and festival, heartbeats and a riser into "పాతికేళ్లు", and the groove resolving to D with the flute
+  call and a bell on the end card. Ducked under the voice: **voice 19.4 dB above the music**, final -14.3 LUFS, peak
+  -1.2 dBFS.
+- **Sound effects:** earshot (`earshot make`): a whoosh on every cut (heavier on whip pans), a shine on flash cuts, wings
+  at dawn, a hit and pop on "కల్లు లవర్", pops on the name cards, a buzzer on "తెలవదా", stopwatch, chain and sparkle
+  for the locked fact, a buzzer on the trunk and a shimmer on the stalk, rope creaks on the climb, a knife slice and
+  drips, a soda can and glasses for Limca, a mechanical clock, straw bubbles and a simmer for fermentation, a bottle
+  clink on "beer", timpani and a page on the calendar, glass ticks on the litre counter, sparkles on munjalu, three
+  knife cuts and a plop for the first drop, an owl on the winter night, rain on leaves and thunder, party poppers and
+  sparkles for the festival, a key and chest-open on the fact, a clock and a boom on పాతికేళ్లు, pops on the comment
+  bubbles, and a soft chime on the end card.
+- **Captions:** Telugu script (Ramabhadra), English letters only for names (Limca, Ramu Swift Facts, in light blue);
+  ఈస్ట్, బీర్, లవర్, లాస్ట్, ఇంట్రెస్టింగ్ ఫ్యాక్ట్, కామెంట్, షేర్, సబ్స్క్రైబ్ in Telugu letters.
+- **Deliverables:** `out/kallu/final_youtube.mp4` (Subscribe), `final_instagram.mp4` (Follow), `final.srt`,
+  `contact_sheet.jpg`; `thumbnail.png` (wow face, 0.05 s) and `thumbnail_smile.png` (78.47 s) with the doc's text
+  "కల్లుకు కూడా క్యాలెండర్!", the three names and the logo inside y 240-1680; `upload.txt` (one optional Nipah
+  line in the description).
+
