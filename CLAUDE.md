@@ -24,9 +24,10 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
 - **Every script has a mid-video follow line in Telugu** (the creator asked for this from the kallu reel onward).
   - Place it where interest peaks: right after the hook pays off, or just before the biggest reveal. Never inside the
     opening hook (first ~3 s), and not next to the closing CTA.
-  - The standard line (agreed 25 Dec 2026; crisp, no word used twice, about 3 s):
-    "ఇలాంటి useful information కోసం follow అవ్వండి, ఎప్పుడూ best ఇస్తానని promise!"
-    (HeyGen Say line: "ఇలాంటి యూస్ఫుల్ ఇన్ఫర్మేషన్ కోసం ఫాలో అవ్వండి, ఎప్పుడూ బెస్ట్ ఇస్తానని ప్రామిస్!")
+  - The standard line, in the creator's own words (agreed 25 Dec 2026; crisp, no word used twice, about 4 s):
+    "ఇలాంటి useful information ఇస్తానని promise చేస్తున్నా. సో మీకు best knowledge కావాలంటే follow అవ్వండి!"
+    (HeyGen Say line: "ఇలాంటి యూస్ఫుల్ ఇన్ఫర్మేషన్ ఇస్తానని ప్రామిస్ చేస్తున్నా. సో మీకు బెస్ట్ నాలెడ్జ్ కావాలంటే
+    ఫాలో అవ్వండి!")
   - One action word only: **follow**. Saying "follow or subscribe" confused the HeyGen script, and one recording
     serves both platforms. Use follow in the closing CTA too, so a script never says both. The platform-specific word
     lives on screen: the Follow pill on Instagram, Subscribe on the YouTube version.
