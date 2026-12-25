@@ -21,6 +21,16 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   recordings, and skip shots that can't be blurred cleanly.
 - **Keep claims honest:** say "my experience" for personal results, never promise money or "free Premium", and
   never show or mention piracy sites.
+- **Every script has a mid-video follow line in Telugu** (the creator asked for this from the kallu reel onward).
+  - Place it where interest peaks: right after the hook pays off, or just before the biggest reveal. Never inside the
+    opening hook (first ~3 s), and not next to the closing CTA.
+  - Keep it short (about 3-4 s spoken) and in the creator's slang. Fit the wording to the topic so it doesn't sound
+    pasted in. Default:
+    "ఇలాంటి useful information కోసం follow అవ్వండి, మీకు ఎప్పుడూ best knowledge ఇవ్వడానికి try చేస్తూనే ఉంటా!"
+    (HeyGen Say line: "ఇలాంటి యూస్ఫుల్ ఇన్ఫర్మేషన్ కోసం ఫాలో అవ్వండి, మీకు ఎప్పుడూ బెస్ట్ నాలెడ్జ్ ఇవ్వడానికి
+    ట్రై చేస్తూనే ఉంటా!")
+  - Put it in the script and the HeyGen prompt, so it gets recorded. In the edit, keep the picture moving and pop a
+    small Follow pill with the logo (Subscribe on the YouTube version) while it is spoken, with a soft pop SFX.
 - **India's map is always India's official boundary**, including PoK and Aksai Chin (CoK). Never cut them off.
   The Nipah reel showed India without them; the creator called it a big blunder. Use Natural Earth's India point-of-view
   file (`ne_10m_admin_0_countries_ind`, public domain), never the default de facto borders, and check every map frame
