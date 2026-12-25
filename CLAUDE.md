@@ -24,10 +24,13 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
 - **Every script has a mid-video follow line in Telugu** (the creator asked for this from the kallu reel onward).
   - Place it where interest peaks: right after the hook pays off, or just before the biggest reveal. Never inside the
     opening hook (first ~3 s), and not next to the closing CTA.
-  - The standard line, in the creator's words (25 Dec 2026), tightened so no word is used twice (about 3.5 s):
-    "ఇలాంటి useful information రోజూ కావాలంటే follow అవ్వండి, ప్రతీసారి పక్కా knowledge ఇస్తా!"
-    (HeyGen Say line: "ఇలాంటి యూస్ఫుల్ ఇన్ఫర్మేషన్ రోజూ కావాలంటే ఫాలో అవ్వండి, ప్రతీసారి పక్కా నాలెడ్జ్ ఇస్తా!";
-    expression: lean in on "రోజూ", a confident nod and smile on "పక్కా నాలెడ్జ్ ఇస్తా".)
+  - The standard line, in the creator's words (25 Dec 2026), tightened (about 4.5 s). "ప్రతిసారి" repeats on
+    purpose, as a slogan beat; no other word repeats:
+    "ఇలాంటి useful information రోజూ miss కాకూడదంటే follow అవ్వండి. ప్రతిసారి పక్కా knowledge, ప్రతిసారి కొత్త
+    ముచ్చట, confirm!"
+    (HeyGen Say line: "ఇలాంటి యూస్ఫుల్ ఇన్ఫర్మేషన్ రోజూ మిస్ కాకూడదంటే ఫాలో అవ్వండి. ప్రతిసారి పక్కా నాలెడ్జ్,
+    ప్రతిసారి కొత్త ముచ్చట, కన్ఫర్మ్!"; expression: one finger, then two on each "ప్రతిసారి", a confident nod and
+    smile on "కన్ఫర్మ్".)
   - "రోజూ" promises daily videos: keep it only while the channel posts every day; otherwise say "ఎప్పుడూ".
   - One action word only: **follow**. Saying "follow or subscribe" confused the HeyGen script, and one recording
     serves both platforms. Use follow in the closing CTA too, so a script never says both. The platform-specific word
