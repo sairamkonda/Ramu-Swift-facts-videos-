@@ -37,7 +37,7 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
     lives on screen: the Follow pill on Instagram, Subscribe on the YouTube version.
   - Put it in the script and the HeyGen prompt, so it gets recorded. In the edit, keep the picture moving and pop a
     small Follow pill with the logo (Subscribe on the YouTube version) while it is spoken, with a soft pop SFX.
-    Captions spell it in Telugu letters (ఫాలో, ప్రామిస్), like every caption.
+    Captions spell it in Telugu letters (యూస్ఫుల్ ఇన్ఫర్మేషన్, ఫాలో, నాలెడ్జ్, కన్ఫర్మ్), like every caption.
 - **India's map is always India's official boundary**, including PoK and Aksai Chin (CoK). Never cut them off.
   The Nipah reel showed India without them; the creator called it a big blunder. Use Natural Earth's India point-of-view
   file (`ne_10m_admin_0_countries_ind`, public domain), never the default de facto borders, and check every map frame
