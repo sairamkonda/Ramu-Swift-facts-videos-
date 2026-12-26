@@ -51,6 +51,15 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
 - Deliverables per video: final MP4, `.srt`, thumbnail (two face options, key text inside the 3:4 safe area), and
   `upload.txt` (Instagram caption, YouTube title, description and tags, in Telugu script with a Tenglish backup).
 - Large source media comes as Google Drive links. Keep it out of git (`videos/*/sources/` is ignored).
+- **Plan every video to travel** (working theory, 26 Dec 2026: of 11 reels, Instagram pushed only nipah-toddy and
+  kallu, the only two about Telangana's own culture; confirm against the creator's Insights when they send them):
+  - Prefer Telangana/Telugu identity topics (food, drink, festivals, village life, local news), or give a general
+    topic a clearly local angle.
+  - Ride live local interest, and follow up within days on the same topic, so the new reel reaches the audience the
+    last one warmed up (Nipah, then kallu types).
+  - Build a reason to send it into the script: name who to send it to, a family-safety use, or local pride.
+  - Ask one easy opinion question anyone can answer in a word ("తాటిదా ఈతదా?").
+  - Challenge the viewer in the first 2 s, and promise a payoff at the end to hold watch time.
 
 ## Layout
 See `README.md`. One folder per video under `videos/<name>/` with `edl.json`, `notes.md`, `upload.txt` and
