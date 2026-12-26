@@ -64,7 +64,9 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
     1-1.5K. YouTube runs on broad interest and search, not friends sharing. Best bets for both platforms: a big-interest
     core (money, space, health, tech) with a local angle. Write the YouTube title with words people actually type
     (Gold, 22K, Supermoon, a date, Kallu, Toddy) and the Instagram caption with a reason to send it. Treat alcohol
-    topics as Instagram-first: YouTube may age-restrict or limit them.
+    topics as Instagram-first: YouTube's Restricted Mode filters alcohol discussion, and an age-restricted video is
+    hidden from under-18 and signed-out viewers. When a topic touches alcohol, frame it as safety, science or history,
+    and don't show drinking (glasses, cheers, pouring); a non-alcoholic angle (నీరా) avoids the issue.
 
 ## Layout
 See `README.md`. One folder per video under `videos/<name>/` with `edl.json`, `notes.md`, `upload.txt` and
