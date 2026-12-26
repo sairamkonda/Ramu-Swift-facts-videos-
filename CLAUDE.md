@@ -60,6 +60,11 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   - Build a reason to send it into the script: name who to send it to, a family-safety use, or local pride.
   - Ask one easy opinion question anyone can answer in a word ("తాటిదా ఈతదా?").
   - Challenge the viewer in the first 2 s, and promise a payoff at the end to hold watch time.
+  - YouTube is the opposite case: there the gold and space Shorts did best (about 4K-12K views) and kallu stayed near
+    1-1.5K. YouTube runs on broad interest and search, not friends sharing. Best bets for both platforms: a big-interest
+    core (money, space, health, tech) with a local angle. Write the YouTube title with words people actually type
+    (Gold, 22K, Supermoon, a date, Kallu, Toddy) and the Instagram caption with a reason to send it. Treat alcohol
+    topics as Instagram-first: YouTube may age-restrict or limit them.
 
 ## Layout
 See `README.md`. One folder per video under `videos/<name>/` with `edl.json`, `notes.md`, `upload.txt` and
