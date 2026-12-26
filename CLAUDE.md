@@ -45,7 +45,8 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
 
 ## Workflow the creator expects
 - Plan and chat first. **Don't build until the creator says "build"**, or sends the final assets for an approved script.
-- The script is written with the creator in their slang; the final version goes in a shared doc.
+- The script is written with the creator in their slang; the final version goes in a shared doc. Every time a script
+  is written or changed, also paste the full script in chat (the creator asked for this, 26 Dec 2026).
 - The HeyGen avatar is used only for on-camera lines; screen recordings carry the rest. When only a few lines are on
   camera, suggest recording their own voice to save HeyGen credits.
 - Deliverables per video: final MP4, `.srt`, thumbnail (two face options, key text inside the 3:4 safe area), and
