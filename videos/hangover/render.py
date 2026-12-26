@@ -48,6 +48,7 @@ OUT = REPO / "out" / "hangover"
 TMP = REPO / "tmp" / "hangover"
 PART1, PART2 = SRC / "heygen.mp4", SRC / "heygen_end.mp4"
 JOIN_AT = 108.30   # cut in heygen.mp4: the pause after "...ఉండొచ్చు." (its take stops mid line 10)
+P2_GAIN_DB = -1.6  # the second take is 1.6 LU louder (-24.5 vs -26.1 LUFS for the speech either side of the join)
 AVATAR = TMP / "avatar_edit.mov"
 SFX_DIR = TMP / "sfx"
 BRAND = REPO / "brand"
@@ -73,17 +74,21 @@ def join_parts():
     out, stamp = TMP / "heygen_joined.mov", TMP / "heygen_joined.json"
     sil = br.detect_silences(PART2, "-38dB", 0.18)
     p2_in = max(0.0, (sil[0][1] if sil and sil[0][0] < 0.05 else 0.0) - 0.20)
-    want = json.dumps(dict(join=JOIN_AT, p2_in=round(p2_in, 3), p2=PART2.stat().st_size))
+    want = json.dumps(dict(join=JOIN_AT, p2_in=round(p2_in, 3), p2=PART2.stat().st_size, gain=P2_GAIN_DB))
     if out.exists() and stamp.exists() and stamp.read_text() == want:
         return out
-    w, hh = (int(v) for v in subprocess.run(
-        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
-         str(PART1)], capture_output=True, text=True, check=True).stdout.strip().split(","))
+    probe = json.loads(subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data",
+         "-of", "json", str(PART1)], capture_output=True, text=True, check=True).stdout)["streams"][0]
+    w, hh = probe["width"], probe["height"]
+    if any(abs(sd.get("rotation", 0)) == 90 for sd in probe.get("side_data_list", [])):
+        w, hh = hh, w                    # HeyGen stores portrait as rotated landscape; ffmpeg decodes it upright
     gr = (f"[0:v]trim=0:{JOIN_AT},setpts=PTS-STARTPTS,fps=25,format=yuv420p[v0];"
           f"[0:a]atrim=0:{JOIN_AT},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=mono[a0];"
           f"[1:v]trim=start={p2_in:.3f},setpts=PTS-STARTPTS,fps=25,scale={w}:{hh}:flags=lanczos,setsar=1,"
           f"format=yuv420p[v1];"
-          f"[1:a]atrim=start={p2_in:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=mono[a1];"
+          f"[1:a]atrim=start={p2_in:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=mono,"
+          f"volume={P2_GAIN_DB}dB[a1];"
           f"[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
     run(["ffmpeg", "-y", "-v", "error", "-i", PART1, "-i", PART2, "-filter_complex", gr, "-map", "[v]", "-map", "[a]",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "pcm_s16le", out])
@@ -426,6 +431,7 @@ def avatar_shot(c, name, av, t, t0, t1):
     elif name == "avatar_close":
         draw_avatar(c, av, 1.02 + 0.05 * u)
         out1 = T.mee_intlo - B
+        popb(c, h.chip("అసలైన విరుగుడు?", 58, GOLD), 540, 900, t, T.l11 - B + 0.15, 0.35, T.takkuva - B)
         if t < out1:
             popb(c, h.chip("తక్కువ తాగడం", 50, CYAN), 540, 1060, t, T.takkuva - B, 0.35, out1)
             if t >= T.tagakapovadam - B:
@@ -433,8 +439,10 @@ def avatar_shot(c, name, av, t, t0, t1):
                 popb(c, h.icon("check-mark-button", 100), 890, 1100, t, T.tagakapovadam - B + 0.1, 0.3, out1)
         out2 = T.december - B
         if out1 <= t < out2:
-            popb(c, h.icon("lemon", 140), 300, 1050, t, out1, 0.35, out2)
-            popb(c, h.chip("నిమ్మరసమా?", 46, GOLD), 300, 1180, t, out1 + 0.05, 0.35, out2)
+            popb(c, h.chip("మీ ఇంటి చిట్కా?", 54, WHITE), 540, 900, t, out1, 0.35, out2)
+            popb(c, h.icon("red-question-mark", 90), 830, 860, t, out1 + 0.1, 0.3, out2, rot=0.15)
+            popb(c, h.icon("lemon", 140), 300, 1050, t, T.nimmarasama - B, 0.35, out2)
+            popb(c, h.chip("నిమ్మరసమా?", 46, GOLD), 300, 1180, t, T.nimmarasama - B + 0.05, 0.35, out2)
             popb(c, h.icon("glass-of-milk", 140), 780, 1050, t, T.majjiga - B, 0.35, out2)
             popb(c, h.chip("మజ్జిగా?", 46, CYAN), 780, 1180, t, T.majjiga - B + 0.05, 0.35, out2)
             if t >= T.comment - B:
@@ -854,31 +862,31 @@ def sh_breath(c, t, t0, t1):
     fine = T.fine - B
     if t < fine:
         ride = ease(u_of(t, t0, t0 + 0.6))
-        blit(c, h.icon("motorcycle", 300), lerp(-200, 300, ride), 1060, 1.0, 1.0)
-        popb(c, h.icon("key", 110), 300, 880, t, t0 + 0.05, 0.35, rot=0.3 * math.sin(t * 6))
+        blit(c, h.icon("motorcycle", 320), lerp(-200, 300, ride), 1220, 1.0, 1.0)
+        popb(c, h.icon("key", 120), 300, 1020, t, t0 + 0.05, 0.35, rot=0.3 * math.sin(t * 6))
         if t >= T.breath_test - B:
             st = g.pop(t, T.breath_test - B, 0.4)
-            val = 45 * ease(u_of(t, T.breath_test - B + 0.2, T.breath_test - B + 1.0))
+            val = 45 * ease(u_of(t, T.breath_test - B + 0.1, T.breath_test - B + 0.6))
             red = clamp((val - 30) / 6)
-            h.breath_tester(c, 760, 720, 520 * st[0], f"{int(val)}", red, t, st[1])
+            h.breath_tester(c, 760, 850, 560 * st[0], f"{int(val)}", red, t, st[1])
             if red > 0:
-                popb(c, h.chip("లిమిట్ 30 దాటింది", 42, RED), 760, 1100, t, T.breath_test - B + 0.9, 0.35)
+                popb(c, h.chip("లిమిట్ 30 దాటింది", 46, RED), 760, 1250, t, T.breath_test - B + 0.5, 0.3)
         if t >= T.dorukutaru - B:
-            popb(c, h.icon("man-police-officer", 200), 260, 560, t, T.dorukutaru - B, 0.35)
+            popb(c, h.icon("man-police-officer", 220), 280, 700, t, T.dorukutaru - B, 0.35)
         return
     shake(c, t, fine + 0.02, 16)
     st = g.pop(t, fine, 0.4)
-    cn.add_blit(c, cn.halo(380, RED), 540, 700, 1.0, 0.5)
+    cn.add_blit(c, cn.halo(400, RED), 540, 830, 1.0, 0.5)
     h.set_c(c, (24, 6, 10), 0.88 * st[1])
-    h.rr(c, 140, 560, 800, 280, 50)
+    h.rr(c, 140, 660, 800, 340, 50)
     c.fill()
-    counter(c, "₹10,000", 540, 690, 150, GOLD, st[1], st[0])
-    blit(c, h.te_title("ఫైన్", 64, WHITE, None), 540, 800, st[0], st[1])
-    popb(c, h.icon("money-with-wings", 150), 860, 520, t, fine + 0.15, 0.35)
+    counter(c, "₹10,000", 540, 800, 150, GOLD, st[1], st[0])
+    blit(c, h.te_title("ఫైన్", 76, WHITE, None), 540, 935, st[0], st[1])
+    popb(c, h.icon("money-with-wings", 160), 870, 640, t, fine + 0.15, 0.35)
     if t >= T.jail - B:
-        popb(c, h.icon("man-police-officer", 170), 260, 1080, t, T.jail - B, 0.35)
-        popb(c, h.chip("+ జైలు కూడా", 60, RED), 620, 1080, t, T.jail - B + 0.05, 0.35)
-    popb(c, h.chip("బండి తీయకండి, క్యాబ్ బుక్ చేసుకోండి", 38, LIME), 540, 1250, t, fine + 0.8, 0.35)
+        popb(c, h.icon("man-police-officer", 180), 250, 1140, t, T.jail - B, 0.35)
+        popb(c, h.chip("+ జైలు కూడా", 64, RED), 620, 1140, t, T.jail - B + 0.05, 0.35)
+    popb(c, h.chip("బండి తీయకండి, క్యాబ్ బుక్ చేసుకోండి", 42, LIME), 540, 1310, t, fine + 0.8, 0.35)
 
 
 SCENES = {n[3:]: f for n, f in list(globals().items()) if n.startswith("sh_")}
@@ -1389,7 +1397,7 @@ def mix_final(picture, t0, t1, ass, mix, gain, final, platform):
         cur = f"c{j}"
     vfc += (f"[1:v]scale={W}:{H},format=rgba,fade=in:st={max(0, ec):.3f}:d=0.4:alpha=1[ec];"
             f"[{cur}][ec]overlay=0:0:shortest=1[v1];[v1]{sub}[v]")
-    afc = f"[2:a]volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled[a]"
+    afc = f"[2:a]volume={gain:.2f}dB,alimiter=limit=0.76:attack=3:release=60:level=disabled[a]"
     run(["ffmpeg", "-y", "-v", "error", *inputs,
          "-filter_complex", vfc + ";" + afc, "-map", "[v]", "-map", "[a]", "-t", f"{t1 - t0:.3f}",
          "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",

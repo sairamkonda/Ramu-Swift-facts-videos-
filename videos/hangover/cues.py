@@ -26,16 +26,17 @@ CUES_SRC = dict(
     l9=87.29, paracetamol=88.08, jagratta=89.69, alcohol9=90.50, liver9=91.57, mayo=92.75, doctor=94.12,
     # line 10: the last point
     l10=95.30, liver10=96.51, gantaku=97.02, coffee=99.87, snanam=101.08, dinchavu=101.74, time=102.60,
-    anduke10=103.99, poddunna=106.10, bandi10=108.44, breath_test=109.27, dorukutaru=109.70, fine=110.30,
-    jail=111.00,
+    anduke10=103.99, poddunna=106.10, bandi10=108.52, breath_test=109.33, dorukutaru=110.13, fine=110.86,
+    jail=112.29,
     # line 11 (on camera): the close
-    l11=112.00, takkuva=113.00, tagakapovadam=114.00, mee_intlo=115.50, majjiga=117.00, comment=117.80,
-    december=119.00, pampandi=121.00, mana=122.00,
-    speech_end=124.00,
+    l11=113.71, takkuva=115.33, tagakapovadam=116.36, mee_intlo=118.34, nimmarasama=120.39, majjiga=120.94,
+    comment=121.82,
+    december=122.84, pampandi=126.01, mana=126.61,
+    speech_end=128.51,
 )
 
 KEEP = {3.14: 0.26, 4.07: 0.22, 10.90: 0.26, 20.24: 0.24, 32.24: 0.24, 39.91: 0.24, 49.16: 0.24,
-        61.77: 0.24, 74.39: 0.24, 86.94: 0.24, 94.92: 0.24}   # pause start (HeyGen s) -> pause kept (s)
+        61.77: 0.24, 74.39: 0.24, 86.94: 0.24, 94.92: 0.24, 113.24: 0.24, 117.82: 0.22}   # pause start (HeyGen s) -> pause kept (s)
 
 LINES = [  # (start, end) in HeyGen seconds, caption chunks in Telugu script (English only for names)
     (0.90, 10.90, ["ఒక్క పెగ్ వేస్తే", "హ్యాంగోవర్ దిగుతది", "అంటరు.", "నిజమా?", "మన ఇంటి చిట్కాల్లో",
@@ -67,10 +68,10 @@ LINES = [  # (start, end) in HeyGen seconds, caption chunks in Telugu script (En
 ]
 
 # The first take stops after "బండి తీస్తే బ్రెత్ టెస్ట్": the rest comes from heygen_end.mp4, joined at JOIN_AT in
-# render.py. Times here are in the joined file's seconds (placeholders until part 2 is transcribed).
+# render.py. Times here are in the joined file's seconds (heygen_end.mp4 time + 107.60).
 LINES_END = [
-    (108.44, 112.40, ["బండి తీస్తే", "బ్రెత్ టెస్ట్ లో దొరుకుతరు.", "₹10,000 ఫైన్,", "జైలు కూడా పడొచ్చు!"]),
-    (112.80, 124.00, ["అసలైన విరుగుడు ఒక్కటే:", "తక్కువ తాగడం,", "తాగకపోవడం", "ఇంకా బెస్ట్.", "మీ ఇంట్లో",
+    (108.52, 113.24, ["బండి తీస్తే", "బ్రెత్ టెస్ట్ లో దొరుకుతరు.", "10,000 రూపాయల ఫైన్,", "జైలు కూడా పడొచ్చు!"]),
+    (113.71, 128.51, ["అసలైన విరుగుడు ఒక్కటే.", "తక్కువ తాగడం,", "తాగకపోవడం", "ఇంకా బెస్ట్.", "మీ ఇంట్లో",
                       "హ్యాంగోవర్ చిట్కా ఏంటి?", "నిమ్మరసమా,", "మజ్జిగా?", "కామెంట్ చేయండి!", "డిసెంబర్ 31",
                       "పార్టీకి పోయే దోస్తుకు", "ఈ వీడియో పంపండి,", "మన Ramu Swift Facts ని", "ఫాలో అవ్వండి!"]),
 ]

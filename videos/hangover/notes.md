@@ -1,15 +1,17 @@
 # Hangover science reel: notes
 
-Status (26 Dec 2026): **building** from the creator's HeyGen video. Script, research table, HeyGen prompt, title,
-thumbnail text and pinned comment are in the shared doc https://claude.ai/artifact/7hhviiSkPbCw71mc9gCgrZ.
-Hook C ("ఒక్క పెగ్ వేస్తే హ్యాంగోవర్ దిగుతది అంటరు. నిజమా?"), eleven lines, the standard follow line as line 4, the
-morning-after drink-driving point saved for the end. Post on 30 Dec (before the 31 Dec party; people search
-"hangover" on 1 Jan).
+Status (26 Dec 2026): **built** from the creator's two HeyGen takes (see Build below). Script, research table,
+HeyGen prompt, title, thumbnail text and pinned comment are in the shared doc
+https://claude.ai/artifact/7hhviiSkPbCw71mc9gCgrZ. Hook C ("ఒక్క పెగ్ వేస్తే హ్యాంగోవర్ దిగుతది అంటరు. నిజమా?"),
+eleven lines, the standard follow line as line 4, the morning-after drink-driving point saved for the end. Post on
+30 Dec (before the 31 Dec party; people search "hangover" on 1 Jan). Length 1:40 at 1.2x, longer than the usual
+60-80 s (the creator chose 1.2x; 1.3x would give about 1:33).
 
-**Waiting on a second HeyGen clip.** The first HeyGen video (`sources/heygen.mp4`, 1:51) stops after "బండి తీస్తే
-బ్రెత్ టెస్ట్" in line 10: the fine, the jail and all of line 11 (the close and the CTA) are missing. The creator was
-asked (26 Dec) for a short second clip with the same avatar, voice and background, starting at "బండి తీస్తే"; it
-goes in as `sources/heygen_end.mp4` and is joined at the pause after "...ఉండొచ్చు." (108.2 s).
+**Two takes.** The first HeyGen video (`sources/heygen.mp4`, 1:51) stops after "బండి తీస్తే బ్రెత్ టెస్ట్" in line
+10. The creator re-recorded the rest (`sources/heygen_end.mp4`, 22 s, from "బండి తీస్తే" to the end). `render.py`
+joins them at 108.30 s, in the pause after "...ఉండొచ్చు.", from 0.20 s before the second take's first word, with the
+second take 1.6 dB quieter to match. The framing matches, and the join falls under the breath-test graphics, so it
+never shows on screen. Cues after the join are in the joined file's seconds (second-take time + 107.60).
 
 ## Why this topic (the reach theory in CLAUDE.md)
 - Instagram: a reason to send it (the morning-after point, "December 31 పార్టీకి పోయే దోస్తుకు పంపండి"), one-word
@@ -25,7 +27,7 @@ python3 videos/hangover/render.py --still 3,12      # test frames
 python3 videos/hangover/render.py                   # out/hangover/final_youtube.mp4, final_instagram.mp4, final.srt
 python3 videos/hangover/make_thumbnail.py [--face shock|smile]
 ```
-- Voice: HeyGen's voice and avatar (lines 1, 4 and 11 on camera, nothing of HeyGen's own graphics; the backdrop is
+- Voice: HeyGen's voice and avatar, two takes joined (lines 1, 4 and 11 on camera, nothing of HeyGen's own graphics; the backdrop is
   plain navy, so no push-in is needed). Pauses over 0.22 s are cut to 0.14 s (line breaks keep about 0.24 s), then
   the whole thing is sped up 1.2x (the creator's choice, 26 Dec, after "do it speed a bit").
 - Cues: `cues.py`, HeyGen seconds from Whisper large-v3 word times (`transcript_heygen.json`, run in short chunks
