@@ -1,6 +1,6 @@
 # The Ramu Swift Facts: standing instructions
 
-Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules apply in every session.
+Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. These rules apply in every session.
 
 ## Always
 - **Every video gets matching background music and sound effects.** No silent or voice-only final videos.
@@ -45,6 +45,10 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
 
 ## Workflow the creator expects
 - Plan and chat first. **Don't build until the creator says "build"**, or sends the final assets for an approved script.
+- **Length: 40–60 s, 60 s at most** (the creator's rule from 27 Dec 2026; earlier reels ran 60–100 s). After the
+  usual pause trim and 1.2× speed-up, the voice runs about 2.8 words a second, so a whole script is about
+  110–160 words (5–7 lines), the follow line included. Count the words before sending a script, and cut a point
+  rather than squeeze the pace.
 - The script is written with the creator in their slang; the final version goes in a shared doc. Every time a script
   is written or changed, also paste the full script in chat (the creator asked for this, 26 Dec 2026).
 - The HeyGen avatar is used only for on-camera lines; screen recordings carry the rest. When only a few lines are on
