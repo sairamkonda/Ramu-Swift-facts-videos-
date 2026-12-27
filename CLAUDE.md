@@ -61,6 +61,11 @@ Telugu tech reels (9:16, ~60–80 s) for the creator's channel. These rules appl
   - Build a reason to send it into the script: name who to send it to, a family-safety use, or local pride.
   - Ask one easy opinion question anyone can answer in a word ("తాటిదా ఈతదా?").
   - Challenge the viewer in the first 2 s, and promise a payoff at the end to hold watch time.
+  - **Write in open loops** (from a reference reel the creator sent, 27 Dec 2026). Every line answers the last
+    question and ends on a new one ("మరి ఎందుకు?", "ఇక్కడే అసలు ట్విస్ట్"), so the viewer always has a reason to
+    stay. Open the next question at the end of a line, not at the start of the next one. Keep the big loop the hook
+    promised open until the end. Put the mid-video follow line while a loop is open, never right after everything
+    has been answered.
   - YouTube is the opposite case: there the gold and space Shorts did best (about 4K-12K views) and kallu stayed near
     1-1.5K. YouTube runs on broad interest and search, not friends sharing. Best bets for both platforms: a big-interest
     core (money, space, health, tech) with a local angle. Write the YouTube title with words people actually type
