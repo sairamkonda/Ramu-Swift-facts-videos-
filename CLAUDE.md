@@ -22,8 +22,8 @@ Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. The
 - **Keep claims honest:** say "my experience" for personal results, never promise money or "free Premium", and
   never show or mention piracy sites.
 - **Every script has a mid-video follow line in Telugu** (the creator asked for this from the kallu reel onward).
-  - Place it where interest peaks: right after the hook pays off, or just before the biggest reveal. Never inside the
-    opening hook (first ~3 s), and not next to the closing CTA.
+  - Place it right after the first open loop (part 04 of the script structure below), so a question is still open
+    while it is spoken. Never inside the opening hook (first ~3 s), and not next to the closing CTA.
   - The standard line, in the creator's words (25 Dec 2026), tightened (about 4.5 s). "ప్రతిసారి" repeats on
     purpose, as a slogan beat; no other word repeats:
     "ఇలాంటి useful information రోజూ miss కాకూడదంటే follow అవ్వండి. ప్రతిసారి పక్కా knowledge, ప్రతిసారి కొత్త
@@ -47,8 +47,22 @@ Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. The
 - Plan and chat first. **Don't build until the creator says "build"**, or sends the final assets for an approved script.
 - **Length: 40–60 s, 60 s at most** (the creator's rule from 27 Dec 2026; earlier reels ran 60–100 s). After the
   usual pause trim and 1.2× speed-up, the voice runs about 2.8 words a second, so a whole script is about
-  110–160 words (5–7 lines), the follow line included. Count the words before sending a script, and cut a point
-  rather than squeeze the pace.
+  110–160 words, the follow line included. Count the words before sending a script, and cut a point rather than
+  squeeze the pace.
+- **Every script has these eight parts, in this order** (the creator's template, 27 Dec 2026). Label each line of
+  the script table and each HeyGen scene with its part. Budgets are for ~140 words in total:
+
+  | # | Part | What it does | Words | ~s |
+  |---|---|---|---|---|
+  | 01 | Hook | A "wait, what?" claim or challenge in the first 2 s | 8–12 | 3 |
+  | 02 | Lead | Why it matters to the viewer, and the payoff promised for the end | 12–16 | 5 |
+  | 03 | Body 1 | The first answer or fact | 18–24 | 8 |
+  | 04 | Open loop | One short question or tease that Body 2 answers ("మరి ఎందుకు?") | 5–8 | 2 |
+  | | Follow line | The standard mid-video follow line, while loop 04 is still open | 18 | 5 |
+  | 05 | Body 2 | Answers loop 04 and adds the next fact | 18–24 | 8 |
+  | 06 | Open loop | Teases the biggest reveal ("ఇక్కడే అసలు ట్విస్ట్…") | 5–8 | 2 |
+  | 07 | Body 3 | The biggest reveal, paying off the Lead's promise | 18–24 | 8 |
+  | 08 | CTA | One-word opinion question, who to send it to, follow | 14–20 | 7 |
 - The script is written with the creator in their slang; the final version goes in a shared doc. Every time a script
   is written or changed, also paste the full script in chat (the creator asked for this, 26 Dec 2026).
 - The HeyGen avatar is used only for on-camera lines; screen recordings carry the rest. When only a few lines are on
@@ -65,11 +79,10 @@ Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. The
   - Build a reason to send it into the script: name who to send it to, a family-safety use, or local pride.
   - Ask one easy opinion question anyone can answer in a word ("తాటిదా ఈతదా?").
   - Challenge the viewer in the first 2 s, and promise a payoff at the end to hold watch time.
-  - **Write in open loops** (from a reference reel the creator sent, 27 Dec 2026). Every line answers the last
-    question and ends on a new one ("మరి ఎందుకు?", "ఇక్కడే అసలు ట్విస్ట్"), so the viewer always has a reason to
-    stay. Open the next question at the end of a line, not at the start of the next one. Keep the big loop the hook
-    promised open until the end. Put the mid-video follow line while a loop is open, never right after everything
-    has been answered.
+  - **Write in open loops** (from a reference reel the creator sent, 27 Dec 2026). Besides parts 04 and 06, every
+    line answers the last question and leaves a small new one, so the viewer always has a reason to stay. Open the
+    next question at the end of a line, not at the start of the next one, and keep the Lead's promise open until
+    Body 3.
   - YouTube is the opposite case: there the gold and space Shorts did best (about 4K-12K views) and kallu stayed near
     1-1.5K. YouTube runs on broad interest and search, not friends sharing. Best bets for both platforms: a big-interest
     core (money, space, health, tech) with a local angle. Write the YouTube title with words people actually type
