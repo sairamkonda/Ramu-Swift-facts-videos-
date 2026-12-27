@@ -25,7 +25,7 @@ never shows on screen. Cues after the join are in the joined file's seconds (sec
 python3 videos/hangover/render.py --shots           # shot list and timings
 python3 videos/hangover/render.py --still 3,12      # test frames
 python3 videos/hangover/render.py                   # out/hangover/final_youtube.mp4, final_instagram.mp4, final.srt
-python3 videos/hangover/make_thumbnail.py [--face shock|smile]
+python3 videos/hangover/make_thumbnail.py [--face shock|laugh]
 ```
 - Voice: HeyGen's voice and avatar, two takes joined (lines 1, 4 and 11 on camera, nothing of HeyGen's own graphics; the backdrop is
   plain navy, so no push-in is needed). Pauses over 0.22 s are cut to 0.14 s (line breaks keep about 0.24 s), then
