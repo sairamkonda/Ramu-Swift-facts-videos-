@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fit the cloned voice (IndicF5 lines from clone_script.py) onto the finished reel's timing, lines 1-4 (first 30 s).
 
-  WHISPER_PY videos/hangover/clone_voice.py   # -> tmp/hangover/clone/voice_30s.wav
+  WHISPER_PY videos/hangover/clone_voice.py                     # lines 1-4 -> tmp/hangover/clone/voice_30s.wav
+  WHISPER_PY videos/hangover/clone_voice.py DIR LINES UNTIL NAME # e.g. clone_lively 2 9.85 voice_10s_lively
 
 Needs Whisper (run it with the Python that has openai-whisper) and render.py's timing, which it reads by running
 `python3 render.py --timing`. Each generated line is trimmed, its long pauses cut to 0.14 s, and Whisper finds its
@@ -132,24 +133,30 @@ def main():
     import clone_script as cs
     import whisper
     model = whisper.load_model("large-v3")
-    end_cap = float(sys.argv[1]) if len(sys.argv) > 1 else 30.10
+    args = sys.argv[1:] + [None] * 4
+    src_dir = REPO / "tmp" / "hangover" / args[0] if args[0] else CLONE
+    nlines = int(args[1] or NLINES)
+    end_cap = float(args[2] or 30.10)
+    name = args[3] or "voice_30s"
     total = int((end_cap + 0.5) * SR)
     out = np.zeros(total, np.float32)
     report = []
-    for ln in range(1, NLINES + 1):
-        src = sorted(CLONE.glob(f"l{ln:02d}_s*.wav"))
-        pick = CLONE / f"l{ln:02d}.pick"
+    for ln in range(1, nlines + 1):
+        src = sorted(src_dir.glob(f"l{ln:02d}_s*.wav"))
+        pick = src_dir / f"l{ln:02d}.pick"
         path = Path(pick.read_text().strip()) if pick.exists() else src[0]
         x = tidy(decode(path, SR))
-        tmp = CLONE / f"l{ln:02d}_tidy.wav"
+        tmp = src_dir / f"l{ln:02d}_tidy.wav"
+        said = path.with_suffix(".txt")
+        text = said.read_text().strip() if said.exists() else cs.LINES[ln - 1]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                         str(tmp)], input=x.astype(np.float32).tobytes(), check=True)
         r = model.transcribe(str(tmp), language="te", fp16=False, temperature=0.0, word_timestamps=True,
                              condition_on_previous_text=False)
         words = [w for s in r["segments"] for w in s["words"]]
         heard = "".join(norm(w["word"]) for w in words)
-        sim = difflib.SequenceMatcher(None, norm(cs.LINES[ln - 1]), heard, autojunk=False).ratio()
-        sw, wt = word_times(cs.LINES[ln - 1], words)
+        sim = difflib.SequenceMatcher(None, norm(text), heard, autojunk=False).ratio()
+        sw, wt = word_times(text, words)
         # sync points: (clone cut time, reel time of that cut)
         dur = len(x) / SR
         a_out, b_out = spans[ln - 1]
@@ -186,10 +193,10 @@ def main():
                            reel_s=round(b_out - a_out, 2), speedups=segs, heard=r["text"].strip()))
         print(json.dumps(report[-1], ensure_ascii=False), flush=True)
     pcm = (np.clip(out, -1, 1) * 32767).astype("<i2")
-    dst = CLONE / "voice_30s.wav"
+    dst = src_dir / f"{name}.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(dst)],
                    input=pcm.tobytes(), check=True)
-    (CLONE / "voice_30s.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    (src_dir / f"{name}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     print("wrote", dst)
 
 
