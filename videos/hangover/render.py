@@ -1341,7 +1341,7 @@ def speech_spans():
 MUSIC_DB = -8.5
 
 
-def mix_audio(t0, t1, music, fx):
+def mix_audio(t0, t1, music, fx, voice=None):
     fmt = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
     D = f"{t1 - t0:.3f}"
     afc = (f"[0:a]{fmt},volume=3dB,apad=whole_dur={D},atrim=0:{D},asplit=3[vmix][vkey][vout];"
@@ -1350,7 +1350,7 @@ def mix_audio(t0, t1, music, fx):
            f"[2:a]{fmt},atrim=0:{D},volume=-3dB[fx];"
            f"[vmix][mud][fx]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[mix]")
     mix, vo, mo = TMP / "mix.wav", TMP / "voice_only.wav", TMP / "music_ducked.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-i", AVATAR, "-ss", f"{t0:.3f}", "-i", music,
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-i", voice or AVATAR, "-ss", f"{t0:.3f}", "-i", music,
          "-ss", f"{t0:.3f}", "-i", fx, "-filter_complex", afc,
          "-map", "[mix]", "-c:a", "pcm_s16le", mix, "-map", "[vout]", "-c:a", "pcm_s16le", vo,
          "-map", "[mout]", "-c:a", "pcm_s16le", mo])
@@ -1383,7 +1383,7 @@ def end_card(platform):
     return p
 
 
-def mix_final(picture, t0, t1, ass, mix, gain, final, platform):
+def mix_final(picture, t0, t1, ass, mix, gain, final, platform, fade_out=0.0):
     ec = EC_START - t0
     sub = f"ass=filename='{ass}':fontsdir='{FONTS}':shaping=complex"
     clips = [(a - t0, p) for a, p in cta_overlay(platform) if a < t1]
@@ -1398,6 +1398,10 @@ def mix_final(picture, t0, t1, ass, mix, gain, final, platform):
     vfc += (f"[1:v]scale={W}:{H},format=rgba,fade=in:st={max(0, ec):.3f}:d=0.4:alpha=1[ec];"
             f"[{cur}][ec]overlay=0:0:shortest=1[v1];[v1]{sub}[v]")
     afc = f"[2:a]volume={gain:.2f}dB,alimiter=limit=0.76:attack=3:release=60:level=disabled[a]"
+    if fade_out:
+        st = t1 - t0 - fade_out
+        vfc = vfc[:-3] + f",fade=t=out:st={st:.3f}:d={fade_out:.3f}[v]"
+        afc = afc[:-3] + f",afade=t=out:st={st:.3f}:d={fade_out:.3f}[a]"
     run(["ffmpeg", "-y", "-v", "error", *inputs,
          "-filter_complex", vfc + ";" + afc, "-map", "[v]", "-map", "[a]", "-t", f"{t1 - t0:.3f}",
          "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
@@ -1439,6 +1443,27 @@ def still(t, path):
 def main():
     if not AVATAR_RAW.exists():
         raise SystemExit(f"missing {AVATAR_RAW}")
+    if "--timing" in sys.argv:          # for clone_voice.py: cue times and line spans in reel seconds
+        print(json.dumps(dict(T=dict(T), spans=[(s2o(a), s2o(b)) for a, b, _ in LINES])))
+        return
+    if "--voice" in sys.argv:           # the finished picture with another voice track, up to --until seconds
+        voice = Path(sys.argv[sys.argv.index("--voice") + 1]).resolve()
+        t1 = float(sys.argv[sys.argv.index("--until") + 1]) if "--until" in sys.argv else OUT_TOTAL
+        picture = TMP / "picture_full.mp4"
+        if not picture.exists():
+            render_picture(picture, 0.0, OUT_TOTAL)
+        ass = TMP / "captions_voice.ass"
+        write_captions(caption_events(), 0.0, ass)
+        music, fx = TMP / "music.wav", TMP / "sfx.wav"
+        if not (music.exists() and fx.exists()):
+            music, fx = music_and_sfx(OUT_TOTAL)
+        mix, gain, gap = mix_audio(0.0, t1, music, fx, voice)
+        final = OUT / f"{voice.stem}_instagram.mp4"
+        mix_final(picture, 0.0, t1, ass, mix, gain, final, "instagram", 0.35 if t1 < OUT_TOTAL else 0.0)
+        li, pk = loudness(final)
+        print(f"wrote {final} ({br.duration(final):.2f}s, {li:.1f} LUFS, peak {pk:.1f} dBFS, "
+              f"voice {gap:.1f} dB above the music)")
+        return
     TMP.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     prepare_avatar(OUT_TOTAL)
