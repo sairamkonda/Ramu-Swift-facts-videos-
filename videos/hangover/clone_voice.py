@@ -90,7 +90,8 @@ def tidy(x):
         last = pe - 0.07
     pieces.append(x[int(last * SR):])
     x = np.concatenate(pieces)
-    speech = x[np.repeat(frames_db(x) > -40, int(FRAME * SR))[: len(x)]] if len(x) else x
+    mask = np.repeat(frames_db(x) > -40, int(FRAME * SR))
+    speech = x[: len(mask)][mask]
     return x * (10 ** (-18 / 20) / (np.sqrt(np.mean(speech ** 2)) + 1e-9))
 
 
