@@ -42,6 +42,29 @@ Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. The
   The Nipah reel showed India without them; the creator called it a big blunder. Use Natural Earth's India point-of-view
   file (`ne_10m_admin_0_countries_ind`, public domain), never the default de facto borders, and check every map frame
   that shows India's north before posting. A globe or map with no country borders drawn is fine.
+- **Animated shots are real 3D scenes with a full cinematic look** (the creator's rule, 28 Dec 2026, from a "3D town
+  street" prompt they sent). Every 3D shot (a street, station, train, temple, village, studio set) uses all eleven:
+  1. **Textures:** real surface colour (brick, plaster, asphalt, metal, cloth), not flat colours.
+  2. **Roughness map:** shiny and matte vary across a surface (wet road shiny, dry plaster matte).
+  3. **Normal map:** small bumps and grooves (bricks, cracks, tiles) without extra geometry.
+  4. **Ambient occlusion:** soft darkening in corners, under eaves and where objects meet the ground.
+  5. **Key light:** one clear main light (sun or lamp) with shadows, plus soft fill.
+  6. **Subsurface scattering:** light glowing through skin, leaves, flower petals, wax, cloth and paper lanterns.
+  7. **Emission and bloom:** lit signs, lamps, windows and diyas glow and bleed light softly.
+  8. **Planar reflection:** wet roads, floors, water and glass mirror the scene.
+  9. **Volumetric light:** light rays through dust, mist or smoke (god rays from a window, a headlight beam).
+  10. **Depth of field:** the subject sharp, the background softly out of focus, with focus pulls between subjects.
+  11. **Filmic tone mapping:** ACES filmic curve, so highlights roll off smoothly and colours look like film.
+  - Build with three.js (npm `three`): MeshPhysicalMaterial maps, transmission or thickness for subsurface, emissive
+    plus UnrealBloomPass, Reflector, a god-rays or raymarched light pass, BokehPass, and ACESFilmicToneMapping. Render
+    frame by frame in the pre-installed headless Chromium (WebGL2 through SwiftShader works here, CPU only, so keep
+    scenes lean and time one 1080×1920 frame first), then encode with ffmpeg.
+  - Textures and models are generated in code or CC0 only, like the music rule. No copyrighted assets, logos or
+    real brands on signboards.
+  - Render one still per scene and check it before rendering the whole shot. Captions, the corner badge, the Follow
+    pill and the end card stay crisp 2D on top. Screen recordings and the HeyGen avatar are not 3D-rendered.
+  - Telangana settings first (a town street with a chai bandi, a railway station, a temple street), to keep the local
+    look the channel travels on. Any India map inside a 3D scene still follows the official-boundary rule.
 
 ## Workflow the creator expects
 - Plan and chat first. **Don't build until the creator says "build"**, or sends the final assets for an approved script.
