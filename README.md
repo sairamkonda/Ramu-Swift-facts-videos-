@@ -7,6 +7,7 @@ screen recordings.
 
 ```
 tools/build_reel.py          builds a 1080×1920 reel from an edit list
+tools/TOOLS.md               the whole toolkit: what's installed, repo tools, on-demand installs (Whisper, voice clone)
 fonts/                       Inter + Noto Sans Telugu and other Indic fonts (OFL)
 brand/                       channel logo, corner badge (224×134) and 1080×1920 end card
 videos/<name>/edl.json       the edit list: script lines, which clips play under them, blur boxes

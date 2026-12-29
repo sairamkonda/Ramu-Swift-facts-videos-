@@ -7,3 +7,5 @@ __pycache__/
 videos/*/sources/*
 !videos/*/sources/README.md
 node_modules/
+tools/.venv-*/
+tools/.voice/
