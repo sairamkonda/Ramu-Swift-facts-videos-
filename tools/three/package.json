@@ -1,0 +1,8 @@
+{
+  "name": "reel-3d",
+  "private": true,
+  "description": "three.js scenes for the reels, rendered frame by frame in headless Chromium (tools/render3d.js)",
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}
