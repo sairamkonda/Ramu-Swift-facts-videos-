@@ -24,7 +24,7 @@ The rules for every video are in `CLAUDE.md`.
 | Tool | What it does |
 |---|---|
 | `tools/build_reel.py` | Simple reels from `edl.json`: avatar and screen-recording lines, Telugu captions, music ducked about 19 dB under the voice, whoosh on line changes, chime on the end card (see `README.md`) |
-| `tools/make_music.py` | Original music by mood (`upbeat`, `awareness`, `chill`) and `sfx` (whoosh, chime, riser). Bigger reels write their own `score.py` (see `videos/kashi-train/score.py`) |
+| `tools/make_music.py` | Original music by mood (`upbeat`, `awareness`, `chill`) and `sfx` (whoosh, chime, riser, temple bell, hand bell, gong, conch). Bigger reels write their own `score.py` (see `videos/kashi-train/score.py`) |
 | `tools/render3d.js` + `tools/three/lib.js` | Renders a three.js scene frame by frame in headless Chromium. `lib.js` has generated textures (colour, roughness, normal, AO maps), diyas, flames, marigolds, garlands, god-ray beams, mist, dust, a planar mirror, `envFrom` and the post chain (god rays → depth-of-field → bloom → ACES filmic): the eleven-item 3D look in `CLAUDE.md`. `node tools/render3d.js scene.js out_dir --dur 6 --still 0.5,3` checks stills first; a 1080×1920 frame takes about 3.5-6 s |
 | `tools/transcribe.py` | Whisper large-v3 word times and pauses for a HeyGen video or a recording (`transcript_heygen.json`, `pauses.txt`) |
 | `tools/commons.py` | Wikimedia Commons: search with previews, file licence and author, download at 1920 px with `credits.json` |
@@ -32,6 +32,7 @@ The rules for every video are in `CLAUDE.md`.
 | `tools/voice_say.py` | Telugu lines in the creator's cloned voice (IndicF5), for voice-overs that save HeyGen credits |
 | `videos/supermoon/gfx.py`, `cine.py`; `videos/hangover/hkit.py` | Drawing kits for the custom reels: text, glows, chips, icons, captions (ASS), end card, Follow/Subscribe pill, mixing, contact sheets. Start a new custom reel by copying `videos/kashi-train/render.py` |
 | `videos/kashi-train/make_thumbnail.py` | Thumbnail with two face options, logo and text inside the 3:4 safe area |
+| `.claude/skills/yt-*` | YouTube helper skills adapted for Telugu: hooks (`yt-script`, `hookscore.py`), titles and thumbnails (`yt-package`), SEO, chapters, comments, retention exports, Shorts, planning. `CLAUDE.md` wins where they differ |
 | `tools/add-music-rule-to-claude-memory.sh` | Adds the always-music rule to `~/.claude/CLAUDE.md` |
 
 Fonts are in `fonts/` (Ramabhadra for Telugu headlines, Noto Sans Telugu Bold, Inter; licences included), and the logo,
