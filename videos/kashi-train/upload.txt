@@ -5,6 +5,7 @@ Captions file: final.srt
 Post as soon as you can: the train leaves on 20 Jan 2027 and 3AC is the only class left.
 Before posting, open the booking page again. If 3AC is full too, don't post this version: the ending needs a change.
 Booking link: https://www.irctctourism.com/pacakage_description?packageCode=SCZBG72
+Pinned comment with the station list: comment.txt
 Links in Instagram and YouTube Shorts comments can't be clicked: also put the link in your Instagram bio or a story.
 
 
@@ -30,14 +31,11 @@ INSTAGRAM REEL - CAPTION
 
 
 ==============================
-INSTAGRAM - PINNED COMMENT
+PINNED COMMENT (Instagram and YouTube)
 ==============================
 
-🚆 టూర్ కోడ్: SCZBG72 (Ayodhya–Kashi Punya Kshetra Yatra with Baidyanath Dham)
-📅 బయలుదేరేది: 20 జనవరి 2027, సికింద్రాబాద్ తో పాటు 16 స్టేషన్లల ఎక్కొచ్చు (లిస్ట్ బుకింగ్ పేజీ ల ఉంది)
-🔗 https://www.irctctourism.com/pacakage_description?packageCode=SCZBG72
-💡 జనవరి 5 లోపు బుక్ చేస్తే క్యాన్సిల్ ఫీజు ఒక్కరికి ₹250 మాత్రమే.
-(Paste the 16 boarding stations from the booking page here too, so the reel's "లిస్ట్ కామెంట్స్ ల పెడ్త" is kept.)
+Copy it from comment.txt: the 16 boarding stations with times, the return date, price, cancellation rule, IRCTC office
+number and the booking link. Post it first and pin it on both platforms: the reel promises "లిస్ట్ కామెంట్స్ ల పెడ్త".
 
 
 ==============================
