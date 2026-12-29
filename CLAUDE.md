@@ -114,6 +114,11 @@ Telugu tech reels (9:16, 40–60 s, never longer) for the creator's channel. The
     hidden from under-18 and signed-out viewers. When a topic touches alcohol, frame it as safety, science or history,
     and don't show drinking (glasses, cheers, pouring); a non-alcoholic angle (నీరా) avoids the issue.
 
+## YouTube helper skills
+`.claude/skills/yt-*` (from Jakeschincariol/youtube-agent-skill, MIT, adapted for Telugu; see
+`.claude/skills/YT_AGENT_SOURCE.md`) help with hooks, title and thumbnail checks, comments, retention exports and
+planning. The rules above win where they differ. The channel's voice file is `.claude/youtube/voice.md`.
+
 ## Layout
 See `README.md`. One folder per video under `videos/<name>/` with `edl.json`, `notes.md`, `upload.txt` and
 thumbnails.
