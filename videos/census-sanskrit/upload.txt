@@ -1,6 +1,7 @@
 CENSUS / SANSKRIT REEL ("జనగణనలో సంస్కృతం") - UPLOAD TEXT (2 Jan 2027)
 Video files: final_youtube.mp4 (Subscribe pill and end card), final_instagram.mp4 (Follow pill and end card)
-Thumbnail: thumbnail.png (the asking face of the hook) or thumbnail_smile.png (the smile of the CTA)
+Thumbnail: thumbnail.png (the asking face of the hook) or thumbnail_smile.png (the smile of the CTA), both with
+"మీరు మాట్లాడేది సంస్కృతం అని తెలుసా?"
 Captions file: final.srt
 Post before 10 Jan, when self-enumeration opens in Telangana, and it keeps working until 24 Jan (the last day). Pin
 a comment with the steps (below) so people can fill it in.

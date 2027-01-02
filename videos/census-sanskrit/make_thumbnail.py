@@ -8,8 +8,8 @@ tablet with "సంస్కృతం" typed in) and the logo from brand/; write
 thumbnail_smile.png (the smile of the CTA) next to this file.
 
 The look: the presenter in his studio, warmed with a saffron light; below him the study room's rows of lit diyas and
-a tilted card of the tablet's Q14 with సంస్కృతం glowing gold; the lines "జనగణన 2027 / సంస్కృతం / ఎక్కడ రాయాలి?",
-the banner "ప్రశ్న 14 - జనవరి 10 నుంచే" and a red "25,000 మంది కూడా లేరు!" tag. All key text sits inside the centre
+a tilted card of the tablet's Q14 with సంస్కృతం glowing gold; the hook "మీరు మాట్లాడేది / సంస్కృతం / అని తెలుసా?"
+(the creator's line), the banner "జనగణన 2027 - ప్రశ్న 14" and the hook's words "అన్నం · నిద్ర · సంతోషం · రాత్రి". All key text sits inside the centre
 3:4 area (y 240-1680), so Instagram's profile-grid crop keeps it.
 """
 import argparse
@@ -98,19 +98,19 @@ def make(face_name="hook"):
     im = background(sm.grab(HERE / "sources" / "heygen.mp4", t), centre).convert("RGBA")
     im.alpha_composite(sm.logo_badge(300), (40, 262))
     paste_rot(im, tablet_card(250), 920, 770, 7)
-    paste_rot(im, sticker("writing-hand", 150), 160, 925, -10)
-    l1 = hot_text("జనగణన 2027", font(TE, 100), (255, 255, 255), (240, 232, 220), 10, (0, 0, 0), 16)
+    paste_rot(im, sticker("speech-balloon", 140), 125, 905, -10)
+    l1 = hot_text("మీరు మాట్లాడేది", font(TE, 104), (255, 255, 255), (240, 232, 220), 10, (0, 0, 0), 16)
     paste_rot(im, l1, 540, 930, -TILT)
     size = 230
     while size > 120 and font(TE, size).getlength("సంస్కృతం") > 900:
         size -= 4
     big = hot_text("సంస్కృతం", font(TE, size), (255, 226, 140), (255, 150, 40), 14, (255, 120, 20), 28)
     paste_rot(im, big, 540, 1115, -TILT)
-    l3 = hot_text("ఎక్కడ రాయాలి?", font(TE, 120), (255, 255, 255), (240, 232, 220), 12, (0, 0, 0), 18)
+    l3 = hot_text("అని తెలుసా?", font(TE, 124), (255, 255, 255), (240, 232, 220), 12, (0, 0, 0), 18)
     paste_rot(im, l3, 540, 1300, -TILT)
-    paste_rot(im, banner("ప్రశ్న 14 - జనవరి 10 నుంచే", 58), 540, 1460, -TILT)
-    tag = g.surface_to_pil(h.stamp("25,000 మంది కూడా లేరు!", h.RED, 64, -0.06))
-    im.alpha_composite(tag, (int(540 - tag.width / 2), int(1600 - tag.height / 2)))
+    paste_rot(im, banner("జనగణన 2027 - ప్రశ్న 14", 58), 540, 1460, -TILT)
+    words = g.surface_to_pil(h.chip("అన్నం · నిద్ర · సంతోషం · రాత్రి", 50, (255, 196, 90)))
+    im.alpha_composite(words, (int(540 - words.width / 2), int(1600 - words.height / 2)))
     out = HERE / ("thumbnail.png" if face_name == "hook" else f"thumbnail_{face_name}.png")
     im.convert("RGB").save(out, optimize=True)
     return out
