@@ -219,7 +219,7 @@ export function dust(count, box, { size = 0.03, color = 0xffe2b0, opacity = 0.8,
 }
 
 // --------------------------------------------------------------------------------------------- props ---
-export function flame({ h = 0.06, color = 0xffb347 } = {}) {
+export function flame({ h = 0.06, color = 0xffb347, core = 3.6 } = {}) {
   // Diya flame: an emissive teardrop (white core, orange edge) that flickers; bloom makes it glow.
   const g = new THREE.SphereGeometry(h * 0.32, 20, 16);
   const pos = g.attributes.position;
@@ -231,13 +231,13 @@ export function flame({ h = 0.06, color = 0xffb347 } = {}) {
   }
   g.computeVertexNormals();
   const m = new THREE.ShaderMaterial({
-    uniforms: { time: { value: 0 }, color: { value: new THREE.Color(color) }, h: { value: h } },
+    uniforms: { time: { value: 0 }, color: { value: new THREE.Color(color) }, h: { value: h }, core: { value: core } },
     vertexShader: `varying vec3 vL; varying vec3 vN; varying vec3 vV; void main(){ vL = position;
       vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal);
       vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform vec3 color; uniform float h; varying vec3 vL; varying vec3 vN; varying vec3 vV;
+    fragmentShader: `uniform vec3 color; uniform float h; uniform float core; varying vec3 vL; varying vec3 vN; varying vec3 vV;
       void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.3); float y = clamp(vL.y / h, -0.3, 1.0);
-        vec3 core = vec3(1.0, 0.95, 0.8) * 3.6; vec3 edge = color * 2.2; vec3 c = mix(edge, core, f * (1.0 - y * 0.8));
+        vec3 cc = vec3(1.0, 0.95, 0.8) * core; vec3 edge = color * 2.2 * min(1.0, core / 3.6 + 0.3); vec3 c = mix(edge, cc, f * (1.0 - y * 0.8));
         gl_FragColor = vec4(c * (0.5 + f), 1.0); }`,
   });
   const mesh = new THREE.Mesh(g, m);
@@ -257,7 +257,7 @@ function clayMaps() {
   return _clay;
 }
 
-export function diya(scene, { light = true, intensity = 1.2, distance = 3, scale = 1 } = {}) {
+export function diya(scene, { light = true, intensity = 1.2, distance = 3, scale = 1, flameCore = 3.6, flameColor = 0xffb347, flameH = 0.07 } = {}) {
   // A clay oil lamp: lathe bowl with a pinched spout, oil, a wick and its flame (+ a flickering point light).
   const grp = new THREE.Group();
   const pts = [];
@@ -285,7 +285,7 @@ export function diya(scene, { light = true, intensity = 1.2, distance = 3, scale
                              new THREE.MeshPhysicalMaterial({ color: 0x6b4a12, roughness: 0.08, clearcoat: 1 }));
   oil.position.y = -0.0;
   grp.add(oil);
-  const fl = flame({ h: 0.07 });
+  const fl = flame({ h: flameH, core: flameCore, color: flameColor });
   fl.position.set(0.072, 0.012, 0);
   grp.add(fl);
   if (light) {
